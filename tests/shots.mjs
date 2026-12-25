@@ -13,13 +13,9 @@ const OUT = "screenshots";
 const PAGES = [
   ["home", "/"],
   ["lesson-bai02", "/bai/bai02"],
+  ["styleguide", "/styleguide"],
   ["404", "/404"],
 ];
-
-/** TEMPORARY (milestone M1): the styleguide is captured once per vibe, so the
-    three style directions can be compared side by side. Drop this once a vibe
-    has been chosen. */
-const VIBES = ["a", "b", "c"];
 
 const VIEWPORTS = [
   ["360", 360, 780],
@@ -80,18 +76,6 @@ try {
         await page.goto(`${BASE}${path}`, { waitUntil: "load" });
         await page.screenshot({
           path: `${OUT}/${name}_${vpName}_${scheme}.png`,
-          fullPage: true,
-        });
-        count += 1;
-      }
-
-      for (const vibe of VIBES) {
-        await page.goto(`${BASE}/styleguide`, { waitUntil: "load" });
-        await page.evaluate((value) => {
-          document.documentElement.dataset.vibe = value;
-        }, vibe);
-        await page.screenshot({
-          path: `${OUT}/styleguide-${vibe}_${vpName}_${scheme}.png`,
           fullPage: true,
         });
         count += 1;

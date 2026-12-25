@@ -1,18 +1,16 @@
 /**
- * Reader preferences: theme, motion and (temporarily) the vibe being reviewed.
- * They live as attributes on <html> so CSS can react without JavaScript, and
- * are mirrored into localStorage. The inline boot script in BaseLayout.astro
- * restores them before the first paint; these helpers are the React side.
+ * Reader preferences: theme and motion. They live as attributes on <html> so
+ * CSS can react without JavaScript, and are mirrored into localStorage. The
+ * inline boot script in BaseLayout.astro restores them before the first paint;
+ * these helpers are the React side.
  */
 import { useSyncExternalStore } from "react";
 
 export type Theme = "light" | "dark";
-export type Vibe = "a" | "b" | "c";
 
 export const STORAGE_KEY = {
   theme: "stm32:theme",
   motion: "stm32:motion",
-  vibe: "stm32:vibe",
 } as const;
 
 const CHANGE_EVENT = "prefs:change";
@@ -44,17 +42,6 @@ export function setTheme(theme: Theme): void {
   announce();
 }
 
-export function getVibe(): Vibe {
-  const value = document.documentElement.dataset.vibe;
-  return value === "b" || value === "c" ? value : "a";
-}
-
-export function setVibe(vibe: Vibe): void {
-  document.documentElement.dataset.vibe = vibe;
-  remember(STORAGE_KEY.vibe, vibe);
-  announce();
-}
-
 export function getMotionEnabled(): boolean {
   return document.documentElement.dataset.motion !== "off";
 }
@@ -67,10 +54,6 @@ export function setMotionEnabled(enabled: boolean): void {
 
 export function useTheme(): Theme {
   return useSyncExternalStore(subscribe, getTheme, () => "dark" as Theme);
-}
-
-export function useVibe(): Vibe {
-  return useSyncExternalStore(subscribe, getVibe, () => "a" as Vibe);
 }
 
 /**

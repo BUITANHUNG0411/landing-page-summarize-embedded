@@ -13,45 +13,63 @@ Every interface decision follows this file. To change the "vibe", change it here
 
 Aim for the feel of well-crafted tech product sites, without copying anyone's interface, artwork or branding.
 
-## 2. Colour (starting values, adjustable)
+## 2. Colour
 
-Declared as tokens in `src/styles/global.css` (Tailwind v4 `@theme`) and in shadcn's CSS variables. Components use tokens only and never write a colour code directly.
+The chosen direction is **"Mạch đêm"**: a deep blue-black ground with teal and purple accents. Values are declared once in `src/styles/global.css` — `:root` for light mode, `.dark` for dark mode — and mapped to shadcn's variable names in the `@theme inline` block. Components use token names only and never write a colour code directly.
 
-**Dark mode (default)**
+Two other directions ("Lò hàn", warm orange and pink, and "Giấy pastel", light pastel) were built and compared on `/styleguide` and then dropped; see `memory/DECISIONS.md`.
 
-| Token | Suggestion | Used for |
+**Dark mode**
+
+| Token | Value | Used for |
 |---|---|---|
-| `background` | very deep blue-black (around `#0A0F1E`) | page background |
-| `surface` | lighter blue-black, slightly translucent (around `#121A2E` with opacity) | cards, blocks |
-| `border` | very faint white (around 8–12%) | card borders |
-| `foreground` | near-white (around `#E8ECF6`) | body text |
-| `muted` | blue-grey (around `#8A94AD`) | secondary text |
-| `primary` | bright teal (around `#3EE6C1`) | primary buttons, accents |
-| `secondary` | purple (around `#8B7CFF`) | secondary accents, gradients |
-| `warm` | coral pink (around `#FF7AA8`) | cute details, "misconception" |
-| `success` / `warning` / `danger` | soft green / yellow / red | statuses |
+| `background` | `#0A0F1E` | page background |
+| `surface` | `#121A2E` | frosted-glass cards, raised blocks |
+| `card` | `#111A2C` | cards |
+| `popover` | `#16203A` | popovers, menus |
+| `muted` | `#1A2440` | secondary background |
+| `accent` | `#1E2A4A` | hover background |
+| `border` / `input` | white at 10% / 14% | borders, field edges |
+| `foreground` | `#E8ECF6` | body text |
+| `muted-foreground` | `#8F9AB3` | secondary text |
+| `primary` | `#3EE6C1` teal | primary buttons, accents |
+| `secondary` | `#8B7CFF` purple | secondary accents, gradients |
+| `warm` | `#FF7AA8` coral pink | cute details, "common mistake" cards |
+| `success` / `warning` / `danger` | `#45D99B` / `#FFC861` / `#FF6F85` | states |
 
-**Light mode**: the same hues but on an off-white background, white cards, blue-black text; accents a little deeper so contrast still holds.
+**Light mode** — the same hues on an off-white ground, accents deepened so contrast still holds.
 
-**Technical colours (identical across every lesson and every diagram)**
+| Token | Value | Token | Value |
+|---|---|---|---|
+| `background` | `#F5F8FD` | `foreground` | `#0E1428` |
+| `surface` / `card` / `popover` | `#FFFFFF` | `muted-foreground` | `#525E7D` |
+| `muted` | `#EBF0F9` | `primary` | `#0B7E6B` |
+| `accent` | `#E4EBF7` | `secondary` | `#5B48E8` |
+| `border` / `input` | `#DBE3F1` / `#CFDAEC` | `warm` | `#C23E76` |
+| `success` / `warning` / `danger` | `#15825A` / `#8A5B00` / `#C32B44` | | |
 
-| Concept | Colour |
-|---|---|
-| Flash | blue |
-| SRAM | teal |
-| `.text` | deep blue |
-| `.data` | orange |
-| `.bss` | light purple |
-| stack | pink |
-| Stages `.c` / `.i` / `.s` / `.o` / `.elf` / `.bin` | a ramp running from purple to teal |
+**Technical colours (identical across every chapter and every diagram)**
 
-**Study statuses**: `done` = teal with a checkmark; `learning` = purple with a soft glowing border; `todo` = grey, dimmed but still readable.
+| Concept | Token | Dark | Light |
+|---|---|---|---|
+| Flash | `mem-flash` | `#5AA9FF` | `#2563C7` |
+| SRAM | `mem-sram` | `#3EE6C1` | `#0B7E6B` |
+| `.text` | `seg-text` | `#6E92FF` | `#2A49C0` |
+| `.data` | `seg-data` | `#FFA052` | `#B45309` |
+| `.bss` | `seg-bss` | `#B79CFF` | `#6D4AD6` |
+| stack | `seg-stack` | `#FF7AA8` | `#BE3A72` |
 
-Contrast: body text ≥ 4.5:1, large text ≥ 3:1, in both modes, including text on frosted glass.
+Build stages `.c` / `.i` / `.s` / `.o` / `.elf` / `.bin` use `stage-1` … `stage-6`, a ramp running from purple to teal.
+
+**Study statuses**: `done` = teal with a checkmark; `learning` = purple with a soft glowing border; `todo` = grey, dimmed but still readable. Tokens `status-done`, `status-learning`, `status-todo`.
+
+**Syntax highlighting** uses the `--code-*` variables, which point at the technical colours, so code follows the theme instead of being frozen to one palette. The Shiki theme that emits them is `src/lib/code-theme.ts`.
+
+Contrast: every text pair is at or above 4.5:1 and every technical colour at or above 3:1, in both modes, including text on frosted glass. Re-check with a script after changing any colour.
 
 ## 3. Type
 
-- Body: **Be Vietnam Pro** (good Vietnamese support). Code: **JetBrains Mono**. Both OFL-licensed, self-hosted in `public/fonts/` with their license files, only the weights actually used (e.g. 400, 500, 700), `font-display: swap`.
+- Body: **Be Vietnam Pro** (good Vietnamese support). Code: **JetBrains Mono**. Both OFL-licensed and self-hosted in `public/fonts/` with their licence files; `@font-face` lives in `src/styles/fonts.css`. Only the latin and vietnamese subsets, and only the weights used: 400 / 500 / 700 for the body face and 400 for the code face — 140 KB in total, `font-display: swap`.
 - Size scale (rem, phone → wide screen): caption 0.8125 · body 1 → 1.0625 · h3 1.25 → 1.5 · h2 1.75 → 2.25 · h1 2.25 → 3.5 · hero 2.75 → 4.5. Use `clamp()` so it scales smoothly.
 - Body line length at most about 70 characters. Line height 1.6 for body, 1.15 for large headings.
 - Always check that Vietnamese diacritics (ạ, ặ, ữ, ỗ, …) are never clipped or overlapping at any size.
@@ -59,10 +77,10 @@ Contrast: body text ≥ 4.5:1, large text ≥ 3:1, in both modes, including text
 ## 4. Spacing, radii, shadows
 
 - Spacing on a 4 px step (4, 8, 12, 16, 24, 32, 48, 64, 96, 128).
-- Radii: small 8 px (small buttons, labels), medium 14 px (cards), large 24 px (large blocks, hero).
-- Shadows: 3 levels (low, medium, raised), each a soft multi-layer shadow; in dark mode add a thin bright top edge for depth.
-- Frosted glass: moderate `backdrop-filter: blur()`, always with a solid fallback colour for browsers without support.
-- Layout: a 12-column grid on wide screens, 4 columns on a phone; content container max around 1200 px.
+- Radii: small 8 px (`rounded-sm`: labels, chips), medium 14 px (`rounded-lg`: buttons, cards), large 24 px (`rounded-2xl`: large blocks, hero). Three in-between steps (10, 18, 32 px) exist because shadcn components reference the whole `--radius-*` ladder.
+- Shadows: 3 levels (`shadow-low`, `shadow-mid`, `shadow-raised`), each a soft multi-layer shadow; in dark mode each carries a thin bright top edge for depth.
+- Frosted glass: the `.glass` class — a solid `surface` colour, with `backdrop-filter: blur(14px)` added only where the browser supports it.
+- Layout: a 12-column grid on wide screens, 4 columns on a phone; content container `max-w-(--container-page)`, 1200 px.
 
 ## 5. Components
 

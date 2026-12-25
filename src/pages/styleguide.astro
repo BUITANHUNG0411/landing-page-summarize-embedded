@@ -6,7 +6,6 @@ import StatusBadge from "@/components/StatusBadge.astro";
 import { MotionToggle } from "@/components/MotionToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { MotionGallery } from "@/components/styleguide/MotionGallery";
-import { VibeSwitch } from "@/components/styleguide/VibeSwitch";
 import { Button } from "@/components/ui/button";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { codeTheme } from "@/lib/code-theme";
@@ -122,15 +121,12 @@ static void led_init(void) {
       class="mx-auto flex w-full max-w-(--container-page) flex-col gap-16 px-4 py-10"
     >
       <section class="flex flex-col gap-4">
-        <div>
-          <h1 class="text-h1 font-bold">Ba phương án giao diện</h1>
-          <p class="prose-measure mt-2 text-muted-foreground">
-            Cả ba dùng chung một bộ component, chỉ khác bộ token màu. Bấm thử
-            từng phương án, và nhớ bấm cả nút nền sáng / nền tối ở góc trên.
-            Khi bạn chọn xong, hai phương án còn lại sẽ bị xóa.
-          </p>
-        </div>
-        <VibeSwitch client:load />
+        <h1 class="text-h1 font-bold">Bộ giao diện của site</h1>
+        <p class="prose-measure text-muted-foreground">
+          Mọi màu, cỡ chữ, bo góc và chuyển động trên site đều lấy từ trang này.
+          Muốn đổi cảm giác chung thì sửa token trong <code>src/styles/global.css</code>,
+          không sửa từng component.
+        </p>
       </section>
 
       <section class="flex flex-col gap-6">

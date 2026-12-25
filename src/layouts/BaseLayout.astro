@@ -11,7 +11,7 @@ const { title, description = "", noindex = false } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="vi" class="dark" data-vibe="a" data-motion="on">
+<html lang="vi" class="dark" data-motion="on">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -35,7 +35,7 @@ const { title, description = "", noindex = false } = Astro.props;
       crossorigin
     />
 
-    {/* Restores theme, vibe and motion before the first paint, so nothing flashes. */}
+    {/* Restores theme and motion before the first paint, so nothing flashes. */}
     <script is:inline>
       (function () {
         var root = document.documentElement;
@@ -53,9 +53,6 @@ const { title, description = "", noindex = false } = Astro.props;
             : "dark";
         }
         root.classList.toggle("dark", theme === "dark");
-
-        var vibe = stored("stm32:vibe");
-        root.dataset.vibe = vibe === "b" || vibe === "c" ? vibe : "a";
 
         var motion = stored("stm32:motion");
         if (motion !== "on" && motion !== "off") {
