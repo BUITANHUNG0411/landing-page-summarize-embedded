@@ -1,0 +1,22 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export const getStaticPaths = (async () => {
+  const course = await getEntry("course", "course");
+  return (course?.data.lessons ?? []).map((lesson) => ({
+    params: { id: lesson.id },
+    props: { lesson },
+  }));
+}) satisfies GetStaticPaths;
+
+const { lesson } = Astro.props;
+---
+
+<BaseLayout title={`Bài ${lesson.number} – ${lesson.title}`}>
+  <main>
+    <h1>Bài {lesson.number} – {lesson.title}</h1>
+    <p>Chưa học.</p>
+  </main>
+</BaseLayout>

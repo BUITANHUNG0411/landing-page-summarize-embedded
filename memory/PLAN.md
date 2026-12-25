@@ -3,10 +3,10 @@
 The agent ticks `[x]` when a task is done. Every milestone has criteria I can approve in the browser; a milestone only counts as finished once I have approved it.
 
 ## M0 – Initialization
-- [ ] Astro + React + Tailwind v4 + shadcn/ui + Motion + Lucide + Playwright project (`/init`)
-- [ ] Content schema and `course.json` with all 24 lessons
-- [ ] The `dev`, `build`, `check`, `shots`, `qa` scripts all run
-- [ ] First commit
+- [x] Astro + React + Tailwind v4 + shadcn/ui + Motion + Lucide + Playwright project (`/init`)
+- [x] Content schema and `course.json` with all 24 lessons
+- [x] The `dev`, `build`, `check`, `shots`, `qa` scripts all run
+- [x] First commit
 
 **I approve by:** running `npm run dev` and opening http://localhost:4321 to see an empty page with no errors.
 

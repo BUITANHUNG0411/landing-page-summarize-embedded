@@ -2,6 +2,13 @@
 
 One entry per decision, newest at the top. Record: the date, the decision, the reason, and who decided (me, or the agent proposed and I agreed). Never delete an old entry; when a decision is superseded, add a new entry saying which one it replaces.
 
+## 2026-12-25 – Installed versions at /init, and the Node upgrade
+Installed: astro 7.5.3, @astrojs/react 7.1.11, react / react-dom 19.3.1, @tailwindcss/vite + tailwindcss 4.3.5, motion 15.0.3, lucide-react 1.96.0, zod 4.6.7; dev: @astrojs/check 0.9.12, @playwright/test 1.66.1, typescript 6.0.3. shadcn/ui initialised with style `base-nova`, base colour `neutral`, CSS variables on, alias `@/*` → `./src/*`.
+
+Astro 7 requires Node >= 22.23.4 and the machine had 22.14.0, installed by hand under `~/.local/node` rather than by dnf. I chose to upgrade Node rather than hold Astro back at 6.x. The official v22.24.0 tarball was verified against nodejs.org's SHASUMS256.txt and unpacked over `~/.local/node`; the previous install is backed up at `~/.local/node.bak-20261225` and every global tool (codex, repomix, codegraph, playwright-cli, ocr) still works. `.nvmrc` pins v22.24.0 and `package.json` `engines.node` is `>=22.23.4`. My decision.
+
+`astro:content` no longer re-exports `z` in Astro 7, so `zod` is imported directly and pinned as a dependency; it was already on the approved list in `docs/04-TECH.md`.
+
 ## 2026-12-25 – Tool permissions configured for both tools
 `opencode.json` and `.claude/settings.json` let the agent work without approving each command inside the project: edits, npm scripts, the packages in `docs/04-TECH.md` section 1, and Playwright's browser download. Still asked: `rm`, `sudo`, `dnf`, `git push`, `git reset --hard`, `git clean`, and anything outside the project directory. Refused: `dd`, `mkfs`, reading `.env`. I type my own sudo password and passwordless sudo is never configured. The two files are written differently because OpenCode takes the **last** matching rule (broad rules first, exceptions last) while Claude Code resolves deny > ask > allow. OpenCode's older `permission` key is deprecated in the published schema, so the current `permissions` ruleset form is used; the installed build (v2.5.1) carries `Permission.Ruleset` and accepts it. My decision.
 

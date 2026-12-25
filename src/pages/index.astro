@@ -1,0 +1,17 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const course = await getEntry("course", "course");
+const lessons = course?.data.lessons ?? [];
+---
+
+<BaseLayout
+  title="Khóa STM32F103 Blue Pill"
+  description="Hành trình tự học 24 bài STM32F103 Blue Pill."
+>
+  <main>
+    <h1>Khóa STM32F103 Blue Pill</h1>
+    <p>Trang đang được dựng. Lộ trình {lessons.length} bài.</p>
+  </main>
+</BaseLayout>
