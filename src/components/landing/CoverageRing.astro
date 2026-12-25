@@ -3,10 +3,11 @@ interface Props {
   /** 0 to 1. */
   ratio: number;
   label: string;
-  value: string;
+  done: number;
+  total: number;
 }
 
-const { ratio, label, value } = Astro.props;
+const { ratio, label, done, total } = Astro.props;
 
 const RADIUS = 52;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
@@ -18,7 +19,7 @@ const filled = CIRCUMFERENCE * Math.min(1, Math.max(0, ratio));
     viewBox="0 0 128 128"
     class="size-32 shrink-0 -rotate-90"
     role="img"
-    aria-label={`${value} ${label}`}
+    aria-label={`${done} trên ${total} ${label}`}
   >
     <circle
       cx="64"
@@ -43,7 +44,9 @@ const filled = CIRCUMFERENCE * Math.min(1, Math.max(0, ratio));
     />
   </svg>
   <div>
-    <p class="text-h1 font-bold tabular-nums">{value}</p>
+    <p class="text-h1 font-bold tabular-nums">
+      <span data-count-up={done}>{done}</span> / {total}
+    </p>
     <p class="text-muted-foreground">{label}</p>
   </div>
 </div>

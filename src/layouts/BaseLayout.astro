@@ -1,4 +1,6 @@
 ---
+import { ClientRouter } from "astro:transitions";
+
 import "../styles/global.css";
 
 interface Props {
@@ -35,10 +37,12 @@ const { title, description = "", noindex = false } = Astro.props;
       crossorigin
     />
 
-    {/* Restores theme and motion before the first paint, so nothing flashes. */}
+    <ClientRouter />
+
+    {/* Restores theme and motion before the first paint, so nothing flashes.
+        Runs again after a view transition, which replaces the html attributes. */}
     <script is:inline>
       (function () {
-        var root = document.documentElement;
         function stored(key) {
           try {
             return localStorage.getItem(key);
@@ -46,21 +50,26 @@ const { title, description = "", noindex = false } = Astro.props;
             return null;
           }
         }
-        var theme = stored("stm32:theme");
-        if (theme !== "light" && theme !== "dark") {
-          theme = window.matchMedia("(prefers-color-scheme: light)").matches
-            ? "light"
-            : "dark";
-        }
-        root.classList.toggle("dark", theme === "dark");
+        function applyPrefs() {
+          var root = document.documentElement;
+          var theme = stored("stm32:theme");
+          if (theme !== "light" && theme !== "dark") {
+            theme = window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+          }
+          root.classList.toggle("dark", theme === "dark");
 
-        var motion = stored("stm32:motion");
-        if (motion !== "on" && motion !== "off") {
-          motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "off"
-            : "on";
+          var motion = stored("stm32:motion");
+          if (motion !== "on" && motion !== "off") {
+            motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "off"
+              : "on";
+          }
+          root.dataset.motion = motion;
         }
-        root.dataset.motion = motion;
+        applyPrefs();
+        document.addEventListener("astro:after-swap", applyPrefs);
       })();
     </script>
   </head>
@@ -68,3 +77,7 @@ const { title, description = "", noindex = false } = Astro.props;
     <slot />
   </body>
 </html>
+
+<script>
+  import "@/lib/toggles";
+</script>

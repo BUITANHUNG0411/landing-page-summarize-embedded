@@ -1,6 +1,6 @@
 ---
-import { MotionToggle } from "@/components/MotionToggle";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import MotionToggle from "@/components/MotionToggle.astro";
+import ThemeToggle from "@/components/ThemeToggle.astro";
 
 interface Props {
   /** Links shown on wide screens. */
@@ -43,8 +43,8 @@ const { links = [] } = Astro.props;
           </nav>
         )
       }
-      <MotionToggle client:load />
-      <ThemeToggle client:load />
+      <MotionToggle />
+      <ThemeToggle />
     </div>
   </div>
 </header>

@@ -18,7 +18,7 @@ import {
   spring,
   staggerContainer,
 } from "@/lib/motion";
-import { useMotionEnabled } from "@/lib/prefs";
+import { useMotionEnabled } from "@/lib/use-prefs";
 
 /** One labelled box in the gallery. */
 function Demo({

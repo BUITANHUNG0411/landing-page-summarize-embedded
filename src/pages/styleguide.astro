@@ -3,8 +3,8 @@ import { Code } from "astro:components";
 import { ArrowRight, Loader2 } from "lucide-react";
 
 import StatusBadge from "@/components/StatusBadge.astro";
-import { MotionToggle } from "@/components/MotionToggle";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import MotionToggle from "@/components/MotionToggle.astro";
+import ThemeToggle from "@/components/ThemeToggle.astro";
 import { MotionGallery } from "@/components/styleguide/MotionGallery";
 import { Button } from "@/components/ui/button";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -111,8 +111,8 @@ static void led_init(void) {
           </p>
         </div>
         <div class="flex items-center gap-2">
-          <MotionToggle client:load />
-          <ThemeToggle client:load />
+          <MotionToggle />
+          <ThemeToggle />
         </div>
       </div>
     </header>

@@ -1,0 +1,13 @@
+---
+import { Zap, ZapOff } from "lucide-react";
+---
+
+<button
+  type="button"
+  data-motion-toggle
+  aria-label="Bật hoặc tắt hiệu ứng chuyển động"
+  class="grid size-9 place-items-center rounded-lg border border-border bg-background text-foreground transition-colors duration-(--duration-instant) hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:bg-input/30 dark:hover:bg-input/50"
+>
+  <Zap aria-hidden="true" className="size-4 motion-off:hidden" />
+  <ZapOff aria-hidden="true" className="hidden size-4 motion-off:block" />
+</button>

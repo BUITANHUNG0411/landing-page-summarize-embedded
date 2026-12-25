@@ -1,11 +1,9 @@
 /**
  * Reader preferences: theme and motion. They live as attributes on <html> so
  * CSS can react without JavaScript, and are mirrored into localStorage. The
- * inline boot script in BaseLayout.astro restores them before the first paint;
- * these helpers are the React side.
+ * inline boot script in BaseLayout.astro restores them before the first paint.
+ * This file pulls in no framework; the React hooks live in use-prefs.ts.
  */
-import { useSyncExternalStore } from "react";
-
 export type Theme = "light" | "dark";
 
 export const STORAGE_KEY = {
@@ -27,7 +25,8 @@ function announce(): void {
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
-function subscribe(onChange: () => void): () => void {
+/** Used by the React hooks in src/lib/use-prefs.ts. */
+export function subscribe(onChange: () => void): () => void {
   window.addEventListener(CHANGE_EVENT, onChange);
   return () => window.removeEventListener(CHANGE_EVENT, onChange);
 }
@@ -52,14 +51,3 @@ export function setMotionEnabled(enabled: boolean): void {
   announce();
 }
 
-export function useTheme(): Theme {
-  return useSyncExternalStore(subscribe, getTheme, () => "dark" as Theme);
-}
-
-/**
- * False while rendering on the server, so the markup Astro ships is already the
- * finished state of every effect. JavaScript only adds the movement on top.
- */
-export function useMotionEnabled(): boolean {
-  return useSyncExternalStore(subscribe, getMotionEnabled, () => false);
-}

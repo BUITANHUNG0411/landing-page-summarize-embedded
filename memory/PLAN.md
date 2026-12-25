@@ -39,11 +39,11 @@ The agent ticks `[x]` when a task is done. Every milestone has criteria I can ap
 **I approve by:** the layout and content matching the PRD order, and looking good on both phone and laptop.
 
 ## M3 – Landing page motion
-- [ ] 2.5D hero (SVG): blocks flying into the chip, the chip lighting up, tilt following the cursor
-- [ ] Reveal, stagger and draw for the roadmap; count up for the coverage figures
-- [ ] Hover lift and tilt on lesson cards
-- [ ] Smooth transition from a card into the lesson page
-- [ ] Reduced-motion mode
+- [x] 2.5D hero (SVG): blocks flying into the chip, the chip lighting up, tilt following the cursor
+- [x] Reveal, stagger and draw for the roadmap; count up for the coverage figures
+- [x] Hover lift and tilt on lesson cards
+- [x] Smooth transition from a card into the lesson page
+- [x] Reduced-motion mode
 
 **I approve by:** it being smooth in Firefox with no stutter, and still complete with motion switched off.
 

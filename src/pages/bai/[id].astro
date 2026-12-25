@@ -16,7 +16,9 @@ const { lesson } = Astro.props;
 
 <BaseLayout title={`Bài ${lesson.number} – ${lesson.title}`}>
   <main>
-    <h1>Bài {lesson.number} – {lesson.title}</h1>
-    <p>Chưa học.</p>
+    <div transition:name={`lesson-${lesson.id}`}>
+      <h1>Bài {lesson.number} – {lesson.title}</h1>
+    </div>
+    <p>Chưa có hướng dẫn.</p>
   </main>
 </BaseLayout>

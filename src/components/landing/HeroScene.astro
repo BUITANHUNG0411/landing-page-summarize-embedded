@@ -45,7 +45,8 @@ const pins = Array.from({ length: 9 }, (_, index) => {
 
 <svg
   viewBox="0 0 760 440"
-  class={`h-auto w-full ${className}`}
+  data-hero-scene
+  class={`h-auto w-full origin-center ${className}`}
   role="img"
   aria-labelledby="hero-scene-title hero-scene-desc"
 >
@@ -57,12 +58,12 @@ const pins = Array.from({ length: 9 }, (_, index) => {
 
   <!-- the path the blocks travel along -->
   <path
+    data-hero-path
     d="M 60 186 C 120 116, 230 84, 320 98 C 400 110, 452 146, 474 198"
     fill="none"
     class="stroke-border"
     stroke-width="2"
     stroke-linecap="round"
-    stroke-dasharray="4 8"
   />
 
   <!-- the board, drawn as a thin isometric slab -->
@@ -108,13 +109,13 @@ const pins = Array.from({ length: 9 }, (_, index) => {
   </g>
 
   <!-- the LED, lit -->
-  <g>
+  <g data-hero-led class="origin-[636px_268px]">
     <circle cx="636" cy="268" r="14" class="fill-success opacity-20" />
     <circle cx="636" cy="268" r="6" class="fill-success" />
   </g>
 
   <!-- the chip, raised off the board, with a face -->
-  <g>
+  <g data-hero-chip class="origin-[476px_266px]">
     <path
       d="M 399 283 L 399 267 L 447 318 L 447 334 Z"
       class="fill-seg-bss opacity-60"
@@ -159,7 +160,12 @@ const pins = Array.from({ length: 9 }, (_, index) => {
     blocks.map((block) => {
       const faces = cube(block.x, block.y);
       return (
-        <g>
+        <g
+          data-hero-block
+          data-hero-x={block.x}
+          data-hero-y={block.y}
+          style={`transform-origin:${block.x}px ${block.y}px`}
+        >
           <path d={faces.left} class={`${block.fill} opacity-55`} />
           <path d={faces.right} class={`${block.fill} opacity-35`} />
           <path

@@ -5,6 +5,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Lets a component show a different face when the reader turned motion off.
+   The attribute is set before the first paint, so nothing flashes. */
+@custom-variant motion-off (&:is([data-motion="off"] *));
+
 /* ---------------------------------------------------------------------------
    Theme mapping. Components only ever use these names; the raw values live in
    the two colour blocks further down, one for light mode and one for dark.

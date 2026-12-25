@@ -2,6 +2,16 @@
 
 One entry per decision, newest at the top. Record: the date, the decision, the reason, and who decided (me, or the agent proposed and I agreed). Never delete an old entry; when a decision is superseded, add a new entry saying which one it replaces.
 
+## 2026-12-25 – Landing-page motion runs on Motion's DOM API, and the toggles are plain HTML
+Decided by the agent while building M3:
+
+- The landing page carries **no framework JavaScript**. Its motion lives in `src/lib/landing-motion.ts` and uses Motion's DOM API (`animate`, `inView`, `hover`) instead of React islands, because hydrating 24 roadmap cards to fade them in would cost far more than the effect is worth. Every effect is additive: the built markup is already the finished state and the script only adds movement.
+- `ThemeToggle` and `MotionToggle` became `.astro` components with a delegated click handler in `src/lib/toggles.ts`. Keeping them as React islands pulled React onto every page: the landing page went from **122.7 KB to 38.9 KB gzip**, and a lesson page from 5.7 KB to 6.4 KB with no React at all. `src/lib/prefs.ts` is now framework-free and the React hooks moved to `src/lib/use-prefs.ts`, which only `/styleguide` loads.
+- A `motion-off:` Tailwind variant was added so a component can show a different face when motion is off, without waiting for JavaScript.
+- Astro's `ClientRouter` is switched on for the card-to-lesson transition. A view transition replaces the `<html>` attributes, so the inline boot script re-applies the theme on `astro:after-swap`.
+
+Checked: the hero chain finishes in about 1.9 s (budget 3 s), reduced motion leaves every element at full opacity and no transform, the theme survives a navigation, and CLS is 0 on every page.
+
 ## 2026-12-25 – The site is a public guide for beginners, not a study diary
 The site stops being a record of my own learning and becomes a free, public guide for someone starting the STM32F103 Blue Pill course. Nothing on it records how far anyone has studied. `docs/01-PRD.md`, `docs/05-CONTENT.md` and `docs/workflows/update-lesson.md` were rewritten around that, and the data model with them:
 

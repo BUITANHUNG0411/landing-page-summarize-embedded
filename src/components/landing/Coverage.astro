@@ -15,7 +15,7 @@ const groups = groupedLessons(lessons).map((entry) => ({
 }));
 ---
 
-<section id="tien-do" class="flex flex-col gap-6">
+<section id="tien-do" data-reveal class="flex flex-col gap-6">
   <div>
     <h2 class="text-h2 font-bold">Hướng dẫn đã viết tới đâu</h2>
     <p class="prose-measure mt-2 text-muted-foreground">
@@ -27,11 +27,12 @@ const groups = groupedLessons(lessons).map((entry) => ({
   <div class="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-10">
     <CoverageRing
       ratio={total.ratio}
-      value={`${total.done} / ${total.total}`}
+      done={total.done}
+      total={total.total}
       label="chương đã có hướng dẫn"
     />
 
-    <ul class="grid gap-3 sm:grid-cols-2">
+    <ul data-stagger-group class="grid gap-3 sm:grid-cols-2">
       {
         groups.map((group) => (
           <li class="rounded-lg border border-border bg-card p-4 shadow-low">
