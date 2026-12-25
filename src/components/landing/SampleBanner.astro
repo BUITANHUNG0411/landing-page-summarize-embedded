@@ -1,0 +1,20 @@
+---
+import { FlaskConical } from "lucide-react";
+
+import { ui } from "@/lib/strings";
+---
+
+<aside
+  class="border-b border-warning/30 bg-warning/10"
+  aria-label={ui.sampleTitle}
+>
+  <div
+    class="mx-auto flex w-full max-w-(--container-page) items-start gap-3 px-4 py-3"
+  >
+    <FlaskConical aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-warning" />
+    <p class="text-caption">
+      <strong class="font-medium">{ui.sampleTitle}.</strong>{" "}
+      <span class="text-muted-foreground">{ui.sampleBody}</span>
+    </p>
+  </div>
+</aside>

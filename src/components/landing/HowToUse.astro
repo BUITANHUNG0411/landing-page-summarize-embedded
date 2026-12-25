@@ -1,0 +1,43 @@
+---
+import { CircleHelp, PlayCircle, SquareCheck } from "lucide-react";
+
+const steps = [
+  {
+    icon: CircleHelp,
+    title: "Đọc phần vì sao trước",
+    body: "Mỗi chương mở đầu bằng lý do bước đó tồn tại. Hiểu lý do rồi thì các lệnh phía sau không còn là phép thuật.",
+  },
+  {
+    icon: PlayCircle,
+    title: "Tự gõ lại từng bước",
+    body: "Phần thực hành ghi đủ lệnh. Gõ bằng tay, đừng chép cả khối: lỗi gõ sai là lúc học được nhiều nhất.",
+  },
+  {
+    icon: SquareCheck,
+    title: "Tự kiểm tra ở cuối chương",
+    body: "Vài câu hỏi ngắn kèm giải thích. Trả lời sai thì quay lại đúng phần đã nói về nó.",
+  },
+];
+---
+
+<section class="flex flex-col gap-6">
+  <h2 class="text-h2 font-bold">Dùng hướng dẫn này thế nào</h2>
+  <ol data-stagger-group class="grid gap-4 md:grid-cols-3">
+    {
+      steps.map((step, index) => (
+        <li class="flex flex-col gap-3 rounded-lg border border-border bg-card p-5 shadow-low">
+          <div class="flex items-center gap-3">
+            <span class="grid size-10 place-items-center rounded-sm bg-secondary/15 text-secondary">
+              <step.icon aria-hidden="true" className="size-5" />
+            </span>
+            <span class="font-mono text-caption text-muted-foreground">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          </div>
+          <h3 class="text-h3 font-medium">{step.title}</h3>
+          <p class="text-caption text-muted-foreground">{step.body}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>

@@ -1,0 +1,65 @@
+---
+import { ArrowUpRight } from "lucide-react";
+
+import { lessonState, type CourseLesson } from "@/lib/course";
+
+interface Props {
+  lesson: CourseLesson;
+}
+
+const { lesson } = Astro.props;
+const state = lessonState(lesson);
+
+/** Full class strings, so Tailwind can find them while scanning. */
+const accent = {
+  done: "text-status-done border-status-done/40 bg-status-done/12",
+  partial: "text-status-partial border-status-partial/40 bg-status-partial/12",
+  todo: "text-status-todo border-border bg-muted",
+} as const;
+
+const chapterText =
+  lesson.chaptersTotal === 0
+    ? "Chưa rõ số chương"
+    : state === "todo"
+      ? `Chưa có hướng dẫn · ${lesson.chaptersTotal} chương`
+      : `${lesson.chaptersDone}/${lesson.chaptersTotal} chương đã có hướng dẫn`;
+---
+
+<a
+  href={`/bai/${lesson.id}`}
+  data-lesson-card
+  class="group flex h-full flex-col gap-3 rounded-lg border border-border bg-card p-4 shadow-low transition-colors duration-(--duration-instant) hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+>
+  <div class="flex items-start justify-between gap-3">
+    <span
+      class:list={[
+        "grid size-9 shrink-0 place-items-center rounded-sm border font-mono text-caption font-medium tabular-nums",
+        accent[state],
+      ]}
+      aria-hidden="true"
+    >
+      {String(lesson.number).padStart(2, "0")}
+    </span>
+    <ArrowUpRight
+      aria-hidden="true"
+      className="size-4 shrink-0 text-muted-foreground transition-colors duration-(--duration-instant) group-hover:text-primary"
+    />
+  </div>
+
+  <h3 class="font-medium leading-snug">
+    Bài {lesson.number} — {lesson.shortTitle}
+  </h3>
+
+  <p class="mt-auto text-caption text-muted-foreground">{chapterText}</p>
+
+  {
+    lesson.chaptersTotal > 0 && (
+      <div class="h-1.5 overflow-hidden rounded-sm bg-muted" aria-hidden="true">
+        <div
+          class="h-full rounded-sm bg-primary"
+          style={`width:${Math.round((lesson.chaptersDone / lesson.chaptersTotal) * 100)}%`}
+        />
+      </div>
+    )
+  }
+</a>

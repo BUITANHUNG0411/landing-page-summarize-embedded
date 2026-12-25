@@ -1,0 +1,68 @@
+---
+import LessonCard from "@/components/landing/LessonCard.astro";
+import { coverage, groupedLessons, type CourseLesson } from "@/lib/course";
+import { groupLabel } from "@/lib/strings";
+
+interface Props {
+  lessons: CourseLesson[];
+}
+
+const { lessons } = Astro.props;
+const groups = groupedLessons(lessons);
+
+/** "Bài 1–6", or just "Bài 24" when a group holds a single lesson. */
+function range(group: CourseLesson[]): string {
+  const first = group[0]?.number;
+  const last = group.at(-1)?.number;
+  if (first === undefined) return "";
+  return first === last ? `Bài ${first}` : `Bài ${first}–${last}`;
+}
+
+const groupBlurb = {
+  foundation:
+    "Nối được máy với chip, hiểu một file C đi qua những bước nào để thành firmware.",
+  peripherals:
+    "Điều khiển chân, bộ định thời, ADC, và nói chuyện bằng UART, SPI, I²C.",
+  "vehicle-bus": "Các mạng dùng trên xe: LIN, CAN, CAN FD và FlexRay.",
+  capstone: "Ghép mọi thứ lại thành một hệ thống hai ECU chạy được.",
+} as const;
+---
+
+<section id="lo-trinh" class="flex flex-col gap-8">
+  <div>
+    <h2 class="text-h2 font-bold">Lộ trình 24 bài</h2>
+    <p class="prose-measure mt-2 text-muted-foreground">
+      Bốn nhóm, đi từ chỗ cắm dây cho tới một hệ thống hai ECU. Mỗi bài gồm
+      nhiều chương; bấm vào thẻ để mở bài.
+    </p>
+  </div>
+
+  {
+    groups.map((group) => {
+      const stats = coverage(group.lessons);
+      return (
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border pb-2">
+            <h3 class="text-h3 font-medium">{groupLabel[group.group]}</h3>
+            <p class="font-mono text-caption text-muted-foreground tabular-nums">
+              {range(group.lessons)} · {stats.done}/{stats.total} chương
+            </p>
+          </div>
+          <p class="prose-measure text-caption text-muted-foreground">
+            {groupBlurb[group.group]}
+          </p>
+          <ul
+            data-stagger-group
+            class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          >
+            {group.lessons.map((lesson) => (
+              <li class="h-full">
+                <LessonCard lesson={lesson} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    })
+  }
+</section>

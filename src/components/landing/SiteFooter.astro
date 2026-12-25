@@ -1,0 +1,22 @@
+---
+interface Props {
+  updated: string;
+  source: string;
+}
+
+const { updated, source } = Astro.props;
+---
+
+<footer class="border-t border-border bg-card/40">
+  <div
+    class="mx-auto flex w-full max-w-(--container-page) flex-col gap-4 px-4 py-10 text-caption text-muted-foreground"
+  >
+    <p class="prose-measure">{source}</p>
+    <p class="prose-measure">
+      Trang hướng dẫn này do mình viết lại bằng lời của mình, không chép nội dung
+      gốc. Chữ Be Vietnam Pro và JetBrains Mono theo giấy phép OFL. Site dựng bằng
+      Astro, React, Tailwind CSS và Motion; biểu tượng của Lucide.
+    </p>
+    <p>Cập nhật lần cuối: {updated}</p>
+  </div>
+</footer>

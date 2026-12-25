@@ -1,0 +1,55 @@
+---
+import { ArrowRight, Map } from "lucide-react";
+
+import HeroScene from "@/components/landing/HeroScene.astro";
+import { buttonVariants } from "@/components/ui/button";
+
+interface Props {
+  /** Where "bắt đầu" goes: the first lesson that has a guide. */
+  startHref: string;
+  startLabel: string;
+}
+
+const { startHref, startLabel } = Astro.props;
+---
+
+<section class="grid items-center gap-10 py-12 lg:grid-cols-[1.1fr_1fr] lg:py-20">
+  <div class="flex flex-col items-start gap-6">
+    <p
+      class="rounded-sm border border-primary/30 bg-primary/10 px-3 py-1 text-caption font-medium text-primary"
+    >
+      Hướng dẫn miễn phí · tiếng Việt
+    </p>
+
+    <h1 class="text-h1 font-bold text-balance">
+      Học STM32F103 Blue Pill <span class="text-primary">từ con số không</span>
+    </h1>
+
+    <p class="prose-measure text-muted-foreground">
+      24 bài, mỗi bài chia thành nhiều chương. Mỗi chương nói <strong
+        class="font-medium text-foreground">vì sao cần bước này</strong
+      > trước, rồi mới tới việc gõ gì, chạy ra sao, và chỗ người mới hay hiểu sai.
+      Cuối chương có vài câu để tự kiểm tra.
+    </p>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <a href={startHref} class={buttonVariants({ size: "xl" })}>
+        {startLabel}
+        <ArrowRight aria-hidden="true" />
+      </a>
+      <a href="#lo-trinh" class={buttonVariants({ size: "xl", variant: "outline" })}>
+        <Map aria-hidden="true" />
+        Xem lộ trình
+      </a>
+    </div>
+  </div>
+
+  <div class="relative">
+    <div
+      class="pointer-events-none absolute inset-0 -z-10 vibe-glow blur-2xl"
+      aria-hidden="true"
+    >
+    </div>
+    <HeroScene />
+  </div>
+</section>

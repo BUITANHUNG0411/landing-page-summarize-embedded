@@ -1,17 +1,49 @@
 ---
 import { getEntry } from "astro:content";
-import BaseLayout from "../layouts/BaseLayout.astro";
+
+import Coverage from "@/components/landing/Coverage.astro";
+import Hero from "@/components/landing/Hero.astro";
+import HowToUse from "@/components/landing/HowToUse.astro";
+import Roadmap from "@/components/landing/Roadmap.astro";
+import SampleBanner from "@/components/landing/SampleBanner.astro";
+import SiteFooter from "@/components/landing/SiteFooter.astro";
+import SiteHeader from "@/components/landing/SiteHeader.astro";
+import StartHere from "@/components/landing/StartHere.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { readyLessons, type CourseLesson } from "@/lib/course";
 
 const course = await getEntry("course", "course");
-const lessons = course?.data.lessons ?? [];
+const data = course!.data;
+const lessons = data.lessons as CourseLesson[];
+
+const first = readyLessons(lessons, 1)[0];
+const startHref = first ? `/bai/${first.id}` : "#lo-trinh";
+const startLabel = first ? `Bắt đầu từ bài ${first.number}` : "Xem lộ trình";
 ---
 
 <BaseLayout
-  title="Khóa STM32F103 Blue Pill"
-  description="Hành trình tự học 24 bài STM32F103 Blue Pill."
+  title="Học STM32F103 Blue Pill từ con số không"
+  description="Hướng dẫn tiếng Việt miễn phí cho người mới bắt đầu với STM32F103 Blue Pill: 24 bài, mỗi chương giải thích vì sao cần bước đó trước khi nói phải gõ gì."
 >
-  <main>
-    <h1>Khóa STM32F103 Blue Pill</h1>
-    <p>Trang đang được dựng. Lộ trình {lessons.length} bài.</p>
+  {data.sample && <SampleBanner />}
+  <SiteHeader
+    links={[
+      { label: "Lộ trình", href: "#lo-trinh" },
+      { label: "Bắt đầu", href: "#bat-dau" },
+    ]}
+  />
+
+  <main class="vibe-glow">
+    <div
+      class="mx-auto flex w-full max-w-(--container-page) flex-col gap-20 px-4 pb-24"
+    >
+      <Hero startHref={startHref} startLabel={startLabel} />
+      <Coverage lessons={lessons} />
+      <StartHere lessons={lessons} />
+      <Roadmap lessons={lessons} />
+      <HowToUse />
+    </div>
   </main>
+
+  <SiteFooter updated={data.updated} source={data.source} />
 </BaseLayout>

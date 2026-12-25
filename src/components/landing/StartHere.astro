@@ -1,0 +1,53 @@
+---
+import { ArrowRight } from "lucide-react";
+
+import { readyLessons, type CourseLesson } from "@/lib/course";
+
+interface Props {
+  lessons: CourseLesson[];
+}
+
+const { lessons } = Astro.props;
+const ready = readyLessons(lessons);
+---
+
+<section id="bat-dau" class="flex flex-col gap-6">
+  <div>
+    <h2 class="text-h2 font-bold">Bắt đầu từ đây</h2>
+    <p class="prose-measure mt-2 text-muted-foreground">
+      {
+        ready.length > 0
+          ? "Những bài đã có hướng dẫn để đọc ngay. Cứ đi theo thứ tự."
+          : "Chưa có bài nào sẵn sàng. Hướng dẫn đầu tiên sẽ xuất hiện ở đây."
+      }
+    </p>
+  </div>
+
+  {
+    ready.length > 0 && (
+      <ul data-stagger-group class="grid gap-3 md:grid-cols-3">
+        {ready.map((lesson, index) => (
+          <li class="h-full">
+            <a
+              href={`/bai/${lesson.id}`}
+              data-lesson-card
+              class="group flex h-full flex-col gap-3 rounded-2xl border border-border bg-card p-5 shadow-mid transition-colors duration-(--duration-instant) hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              <span class="font-mono text-caption text-primary">
+                Bước {index + 1}
+              </span>
+              <h3 class="text-h3 font-medium leading-snug">{lesson.title}</h3>
+              <p class="mt-auto flex items-center gap-1.5 text-caption text-muted-foreground">
+                {lesson.chaptersDone}/{lesson.chaptersTotal} chương
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-(--duration-fast) group-hover:translate-x-1"
+                />
+              </p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</section>

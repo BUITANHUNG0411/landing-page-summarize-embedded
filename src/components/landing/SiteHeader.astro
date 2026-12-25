@@ -1,0 +1,50 @@
+---
+import { MotionToggle } from "@/components/MotionToggle";
+import { ThemeToggle } from "@/components/ThemeToggle";
+
+interface Props {
+  /** Links shown on wide screens. */
+  links?: { label: string; href: string }[];
+}
+
+const { links = [] } = Astro.props;
+---
+
+<header class="glass sticky top-0 z-20 border-b border-border">
+  <div
+    class="mx-auto flex w-full max-w-(--container-page) items-center justify-between gap-4 px-4 py-3"
+  >
+    <a
+      href="/"
+      class="flex items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+    >
+      <span
+        class="grid size-8 place-items-center rounded-sm bg-primary/15 font-mono text-caption font-medium text-primary"
+        aria-hidden="true">F1</span
+      >
+      <span class="flex flex-col leading-tight">
+        <span class="font-medium">STM32F103 Blue Pill</span>
+        <span class="text-caption text-muted-foreground">Hướng dẫn cho người mới</span>
+      </span>
+    </a>
+
+    <div class="flex items-center gap-2">
+      {
+        links.length > 0 && (
+          <nav aria-label="Mục chính" class="mr-2 hidden gap-1 sm:flex">
+            {links.map((link) => (
+              <a
+                href={link.href}
+                class="rounded-sm px-3 py-1.5 text-caption text-muted-foreground transition-colors duration-(--duration-instant) hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        )
+      }
+      <MotionToggle client:load />
+      <ThemeToggle client:load />
+    </div>
+  </div>
+</header>

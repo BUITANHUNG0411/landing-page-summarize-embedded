@@ -30,11 +30,11 @@ The agent ticks `[x]` when a task is done. Every milestone has criteria I can ap
 **I approve by:** nothing on the site reading like a diary, and every lesson page carrying the source credit line.
 
 ## M2 – Static landing page (sample data, clearly labelled as sample)
-- [ ] Hero (static image first)
-- [ ] Coverage: how many chapters have a guide
-- [ ] The 24-lesson roadmap, 4 groups
-- [ ] Start here, How to use this guide, Footer
-- [ ] Responsive 360 px → wide screens
+- [x] Hero (static isometric SVG first)
+- [x] Coverage: how many chapters have a guide
+- [x] The 24-lesson roadmap, 4 groups
+- [x] Start here, How to use this guide, Footer
+- [x] Responsive 360 px → wide screens
 
 **I approve by:** the layout and content matching the PRD order, and looking good on both phone and laptop.
 

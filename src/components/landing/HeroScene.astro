@@ -1,0 +1,184 @@
+---
+/**
+ * The isometric build chain: six blocks travelling along a curve into the
+ * Blue Pill chip, which lights its LED. Drawn by us, recoloured from tokens.
+ * Static at this milestone; M3 animates it.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+
+/** Centre of each block, along the curve, and the stage it stands for. */
+const blocks = [
+  { x: 62, y: 176, label: ".c", fill: "fill-stage-1", stroke: "stroke-stage-1" },
+  { x: 146, y: 124, label: ".i", fill: "fill-stage-2", stroke: "stroke-stage-2" },
+  { x: 238, y: 98, label: ".s", fill: "fill-stage-3", stroke: "stroke-stage-3" },
+  { x: 330, y: 100, label: ".o", fill: "fill-stage-4", stroke: "stroke-stage-4" },
+  { x: 408, y: 130, label: ".elf", fill: "fill-stage-5", stroke: "stroke-stage-5" },
+  { x: 462, y: 182, label: ".bin", fill: "fill-stage-6", stroke: "stroke-stage-6" },
+];
+
+/** One small isometric cube: top face, then the two visible side faces. */
+const cube = (x: number, y: number) => ({
+  top: `M ${x} ${y - 11} L ${x + 16} ${y - 2} L ${x} ${y + 7} L ${x - 16} ${y - 2} Z`,
+  left: `M ${x - 16} ${y - 2} L ${x} ${y + 7} L ${x} ${y + 21} L ${x - 16} ${y + 12} Z`,
+  right: `M ${x} ${y + 7} L ${x + 16} ${y - 2} L ${x + 16} ${y + 12} L ${x} ${y + 21} Z`,
+});
+
+/** Pin strokes along the two long edges of the board. */
+const pins = Array.from({ length: 9 }, (_, index) => {
+  const t = (index + 1) / 10;
+  return {
+    x1: 300 + 240 * t,
+    y1: 300 - 120 * t,
+    x2: 300 + 240 * t - 14,
+    y2: 300 - 120 * t + 7,
+    x3: 460 + 240 * t,
+    y3: 385 - 120 * t,
+    x4: 460 + 240 * t + 14,
+    y4: 385 - 120 * t - 7,
+  };
+});
+---
+
+<svg
+  viewBox="0 0 760 440"
+  class={`h-auto w-full ${className}`}
+  role="img"
+  aria-labelledby="hero-scene-title hero-scene-desc"
+>
+  <title id="hero-scene-title">Chuỗi biên dịch đi vào chip Blue Pill</title>
+  <desc id="hero-scene-desc">
+    Sáu khối mang tên .c, .i, .s, .o, .elf và .bin nối nhau theo một đường cong
+    và đi vào con chip STM32F103 trên bo Blue Pill, làm đèn trên bo sáng lên.
+  </desc>
+
+  <!-- the path the blocks travel along -->
+  <path
+    d="M 60 186 C 120 116, 230 84, 320 98 C 400 110, 452 146, 474 198"
+    fill="none"
+    class="stroke-border"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-dasharray="4 8"
+  />
+
+  <!-- the board, drawn as a thin isometric slab -->
+  <g>
+    <path
+      d="M 300 318 L 460 403 L 460 385 L 300 300 Z"
+      class="fill-seg-text opacity-70"
+    />
+    <path
+      d="M 460 403 L 700 283 L 700 265 L 460 385 Z"
+      class="fill-seg-text opacity-50"
+    />
+    <path
+      d="M 300 300 L 540 180 L 700 265 L 460 385 Z"
+      class="fill-mem-flash opacity-25 stroke-mem-flash"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    {
+      pins.map((pin) => (
+        <>
+          <line
+            x1={pin.x1}
+            y1={pin.y1}
+            x2={pin.x2}
+            y2={pin.y2}
+            class="stroke-warning"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+          <line
+            x1={pin.x3}
+            y1={pin.y3}
+            x2={pin.x4}
+            y2={pin.y4}
+            class="stroke-warning"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+        </>
+      ))
+    }
+  </g>
+
+  <!-- the LED, lit -->
+  <g>
+    <circle cx="636" cy="268" r="14" class="fill-success opacity-20" />
+    <circle cx="636" cy="268" r="6" class="fill-success" />
+  </g>
+
+  <!-- the chip, raised off the board, with a face -->
+  <g>
+    <path
+      d="M 399 283 L 399 267 L 447 318 L 447 334 Z"
+      class="fill-seg-bss opacity-60"
+    />
+    <path
+      d="M 447 334 L 447 318 L 553 266 L 553 282 Z"
+      class="fill-seg-bss opacity-40"
+    />
+    <path
+      d="M 399 267 L 505 215 L 553 266 L 447 318 Z"
+      class="fill-surface stroke-secondary"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+    />
+    <ellipse
+      cx="456"
+      cy="277"
+      rx="4.5"
+      ry="7"
+      class="fill-foreground"
+      transform="rotate(-26 456 277)"
+    />
+    <ellipse
+      cx="496"
+      cy="257"
+      rx="4.5"
+      ry="7"
+      class="fill-foreground"
+      transform="rotate(-26 496 257)"
+    />
+    <path
+      d="M 462 292 Q 478 300, 494 289"
+      fill="none"
+      class="stroke-foreground"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- the six blocks -->
+  {
+    blocks.map((block) => {
+      const faces = cube(block.x, block.y);
+      return (
+        <g>
+          <path d={faces.left} class={`${block.fill} opacity-55`} />
+          <path d={faces.right} class={`${block.fill} opacity-35`} />
+          <path
+            d={faces.top}
+            class={`${block.fill} ${block.stroke} opacity-90`}
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+          <text
+            x={block.x}
+            y={block.y + 40}
+            text-anchor="middle"
+            class="fill-muted-foreground font-mono"
+            font-size="13"
+          >
+            {block.label}
+          </text>
+        </g>
+      );
+    })
+  }
+</svg>
