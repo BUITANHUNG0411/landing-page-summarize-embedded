@@ -2,6 +2,33 @@
 
 One entry per decision, newest at the top. Record: the date, the decision, the reason, and who decided (me, or the agent proposed and I agreed). Never delete an old entry; when a decision is superseded, add a new entry saying which one it replaces.
 
+## 2026-12-25 — Interaction without JavaScript wherever it fits
+
+The flip card for a common mistake and the "đoán trước rồi mở" reveal are
+built from a hidden checkbox and CSS, not from a React island or a script.
+They work with the mouse, by touch and from the keyboard before any
+JavaScript has run, and they cost nothing in bundle size. Only the quiz
+needs state across several questions, so only the quiz is an island.
+
+## 2026-12-25 — Which lesson shows which widget is data, not code
+
+A lesson's JSON carries `widgets: ["pipeline" | "memory-map"]` and, for the
+pipeline, a `pipeline` array of stages. Nothing about lesson 02 or 03 is
+written into a component. The alternative — checking the lesson id inside
+the page — would have put lesson content in code, which `docs/04-TECH.md`
+forbids. The stage data itself is copied from what the chapters already
+say, so no new claim is made.
+
+The memory map draws only the `facts` keys it knows (`flashSize`,
+`sramSize`, `textSize`, `dataSize`, `bssSize`, `stackSize`). There are no
+such facts yet, so it honestly says "Chưa có số liệu".
+
+## 2026-12-25 — Frosted headers went from 72% to 88% opaque
+
+Text scrolling under a sticky header stayed readable through the glass and
+the two layers fought each other. 88% keeps the frosted look and settles
+the header down.
+
 ## 2026-12-25 – Landing-page motion runs on Motion's DOM API, and the toggles are plain HTML
 Decided by the agent while building M3:
 

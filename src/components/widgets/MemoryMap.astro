@@ -1,0 +1,98 @@
+---
+import EmptyState from "@/components/lesson/EmptyState.astro";
+
+interface Fact {
+  value: string;
+  source: string;
+}
+
+interface Props {
+  facts: Record<string, Fact>;
+  /** Shows the component with illustrative numbers, on /styleguide only. */
+  example?: boolean;
+}
+
+const { facts, example = false } = Astro.props;
+
+/**
+ * The map is drawn only from figures that really exist. A key with no fact is
+ * simply not drawn, and with nothing at all the component says so.
+ */
+const regions = [
+  { key: "flashSize", label: "Flash", className: "bg-mem-flash", role: "region" },
+  { key: "sramSize", label: "SRAM", className: "bg-mem-sram", role: "region" },
+] as const;
+
+const segments = [
+  { key: "textSize", label: ".text", className: "bg-seg-text", lives: "Flash" },
+  { key: "dataSize", label: ".data", className: "bg-seg-data", lives: "Flash và SRAM" },
+  { key: "bssSize", label: ".bss", className: "bg-seg-bss", lives: "SRAM" },
+  { key: "stackSize", label: "stack", className: "bg-seg-stack", lives: "SRAM" },
+] as const;
+
+const known = [...regions, ...segments].filter((row) => facts[row.key]);
+const hasData = known.length > 0;
+---
+
+<section class="flex flex-col gap-4">
+  <div>
+    <h2 class="text-h2 font-bold">Bản đồ bộ nhớ</h2>
+    <p class="prose-measure mt-2 text-muted-foreground">
+      Vẽ theo đúng tỉ lệ, và chỉ vẽ những con số đã đo được thật. Mỗi con số
+      kèm theo lệnh đã chạy ra nó.
+    </p>
+  </div>
+
+  {
+    !hasData && !example ? (
+      <EmptyState
+        title="Chưa có số liệu"
+        body="Bản đồ này chỉ vẽ khi đã chạy build thật và ghi lại được kích thước từng vùng. Không có số thì không vẽ."
+      />
+    ) : (
+      <div class="flex flex-col gap-4">
+        {example && (
+          <p class="rounded-sm border border-warning/40 bg-warning/12 px-3 py-1.5 text-caption text-warning">
+            Ví dụ minh họa — các con số dưới đây chỉ để xem bố cục.
+          </p>
+        )}
+
+        <ul class="flex flex-col gap-3">
+          {(example
+            ? [
+                { key: "flash", label: "Flash", className: "bg-mem-flash", value: "—", share: 1, source: "ví dụ" },
+                { key: "text", label: ".text", className: "bg-seg-text", value: "—", share: 0.62, source: "ví dụ" },
+                { key: "data", label: ".data", className: "bg-seg-data", value: "—", share: 0.08, source: "ví dụ" },
+                { key: "bss", label: ".bss", className: "bg-seg-bss", value: "—", share: 0.22, source: "ví dụ" },
+                { key: "stack", label: "stack", className: "bg-seg-stack", value: "—", share: 0.35, source: "ví dụ" },
+              ]
+            : known.map((row) => ({
+                key: row.key,
+                label: row.label,
+                className: row.className,
+                value: facts[row.key].value,
+                share: 1,
+                source: facts[row.key].source,
+              }))
+          ).map((row) => (
+            <li class="flex flex-col gap-1.5">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="font-mono text-caption">{row.label}</span>
+                <span class="font-mono text-caption text-muted-foreground tabular-nums">
+                  {row.value}
+                </span>
+              </div>
+              <div class="h-4 overflow-hidden rounded-sm bg-muted">
+                <div
+                  class:list={["h-full rounded-sm", row.className]}
+                  style={`width:${Math.round(row.share * 100)}%`}
+                />
+              </div>
+              <p class="text-caption text-muted-foreground">Nguồn: {row.source}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</section>

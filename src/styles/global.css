@@ -265,7 +265,7 @@
 
   @supports (backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px)) {
     .glass {
-      background-color: color-mix(in oklab, var(--surface) 72%, transparent);
+      background-color: color-mix(in oklab, var(--surface) 88%, transparent);
       -webkit-backdrop-filter: blur(14px) saturate(140%);
       backdrop-filter: blur(14px) saturate(140%);
     }

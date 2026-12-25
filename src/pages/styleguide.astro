@@ -10,6 +10,9 @@ import SelfCheck from "@/components/lesson/SelfCheck.astro";
 import StepList from "@/components/lesson/StepList.astro";
 import SummaryCard from "@/components/lesson/SummaryCard.astro";
 import TerminalBlock from "@/components/lesson/TerminalBlock.astro";
+import MemoryMap from "@/components/widgets/MemoryMap.astro";
+import { PipelineDiagram } from "@/components/widgets/PipelineDiagram";
+import PredictReveal from "@/components/widgets/PredictReveal.astro";
 import StatusBadge from "@/components/StatusBadge.astro";
 import MotionToggle from "@/components/MotionToggle.astro";
 import ThemeToggle from "@/components/ThemeToggle.astro";
@@ -91,6 +94,12 @@ const shadows = [
 ];
 
 const spacingSteps = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
+
+const samplePipeline = [
+  { id: "c", label: ".c", title: "Mã nguồn C", tool: "", input: "Bạn gõ ra", output: "main.c", command: "" },
+  { id: "i", label: ".i", title: "Sau tiền xử lý", tool: "cpp", input: "main.c và các .h", output: "main.i", command: "arm-none-eabi-gcc -E main.c -o main.i" },
+  { id: "o", label: ".o", title: "File đối tượng", tool: "as", input: "main.s", output: "main.o", command: "arm-none-eabi-gcc -c main.c -o main.o" },
+];
 
 const sampleMistake = {
   question: "Sửa file .h thì phải chạy lại từ bước nào?",
@@ -502,6 +511,32 @@ static void led_init(void) {
           <ReadNext
             links={[{ label: "Chương 2.2 — Bốn bước của một lần biên dịch", href: "#" }]}
           />
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-8">
+        <h2 class="text-h2 font-bold">Widget dạy học</h2>
+
+        <PipelineDiagram stages={samplePipeline} client:visible />
+
+        <div class="flex flex-col gap-3">
+          <h3 class="text-h3 font-medium">Đoán trước rồi mở</h3>
+          <div class="overflow-hidden rounded-lg border border-border bg-card">
+            <div class="px-4 py-3 font-mono text-caption">
+              <span class="select-none text-muted-foreground">$ </span>
+              arm-none-eabi-size firmware.elf
+            </div>
+            <PredictReveal id="styleguide-predict">
+              <pre class="overflow-x-auto bg-muted/40 px-4 py-3 text-caption text-muted-foreground"><code>Chỗ này là output thật, chỉ hiện ra sau khi bạn đã đoán.</code></pre>
+            </PredictReveal>
+          </div>
+        </div>
+
+        <MemoryMap facts={{}} example={true} />
+
+        <div class="flex flex-col gap-3">
+          <h3 class="text-h3 font-medium">Bản đồ bộ nhớ khi chưa có số liệu</h3>
+          <MemoryMap facts={{}} />
         </div>
       </section>
 

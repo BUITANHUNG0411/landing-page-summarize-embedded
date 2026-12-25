@@ -1,6 +1,7 @@
 ---
 import { Copy } from "lucide-react";
 
+import PredictReveal from "@/components/widgets/PredictReveal.astro";
 import { ui } from "@/lib/strings";
 
 interface Props {
@@ -9,9 +10,12 @@ interface Props {
   /** true only when the output was really produced. */
   real: boolean;
   note?: string;
+  /** Hide the output behind "đoán trước rồi mở". Only for real output. */
+  predictId?: string;
 }
 
-const { command, output, real, note = "" } = Astro.props;
+const { command, output, real, note = "", predictId = "" } = Astro.props;
+const predict = Boolean(predictId) && real && Boolean(output);
 ---
 
 <figure
@@ -46,9 +50,14 @@ const { command, output, real, note = "" } = Astro.props;
     class="overflow-x-auto px-4 py-3 text-caption"><code><span class="select-none text-muted-foreground">$ </span>{command}</code></pre>
 
   {
-    output && (
-      <pre class="overflow-x-auto border-t border-border bg-muted/40 px-4 py-3 text-caption text-muted-foreground"><code>{output}</code></pre>
-    )
+    output &&
+      (predict ? (
+        <PredictReveal id={predictId}>
+          <pre class="overflow-x-auto bg-muted/40 px-4 py-3 text-caption text-muted-foreground"><code>{output}</code></pre>
+        </PredictReveal>
+      ) : (
+        <pre class="overflow-x-auto border-t border-border bg-muted/40 px-4 py-3 text-caption text-muted-foreground"><code>{output}</code></pre>
+      ))
   }
 
   {

@@ -102,6 +102,19 @@ const chapterSchema = z.object({
   readNext: z.array(readNextSchema).default([]),
 });
 
+/** One stage of a build chain, for the PipelineDiagram widget. */
+const pipelineStageSchema = z.object({
+  id: z.string(),
+  /** Short label on the block, e.g. ".elf". */
+  label: z.string(),
+  title: z.string(),
+  /** The program that produces this stage. Empty for the first one. */
+  tool: z.string().default(""),
+  input: z.string().default(""),
+  output: z.string().default(""),
+  command: z.string().default(""),
+});
+
 /** A real figure from a build; no source means no entry. */
 const factSchema = z.object({
   value: z.string(),
@@ -117,6 +130,9 @@ const lessons = defineCollection({
     /** Overrides the course-wide credit line when this lesson needs its own. */
     source: z.string().default(""),
     chapters: z.array(chapterSchema).default([]),
+    /** Extra widgets this lesson shows, in this order, above its chapters. */
+    widgets: z.array(z.enum(["pipeline", "memory-map"])).default([]),
+    pipeline: z.array(pipelineStageSchema).default([]),
     facts: z.record(z.string(), factSchema).default({}),
   }),
 });

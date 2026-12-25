@@ -10,6 +10,8 @@ import ChapterNav from "@/components/lesson/ChapterNav.astro";
 import EmptyState from "@/components/lesson/EmptyState.astro";
 import LessonHeader from "@/components/lesson/LessonHeader.astro";
 import LessonNav from "@/components/lesson/LessonNav.astro";
+import MemoryMap from "@/components/widgets/MemoryMap.astro";
+import { PipelineDiagram } from "@/components/widgets/PipelineDiagram";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import type { CourseLesson } from "@/lib/course";
 
@@ -36,6 +38,9 @@ const { lesson, previous, next, content, sample, courseSource, updated } =
   Astro.props;
 
 const chapters = content?.chapters ?? [];
+const widgets = content?.widgets ?? [];
+const pipeline = content?.pipeline ?? [];
+const facts = content?.facts ?? {};
 const source = content?.source || courseSource;
 const description = content?.tagline
   ? content.tagline
@@ -69,6 +74,20 @@ const description = content?.tagline
         }
 
         <div class="flex min-w-0 flex-col gap-16">
+          {
+            widgets.includes("pipeline") && pipeline.length > 0 && (
+              <div data-reveal>
+                <PipelineDiagram stages={pipeline} client:visible />
+              </div>
+            )
+          }
+          {
+            widgets.includes("memory-map") && (
+              <div data-reveal>
+                <MemoryMap facts={facts} />
+              </div>
+            )
+          }
           {
             chapters.length === 0 ? (
               <EmptyState

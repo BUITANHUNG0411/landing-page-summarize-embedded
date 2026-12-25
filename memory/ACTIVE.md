@@ -1,33 +1,62 @@
-# ACTIVE – Current state
+# ACTIVE – Where the project stands
 
-This file records the state **right now**, kept short — about one page at most. The agent rewrites it (never appends) after every task.
+Updated: 2026-12-25
 
-## Current milestone
-M1 – Design system: **built, waiting for the vibe to be chosen**. M0 is done.
+## Done
 
-## Just finished
-The whole design system, plus three style directions to choose from.
+M1 (design system), M1b (the guide direction), M2 (landing page), M3
+(motion), M4 (lesson pages) and M5 (teaching widgets) are finished and
+committed locally. M3b was dropped on purpose. Nothing has been pushed.
 
-- Fonts self-hosted in `public/fonts/`: Be Vietnam Pro 400/500/700 and JetBrains Mono 400, latin + vietnamese subsets only, 140 KB in total, each with its OFL licence. `@fontsource-variable/geist` removed.
-- `src/styles/global.css` holds every token: colour, type scale (`clamp`), radii, shadows, easing. Components only ever use token names.
-- Three vibes live side by side as `data-vibe="a" | "b" | "c"` on `<html>`, each with a dark and a light set: **A "Mạch đêm"** (deep blue-black, teal + purple, the direction in `docs/02-DESIGN.md`), **B "Lò hàn"** (warm charcoal, orange + pink), **C "Giấy pastel"** (light lilac paper, jade + lavender). Same components, only tokens differ.
-- `src/lib/motion.ts` (motion tokens and the shared Reveal / Stagger variants), `src/lib/strings.ts` (Vietnamese labels), `src/lib/prefs.ts` (theme / vibe / motion, stored in localStorage, restored before the first paint by an inline script in `BaseLayout.astro`).
-- `/styleguide` rebuilt: vibe switch, every colour group, the type scale with Vietnamese diacritics, spacing / radii / shadows, all button variants and states, cards (solid, frosted glass, large), status labels, a highlighted code block, and all eleven motion patterns running.
-- `ThemeToggle`, `MotionToggle`, `StatusBadge`; Shiki highlighting driven by CSS variables so code colours follow the vibe.
-- `tests/shots.mjs` now captures `/styleguide` once per vibe (24 screenshots) and stops the `astro preview` daemon when it finishes.
+The site has a landing page, 24 lesson pages, a styleguide and a 404 page.
+Three lessons carry sample content; the other 21 show "Bài này chưa có
+hướng dẫn". `course.json` has `sample: true`, so every page shows the
+sample banner at the top.
 
-Checks: `npm run qa` clean (0 errors, 0 warnings, 0 hints, 27 pages, 24 screenshots). Contrast verified by script — every text pair is at or above 4.5:1 and every technical colour at or above 3:1, in all six token sets. No horizontal overflow at 360 px or 1440 px in any vibe, no console errors, no failed requests, CLS 0, 22 tab stops all with a visible focus ring, and with motion off nothing is left faded. Styleguide JS 136.5 KB gzip (budget 200), CSS 8.2 KB gzip, fonts 140 KB.
+## What to look at in the browser
 
-## Next task
-Wait for the vibe to be chosen on `/styleguide`. Then, in one task: delete the two losing token blocks from `src/styles/global.css`, delete `src/components/styleguide/` (the vibe switch and the motion gallery stay only if still wanted — the gallery is worth keeping), drop the vibe loop from `tests/shots.mjs`, remove `useVibe` / `setVibe` / `getVibe` from `src/lib/prefs.ts` and the `data-vibe` attribute from `BaseLayout.astro`, and rewrite `docs/02-DESIGN.md` section 2 with the chosen palette. After that, M2 (static landing page).
+Run `npm run dev`, then:
 
-## In progress
-Nothing.
+| Page | What to check |
+|---|---|
+| http://localhost:4321/ | hero animation, the coverage ring counting up, the roadmap, the cards lifting under the pointer |
+| http://localhost:4321/bai/bai02 | a full lesson: the clickable build chain, the six chapters, the flip cards, the quiz |
+| http://localhost:4321/bai/bai03 | the memory map saying "Chưa có số liệu", and a lesson that is only part written (2/5) |
+| http://localhost:4321/bai/bai07 | a lesson with no guide at all |
+| http://localhost:4321/styleguide | every colour, every component and every motion pattern on one page |
+| http://localhost:4321/khong-co-trang-nay | the 404 page |
 
-## Open questions
-- Which vibe. If none of the three feels right, say what is wrong and a fourth can be mixed from the parts you liked.
-- Buttons use shadcn's compact base-nova sizes (32 px tall by default) next to 17 px body text. They may feel small on a landing page — say so and the size scale can be bumped.
-- Node's old install is still backed up at `~/.local/node.bak-20261225`; delete it once everything has been working for a while.
+Try as well: the two buttons at the top right (theme, motion), a flip card
+with the mouse and with Tab then Space, answering a quiz question, and
+clicking a block of the build chain.
 
-## Notes for the next session
-`docs/02-DESIGN.md` has **not** been touched yet: it still describes vibe A only, which is correct because A is the direction it originally set. It gets rewritten once a vibe is chosen.
+## Decided alone, worth knowing
+
+- The flip card and the "đoán trước rồi mở" reveal use a hidden checkbox,
+  so they work before any JavaScript loads. Only the quiz and the build
+  chain are React islands.
+- Which lesson shows which widget is stored in the lesson's JSON
+  (`widgets`, `pipeline`), not written into a component.
+- Frosted headers went from 72% to 88% opaque so text underneath stops
+  showing through.
+- The 404 page was built as part of the site shell, although no milestone
+  asked for it.
+
+## Open
+
+- `ChapXX_Huong_dan.md`: `XX` is read as the **lesson** number, and several
+  `## Chương` headings in one file become several chapters. If that is not
+  how you number the files, say so — it is a one-line change.
+- No real figures exist yet, so the memory map and every "Ví dụ output
+  thật" block are empty on purpose. They fill themselves from `facts` and
+  `outputs` the moment a guide file brings real numbers.
+- The small shadcn button sizes may still feel cramped; say the word and
+  they go up a step.
+- The Node backup at `~/.local/node.bak-20261225` can be deleted once
+  things have been stable for a while.
+
+## Next
+
+M6 — real content. Drop the first `ChapXX_Huong_dan.md` into `inbox/` and
+run `/update-lesson`. Once no placeholder is left, set `sample` to `false`
+in `src/content/course.json` and the banner disappears by itself.

@@ -83,6 +83,8 @@ Defined with zod in `src/content.config.ts`. Bad data must make `npm run check` 
       "readNext": [{ "label": "...", "href": "#2.2" }]
     }
   ],
+  "widgets": [],
+  "pipeline": [],
   "facts": {}
 }
 ```
@@ -93,6 +95,9 @@ Defined with zod in `src/content.config.ts`. Bad data must make `npm run check` 
 - `outputs[].real`: `true` only when the output was really produced and appears in a guide file; the interface then labels it "Output thật". A worked example gets `false`, is labelled "Ví dụ minh họa", and explains itself in `note`.
 - `source`: leave empty to use the course-wide credit line from `course.json`; set it only when a lesson needs its own.
 - `facts`: real figures (addresses, sizes, bytes, …), each shaped as `{ "value": "...", "source": "the command run or the file read" }`. No source means no entry.
+- `widgets`: which teaching widgets this lesson shows above its chapters. Allowed: `"pipeline"` (the clickable build chain) and `"memory-map"` (the to-scale Flash and SRAM map). An empty list means no widget. A guide file does not carry this field; it is set by hand when a lesson is one the widget suits.
+- `pipeline`: the stages the `"pipeline"` widget draws, in order, each `{ "id", "label", "title", "tool", "input", "output", "command" }`. Written from what the chapters already say, never invented. The widget is skipped when the list is empty.
+- The `"memory-map"` widget draws only the entries of `facts` it knows: `flashSize`, `sramSize`, `textSize`, `dataSize`, `bssSize`, `stackSize`. With none of them present it says "Chưa có số liệu" and draws nothing.
 - New fields may be added; renaming or deleting a field requires asking first. When adding one, update both the zod schema and this section.
 
 ## 4. Status mapping

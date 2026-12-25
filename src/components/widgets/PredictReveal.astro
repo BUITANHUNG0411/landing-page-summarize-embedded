@@ -1,0 +1,26 @@
+---
+import { Eye } from "lucide-react";
+
+interface Props {
+  /** Unique on the page: the checkbox needs an id for its label. */
+  id: string;
+  prompt?: string;
+}
+
+const { id, prompt = "Đoán xem lệnh này in ra gì, rồi bấm để mở" } = Astro.props;
+---
+
+{/* Built from a checkbox, so predicting and revealing needs no JavaScript. */}
+<div class="border-t border-border">
+  <input id={id} type="checkbox" class="peer sr-only" />
+  <label
+    for={id}
+    class="flex cursor-pointer items-center justify-center gap-2 px-4 py-3 text-caption text-muted-foreground transition-colors duration-(--duration-instant) hover:bg-muted hover:text-foreground peer-checked:hidden peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-ring"
+  >
+    <Eye aria-hidden="true" className="size-4" />
+    {prompt}
+  </label>
+  <div class="hidden peer-checked:block">
+    <slot />
+  </div>
+</div>

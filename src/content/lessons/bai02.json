@@ -488,5 +488,64 @@
       "outputs": []
     }
   ],
-  "facts": {}
+  "facts": {},
+  "widgets": [
+    "pipeline"
+  ],
+  "pipeline": [
+    {
+      "id": "c",
+      "label": ".c",
+      "title": "Mã nguồn C",
+      "tool": "",
+      "input": "Bạn gõ ra",
+      "output": "main.c",
+      "command": ""
+    },
+    {
+      "id": "i",
+      "label": ".i",
+      "title": "Sau tiền xử lý",
+      "tool": "cpp (gọi qua gcc)",
+      "input": "main.c và các file .h",
+      "output": "main.i — vẫn là mã C",
+      "command": "arm-none-eabi-gcc -E main.c -o main.i"
+    },
+    {
+      "id": "s",
+      "label": ".s",
+      "title": "Hợp ngữ ARM",
+      "tool": "cc1 (gọi qua gcc)",
+      "input": "main.i",
+      "output": "main.s — hợp ngữ đọc được bằng mắt",
+      "command": "arm-none-eabi-gcc -S main.c -o main.s"
+    },
+    {
+      "id": "o",
+      "label": ".o",
+      "title": "File đối tượng",
+      "tool": "as (trình hợp dịch)",
+      "input": "main.s",
+      "output": "main.o — mã máy, địa chỉ chưa chốt",
+      "command": "arm-none-eabi-gcc -c main.c -o main.o"
+    },
+    {
+      "id": "elf",
+      "label": ".elf",
+      "title": "Đã liên kết",
+      "tool": "ld (trình liên kết)",
+      "input": "các file .o và linker script",
+      "output": "firmware.elf — có địa chỉ thật và bảng ký hiệu",
+      "command": "arm-none-eabi-gcc main.o -T linker.ld -o firmware.elf"
+    },
+    {
+      "id": "bin",
+      "label": ".bin",
+      "title": "Ảnh thô của Flash",
+      "tool": "objcopy",
+      "input": "firmware.elf",
+      "output": "firmware.bin — chuỗi byte nạp thẳng vào Flash",
+      "command": "arm-none-eabi-objcopy -O binary firmware.elf firmware.bin"
+    }
+  ]
 }

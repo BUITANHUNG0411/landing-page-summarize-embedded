@@ -60,9 +60,9 @@ Dropped on 2026-12-25: the 2.5D SVG hero is what gets built, and no 3D version i
 **I approve by:** a lesson with no guide yet still looking good and reading clearly, and a written chapter reading like a guide a beginner can follow.
 
 ## M5 – Teaching widgets
-- [ ] `PipelineDiagram` for Lesson 02
-- [ ] `Quiz` for "Tự kiểm tra", `PredictReveal`
-- [ ] `MemoryMap` (in place, showing "Chưa có số liệu" until there are real build figures)
+- [x] `PipelineDiagram` for Lesson 02
+- [x] `Quiz` for "Tự kiểm tra", `PredictReveal`
+- [x] `MemoryMap` (in place, showing "Chưa có số liệu" until there are real build figures)
 
 **I approve by:** the quiz scoring correctly, the diagram reading clearly on a phone, and no invented figures anywhere.
 
