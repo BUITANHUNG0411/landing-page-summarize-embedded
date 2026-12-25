@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { getCollection, getEntry } from "astro:content";
+import { getCollection } from "astro:content";
 
 import SampleBanner from "@/components/landing/SampleBanner.astro";
 import SiteFooter from "@/components/landing/SiteFooter.astro";
@@ -13,11 +13,11 @@ import LessonNav from "@/components/lesson/LessonNav.astro";
 import MemoryMap from "@/components/widgets/MemoryMap.astro";
 import { PipelineDiagram } from "@/components/widgets/PipelineDiagram";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import type { CourseLesson } from "@/lib/course";
+import { loadCourse } from "@/lib/course-data";
 
 export const getStaticPaths = (async () => {
-  const course = await getEntry("course", "course");
-  const lessons = (course?.data.lessons ?? []) as CourseLesson[];
+  const course = await loadCourse();
+  const lessons = course.lessons;
   const written = await getCollection("lessons");
 
   return lessons.map((lesson, index) => ({
@@ -27,9 +27,9 @@ export const getStaticPaths = (async () => {
       previous: lessons[index - 1],
       next: lessons[index + 1],
       content: written.find((entry) => entry.id === lesson.id)?.data,
-      sample: course?.data.sample ?? false,
-      courseSource: course?.data.source ?? "",
-      updated: course?.data.updated ?? "",
+      sample: course.sample,
+      courseSource: course.source,
+      updated: course.updated,
     },
   }));
 }) satisfies GetStaticPaths;
@@ -92,7 +92,7 @@ const description = content?.tagline
             chapters.length === 0 ? (
               <EmptyState
                 title="Bài này chưa có hướng dẫn"
-                body="Chưa có chương nào của bài này được viết. Trong lúc chờ, bạn có thể đọc những bài đã sẵn sàng ở trang chủ."
+                body="Chưa có chương nào của bài này được viết. Xem lộ trình ở trang chủ để biết bài này nằm ở đâu trong 24 bài."
               />
             ) : (
               chapters.map((chapter) => <Chapter chapter={chapter} />)

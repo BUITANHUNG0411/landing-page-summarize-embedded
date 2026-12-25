@@ -11,21 +11,19 @@ const statusSchema = z.enum(["done", "todo"]);
 /** The four groups of the roadmap. Reader-facing labels live in the UI. */
 const groupSchema = z.enum(["foundation", "peripherals", "vehicle-bus", "capstone"]);
 
-const courseLessonSchema = z
-  .object({
-    id: z.string(),
-    number: z.number().int().min(1).max(24),
-    title: z.string(),
-    shortTitle: z.string(),
-    group: groupSchema,
-    /** How many chapters the lesson is known to have. 0 while unknown. */
-    chaptersTotal: z.number().int().min(0),
-    /** How many of them already have a written guide. */
-    chaptersDone: z.number().int().min(0),
-  })
-  .refine((lesson) => lesson.chaptersDone <= lesson.chaptersTotal, {
-    message: "chaptersDone cannot be larger than chaptersTotal",
-  });
+/**
+ * The roadmap entry for a lesson: its name and its place, nothing more. How
+ * many chapters it has, and how many are written, are never stored here —
+ * they are counted from the lesson's own file, so a number can only exist
+ * when a real guide file exists.
+ */
+const courseLessonSchema = z.object({
+  id: z.string(),
+  number: z.number().int().min(1).max(24),
+  title: z.string(),
+  shortTitle: z.string(),
+  group: groupSchema,
+});
 
 const course = defineCollection({
   loader: file("src/content/course.json", {
@@ -33,7 +31,7 @@ const course = defineCollection({
   }),
   schema: z.object({
     updated: z.string(),
-    /** True while the figures are placeholders. The UI then says so out loud. */
+    /** True while any placeholder is on the site. The UI then says so out loud. */
     sample: z.boolean(),
     /** Credit for the original course material, shown on every lesson page. */
     source: z.string().min(1),

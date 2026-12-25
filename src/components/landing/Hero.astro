@@ -11,6 +11,9 @@ interface Props {
 }
 
 const { startHref, startLabel } = Astro.props;
+
+/** With no lesson written yet the first button already goes to the roadmap. */
+const showRoadmapButton = startHref !== "#lo-trinh";
 ---
 
 <section class="grid items-center gap-10 py-12 lg:grid-cols-[1.1fr_1fr] lg:py-20">
@@ -37,10 +40,14 @@ const { startHref, startLabel } = Astro.props;
         {startLabel}
         <ArrowRight aria-hidden="true" />
       </a>
-      <a href="#lo-trinh" class={buttonVariants({ size: "xl", variant: "outline" })}>
-        <Map aria-hidden="true" />
-        Xem lộ trình
-      </a>
+      {
+        showRoadmapButton && (
+          <a href="#lo-trinh" class={buttonVariants({ size: "xl", variant: "outline" })}>
+            <Map aria-hidden="true" />
+            Xem lộ trình
+          </a>
+        )
+      }
     </div>
   </div>
 

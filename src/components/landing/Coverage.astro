@@ -19,17 +19,22 @@ const groups = groupedLessons(lessons).map((entry) => ({
   <div>
     <h2 class="text-h2 font-bold">Hướng dẫn đã viết tới đâu</h2>
     <p class="prose-measure mt-2 text-muted-foreground">
-      Con số này nói về bài viết, không nói về việc ai đã học tới đâu. Chương nào
-      chưa viết thì trang vẫn hiện ra và ghi rõ là chưa có.
+      Con số này nói về bài viết, không nói về việc ai đã học tới đâu. Bài nào
+      chưa viết thì trang vẫn mở được và ghi rõ là chưa có hướng dẫn.
     </p>
   </div>
 
   <div class="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-10">
     <CoverageRing
       ratio={total.ratio}
-      done={total.done}
-      total={total.total}
-      label="chương đã có hướng dẫn"
+      done={total.lessonsDone}
+      total={total.lessonsTotal}
+      label="bài đã có hướng dẫn"
+      note={
+        total.chaptersTotal === 0
+          ? "Chưa có chương nào. Số chương của mỗi bài chỉ hiện ra khi đã có tệp hướng dẫn thật."
+          : `${total.chaptersDone}/${total.chaptersTotal} chương đã viết`
+      }
     />
 
     <ul data-stagger-group class="grid gap-3 sm:grid-cols-2">
@@ -39,13 +44,13 @@ const groups = groupedLessons(lessons).map((entry) => ({
             <div class="flex items-baseline justify-between gap-3">
               <span class="font-medium">{groupLabel[group.group]}</span>
               <span class="font-mono text-caption text-muted-foreground tabular-nums">
-                {group.done}/{group.total}
+                {group.lessonsDone}/{group.lessonsTotal}
               </span>
             </div>
             <div
               class="mt-3 h-2 overflow-hidden rounded-sm bg-muted"
               role="img"
-              aria-label={`${group.done} trên ${group.total} chương đã có hướng dẫn`}
+              aria-label={`${group.lessonsDone} trên ${group.lessonsTotal} bài đã có hướng dẫn`}
             >
               <div
                 class="h-full rounded-sm bg-primary"

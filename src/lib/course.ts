@@ -2,14 +2,40 @@
 
 export type Group = "foundation" | "peripherals" | "vehicle-bus" | "capstone";
 
-export interface CourseLesson {
+/** What `course.json` stores: the name and the place of a lesson. */
+export interface RoadmapLesson {
   id: string;
   number: number;
   title: string;
   shortTitle: string;
   group: Group;
+}
+
+/**
+ * A lesson with its chapters counted. The two counts never come from
+ * `course.json`: they are counted from the lesson's own file, so a lesson
+ * with no guide file is always 0 of 0 and can never claim otherwise.
+ */
+export interface CourseLesson extends RoadmapLesson {
   chaptersTotal: number;
   chaptersDone: number;
+}
+
+/** Counted from the lessons collection: `{ bai02: { total: 6, done: 4 } }`. */
+export interface ChapterCount {
+  total: number;
+  done: number;
+}
+
+export function withChapterCounts(
+  lessons: RoadmapLesson[],
+  counts: Record<string, ChapterCount>,
+): CourseLesson[] {
+  return lessons.map((lesson) => ({
+    ...lesson,
+    chaptersTotal: counts[lesson.id]?.total ?? 0,
+    chaptersDone: counts[lesson.id]?.done ?? 0,
+  }));
 }
 
 /** The order the roadmap shows the four groups in. */
@@ -46,21 +72,30 @@ export function groupedLessons(
 }
 
 export interface Coverage {
-  done: number;
-  total: number;
-  /** 0 to 1. Zero when nothing is known yet, so no division by zero. */
+  /** Lessons that have at least one written chapter, out of all of them. */
+  lessonsDone: number;
+  lessonsTotal: number;
+  /** 0 to 1, over the lessons. */
   ratio: number;
-  lessonsStarted: number;
+  /**
+   * Chapters, counted only from guide files that really exist. Both are 0
+   * until the first file arrives, and the interface then shows no number
+   * rather than a made-up one.
+   */
+  chaptersDone: number;
+  chaptersTotal: number;
 }
 
 export function coverage(lessons: CourseLesson[]): Coverage {
-  const done = lessons.reduce((sum, lesson) => sum + lesson.chaptersDone, 0);
-  const total = lessons.reduce((sum, lesson) => sum + lesson.chaptersTotal, 0);
+  const lessonsDone = lessons.filter(
+    (lesson) => lesson.chaptersDone > 0,
+  ).length;
   return {
-    done,
-    total,
-    ratio: total === 0 ? 0 : done / total,
-    lessonsStarted: lessons.filter((lesson) => lesson.chaptersDone > 0).length,
+    lessonsDone,
+    lessonsTotal: lessons.length,
+    ratio: lessons.length === 0 ? 0 : lessonsDone / lessons.length,
+    chaptersDone: lessons.reduce((sum, l) => sum + l.chaptersDone, 0),
+    chaptersTotal: lessons.reduce((sum, l) => sum + l.chaptersTotal, 0),
   };
 }
 

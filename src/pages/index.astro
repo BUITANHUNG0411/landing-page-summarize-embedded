@@ -1,6 +1,4 @@
 ---
-import { getEntry } from "astro:content";
-
 import Coverage from "@/components/landing/Coverage.astro";
 import Hero from "@/components/landing/Hero.astro";
 import HowToUse from "@/components/landing/HowToUse.astro";
@@ -10,11 +8,11 @@ import SiteFooter from "@/components/landing/SiteFooter.astro";
 import SiteHeader from "@/components/landing/SiteHeader.astro";
 import StartHere from "@/components/landing/StartHere.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { readyLessons, type CourseLesson } from "@/lib/course";
+import { readyLessons } from "@/lib/course";
+import { loadCourse } from "@/lib/course-data";
 
-const course = await getEntry("course", "course");
-const data = course!.data;
-const lessons = data.lessons as CourseLesson[];
+const data = await loadCourse();
+const lessons = data.lessons;
 
 const first = readyLessons(lessons, 1)[0];
 const startHref = first ? `/bai/${first.id}` : "#lo-trinh";

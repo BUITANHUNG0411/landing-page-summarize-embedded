@@ -2,6 +2,29 @@
 
 One entry per decision, newest at the top. Record: the date, the decision, the reason, and who decided (me, or the agent proposed and I agreed). Never delete an old entry; when a decision is superseded, add a new entry saying which one it replaces.
 
+## 2026-12-25 — No sample content outside /styleguide (decided by me)
+
+The sample chapters made `/bai/bai02` look like a finished lesson: ticks,
+"Đã có hướng dẫn", "6/6 chương". I asked for them to go.
+
+What changed:
+
+- The three sample lesson files moved to `_to_delete/`. All 24 lessons now
+  show "Bài này chưa có hướng dẫn".
+- `chaptersTotal` and `chaptersDone` were removed from `course.json`. They
+  are counted from the lesson files instead, in `src/lib/course-data.ts`,
+  so a number cannot exist unless a real file produced it. This replaces
+  the stored counts that the earlier schema had.
+- Sample material lives on `/styleguide` only, under a line saying so. The
+  "dữ liệu mẫu" banner is shown there too, so it stays visible while
+  `sample` is `false` everywhere else.
+- The landing ring counts **bài**, not chương: 24 is a real number from
+  `docs/lesson-list.md`, whereas the real chapter total is unknown until
+  guide files arrive. Under the ring a line says there is no chapter yet.
+  When real chapters exist, that line gives the chapter count, and we can
+  move the ring back to chapters if that reads better.
+
+
 ## 2026-12-25 — Interaction without JavaScript wherever it fits
 
 The flip card for a common mistake and the "đoán trước rồi mở" reveal are

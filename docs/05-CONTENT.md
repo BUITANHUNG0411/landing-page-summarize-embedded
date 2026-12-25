@@ -100,6 +100,19 @@ Defined with zod in `src/content.config.ts`. Bad data must make `npm run check` 
 - The `"memory-map"` widget draws only the entries of `facts` it knows: `flashSize`, `sramSize`, `textSize`, `dataSize`, `bssSize`, `stackSize`. With none of them present it says "Chưa có số liệu" and draws nothing.
 - New fields may be added; renaming or deleting a field requires asking first. When adding one, update both the zod schema and this section.
 
+## 3b. Where the numbers come from
+
+`course.json` stores only the name and the place of each lesson. How many
+chapters a lesson has, and how many of them are written, are **counted from
+`src/content/lessons/baiXX.json`** by `src/lib/course-data.ts`. A lesson
+with no file is 0 of 0 and the interface then shows "Chưa có hướng dẫn"
+instead of a number.
+
+This is deliberate: a tick, the words "Đã có hướng dẫn", or any chapter
+count can only appear because a real guide file produced it. Never add a
+count back into `course.json`, and never write a lesson file by hand to
+make the site look fuller — sample content belongs on `/styleguide` alone.
+
 ## 4. Status mapping
 
 | In the guide file | `status` |

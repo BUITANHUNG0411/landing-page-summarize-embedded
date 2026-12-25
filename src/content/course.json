@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-25",
-  "sample": true,
+  "sample": false,
   "source": "Dựa trên giáo trình tự học STM32F103 Blue Pill (24 bài), bản tiếng Việt.",
   "lessons": [
     {
@@ -8,216 +8,168 @@
       "number": 1,
       "title": "ST-Link, SWD và quan sát STM32F103",
       "shortTitle": "ST-Link và SWD",
-      "group": "foundation",
-      "chaptersTotal": 4,
-      "chaptersDone": 4
+      "group": "foundation"
     },
     {
       "id": "bai02",
       "number": 2,
       "title": "Từ mã C đến ELF và BIN",
       "shortTitle": "Từ C đến ELF và BIN",
-      "group": "foundation",
-      "chaptersTotal": 6,
-      "chaptersDone": 6
+      "group": "foundation"
     },
     {
       "id": "bai03",
       "number": 3,
       "title": "Bộ nhớ, lời gọi hàm và stack",
       "shortTitle": "Bộ nhớ và stack",
-      "group": "foundation",
-      "chaptersTotal": 5,
-      "chaptersDone": 2
+      "group": "foundation"
     },
     {
       "id": "bai04",
       "number": 4,
       "title": "Startup: CPU làm gì trước main?",
       "shortTitle": "Startup",
-      "group": "foundation",
-      "chaptersTotal": 5,
-      "chaptersDone": 0
+      "group": "foundation"
     },
     {
       "id": "bai05",
       "number": 5,
       "title": "Tìm nguyên nhân HardFault và UsageFault bằng GDB",
       "shortTitle": "GDB và Fault",
-      "group": "foundation",
-      "chaptersTotal": 4,
-      "chaptersDone": 0
+      "group": "foundation"
     },
     {
       "id": "bai06",
       "number": 6,
       "title": "Từ thanh ghi GPIO đến API bằng C",
       "shortTitle": "GPIO bằng thanh ghi",
-      "group": "foundation",
-      "chaptersTotal": 5,
-      "chaptersDone": 0
+      "group": "foundation"
     },
     {
       "id": "bai07",
       "number": 7,
       "title": "Dùng STM32F10x SPL để điều khiển GPIO",
       "shortTitle": "GPIO với SPL",
-      "group": "peripherals",
-      "chaptersTotal": 4,
-      "chaptersDone": 0
+      "group": "peripherals"
     },
     {
       "id": "bai08",
       "number": 8,
       "title": "RCC và Clock Tree",
       "shortTitle": "RCC và Clock Tree",
-      "group": "peripherals",
-      "chaptersTotal": 5,
-      "chaptersDone": 0
+      "group": "peripherals"
     },
     {
       "id": "bai09",
       "number": 9,
       "title": "Ngắt ngoài EXTI, NVIC và SysTick",
       "shortTitle": "EXTI, NVIC, SysTick",
-      "group": "peripherals",
-      "chaptersTotal": 6,
-      "chaptersDone": 0
+      "group": "peripherals"
     },
     {
       "id": "bai10",
       "number": 10,
       "title": "Tạo và điều chỉnh PWM bằng TIM2 trên STM32F103C8T6",
       "shortTitle": "Timer và PWM",
-      "group": "peripherals",
-      "chaptersTotal": 4,
-      "chaptersDone": 0
+      "group": "peripherals"
     },
     {
       "id": "bai11",
       "number": 11,
       "title": "Đọc ADC liên tục bằng DMA: từ PA0 đến SRAM",
       "shortTitle": "ADC và DMA",
-      "group": "peripherals",
-      "chaptersTotal": 5,
-      "chaptersDone": 0
+      "group": "peripherals"
     },
     {
       "id": "bai12",
       "number": 12,
       "title": "UART Software: từ điện áp GPIO đến hai STM32 giao tiếp bằng ngắt",
       "shortTitle": "UART phần mềm",
-      "group": "peripherals",
-      "chaptersTotal": 4,
-      "chaptersDone": 0
+      "group": "peripherals"
     },
     {
       "id": "bai13",
       "number": 13,
       "title": "USART phần cứng: từ byte nhận đến IRQ, Ring Buffer và DMA TX",
       "shortTitle": "USART phần cứng",
-      "group": "peripherals",
-      "chaptersTotal": 5,
-      "chaptersDone": 0
+      "group": "peripherals"
     },
     {
       "id": "bai14",
       "number": 14,
       "title": "SPI: cạnh clock, trao đổi byte và hai cách triển khai",
       "shortTitle": "SPI",
-      "group": "peripherals",
-      "chaptersTotal": 4,
-      "chaptersDone": 0
+      "group": "peripherals"
     },
     {
       "id": "bai15",
       "number": 15,
       "title": "I²C hardware: hai STM32 ghi và đọc dữ liệu bằng SPL",
       "shortTitle": "I²C",
-      "group": "peripherals",
-      "chaptersTotal": 5,
-      "chaptersDone": 0
+      "group": "peripherals"
     },
     {
       "id": "bai16",
       "number": 16,
       "title": "Flash nội bộ STM32F103: từ ô nhớ không mất dữ liệu đến một cấu hình được kiểm chứng",
       "shortTitle": "Flash nội bộ",
-      "group": "peripherals",
-      "chaptersTotal": 4,
-      "chaptersDone": 0
+      "group": "peripherals"
     },
     {
       "id": "bai17",
       "number": 17,
       "title": "LIN lý thuyết: cấu trúc frame, PID, DATA và checksum",
       "shortTitle": "LIN lý thuyết",
-      "group": "vehicle-bus",
-      "chaptersTotal": 3,
-      "chaptersDone": 0
+      "group": "vehicle-bus"
     },
     {
       "id": "bai18",
       "number": 18,
       "title": "Thư viện LIN trên STM32F103: từ tín hiệu điện đến master/slave",
       "shortTitle": "Thư viện LIN",
-      "group": "vehicle-bus",
-      "chaptersTotal": 4,
-      "chaptersDone": 0
+      "group": "vehicle-bus"
     },
     {
       "id": "bai19",
       "number": 19,
       "title": "CAN lý thuyết: từ ECU đến một frame truyền nhận hoàn chỉnh",
       "shortTitle": "CAN lý thuyết",
-      "group": "vehicle-bus",
-      "chaptersTotal": 4,
-      "chaptersDone": 0
+      "group": "vehicle-bus"
     },
     {
       "id": "bai20",
       "number": 20,
       "title": "Classical CAN và bxCAN trên STM32F103: từ một frame đến mạng nhiều ECU",
       "shortTitle": "CAN với SPL",
-      "group": "vehicle-bus",
-      "chaptersTotal": 5,
-      "chaptersDone": 0
+      "group": "vehicle-bus"
     },
     {
       "id": "bai21",
       "number": 21,
       "title": "CAN FD: từ giới hạn của Classical CAN đến cơ chế truyền dữ liệu tốc độ cao",
       "shortTitle": "CAN FD",
-      "group": "vehicle-bus",
-      "chaptersTotal": 4,
-      "chaptersDone": 0
+      "group": "vehicle-bus"
     },
     {
       "id": "bai22",
       "number": 22,
       "title": "FlexRay: từ deadline của ECU đến một mạng dùng chung thời gian",
       "shortTitle": "FlexRay lý thuyết",
-      "group": "vehicle-bus",
-      "chaptersTotal": 3,
-      "chaptersDone": 0
+      "group": "vehicle-bus"
     },
     {
       "id": "bai23",
       "number": 23,
       "title": "FlexRay Software: từ một giá trị RPM đến codec, scheduler và TIM2 trên STM32F103",
       "shortTitle": "FlexRay phần mềm",
-      "group": "vehicle-bus",
-      "chaptersTotal": 4,
-      "chaptersDone": 0
+      "group": "vehicle-bus"
     },
     {
       "id": "bai24",
       "number": 24,
       "title": "Thiết kế hệ thống điều khiển đèn hai ECU qua mạng CAN",
       "shortTitle": "Đồ án hai ECU",
-      "group": "capstone",
-      "chaptersTotal": 6,
-      "chaptersDone": 0
+      "group": "capstone"
     }
   ]
 }

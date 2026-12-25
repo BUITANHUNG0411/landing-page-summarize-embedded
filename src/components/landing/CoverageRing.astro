@@ -5,9 +5,11 @@ interface Props {
   label: string;
   done: number;
   total: number;
+  /** One honest line under the number; left out when there is nothing to say. */
+  note?: string;
 }
 
-const { ratio, label, done, total } = Astro.props;
+const { ratio, label, done, total, note = "" } = Astro.props;
 
 const RADIUS = 52;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
@@ -36,7 +38,7 @@ const filled = CIRCUMFERENCE * Math.min(1, Math.max(0, ratio));
       fill="none"
       class="stroke-primary"
       stroke-width="10"
-      stroke-linecap="round"
+      stroke-linecap={filled > 0 ? "round" : "butt"}
       stroke-dasharray={`${filled} ${CIRCUMFERENCE}`}
       data-coverage-ring
       data-filled={filled}
@@ -48,5 +50,6 @@ const filled = CIRCUMFERENCE * Math.min(1, Math.max(0, ratio));
       <span data-count-up={done}>{done}</span> / {total}
     </p>
     <p class="text-muted-foreground">{label}</p>
+    {note && <p class="prose-measure mt-1 text-caption text-muted-foreground">{note}</p>}
   </div>
 </div>

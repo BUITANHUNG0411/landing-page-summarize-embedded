@@ -1,14 +1,13 @@
 ---
-import { getEntry } from "astro:content";
 import { ArrowLeft, Map } from "lucide-react";
 
 import SiteFooter from "@/components/landing/SiteFooter.astro";
 import SiteHeader from "@/components/landing/SiteHeader.astro";
 import { buttonVariants } from "@/components/ui/button";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { loadCourse } from "@/lib/course-data";
 
-const course = await getEntry("course", "course");
-const data = course!.data;
+const data = await loadCourse();
 ---
 
 <BaseLayout title="Không tìm thấy trang" noindex={true}>

@@ -10,6 +10,7 @@ import SelfCheck from "@/components/lesson/SelfCheck.astro";
 import StepList from "@/components/lesson/StepList.astro";
 import SummaryCard from "@/components/lesson/SummaryCard.astro";
 import TerminalBlock from "@/components/lesson/TerminalBlock.astro";
+import SampleBanner from "@/components/landing/SampleBanner.astro";
 import MemoryMap from "@/components/widgets/MemoryMap.astro";
 import { PipelineDiagram } from "@/components/widgets/PipelineDiagram";
 import PredictReveal from "@/components/widgets/PredictReveal.astro";
@@ -452,8 +453,25 @@ static void led_init(void) {
         </div>
       </section>
 
+      <section class="flex flex-col gap-4">
+        <h2 class="text-h2 font-bold">Dải băng dữ liệu mẫu</h2>
+        <p class="prose-measure text-muted-foreground">
+          Chỉ hiện trên trang thật khi <code class="font-mono">sample</code> trong
+          <code class="font-mono">course.json</code> là <code class="font-mono">true</code>.
+          Hiện tại là <code class="font-mono">false</code>, nên trang chủ và trang
+          bài không có dải băng này.
+        </p>
+        <div class="overflow-hidden rounded-lg border border-border">
+          <SampleBanner />
+        </div>
+      </section>
+
       <section class="flex flex-col gap-8">
         <h2 class="text-h2 font-bold">Khối của trang bài</h2>
+        <p class="prose-measure text-muted-foreground">
+          Mọi nội dung dưới đây là ví dụ dựng sẵn để soi giao diện. Trang bài
+          thật chỉ hiện nội dung đến từ tệp trong <code class="font-mono">inbox/</code>.
+        </p>
 
         <div class="flex flex-col gap-3">
           <h3 class="text-h3 font-medium">Chưa có hướng dẫn</h3>
@@ -516,6 +534,10 @@ static void led_init(void) {
 
       <section class="flex flex-col gap-8">
         <h2 class="text-h2 font-bold">Widget dạy học</h2>
+        <p class="prose-measure text-muted-foreground">
+          Cũng là ví dụ dựng sẵn. Trên trang bài, các widget này chỉ xuất hiện
+          khi tệp hướng dẫn thật bật chúng lên và cung cấp số liệu.
+        </p>
 
         <PipelineDiagram stages={samplePipeline} client:visible />
 

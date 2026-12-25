@@ -11,6 +11,12 @@ interface Props {
 }
 
 const { lesson, tagline, source } = Astro.props;
+
+/** No guide file means no number at all, rather than a hollow "0/0". */
+const chapterText =
+  lesson.chaptersTotal === 0
+    ? "Chưa có hướng dẫn"
+    : `${lesson.chaptersDone}/${lesson.chaptersTotal} ${ui.chapterCount}`;
 ---
 
 <header
@@ -43,7 +49,7 @@ const { lesson, tagline, source } = Astro.props;
     <span
       class="rounded-sm border border-border bg-muted px-2 py-0.5 font-mono tabular-nums"
     >
-      {lesson.chaptersDone}/{lesson.chaptersTotal} {ui.chapterCount}
+      {chapterText}
     </span>
   </p>
 

@@ -1,6 +1,7 @@
 ---
 import { ArrowRight } from "lucide-react";
 
+import EmptyState from "@/components/lesson/EmptyState.astro";
 import { readyLessons, type CourseLesson } from "@/lib/course";
 
 interface Props {
@@ -18,10 +19,19 @@ const ready = readyLessons(lessons);
       {
         ready.length > 0
           ? "Những bài đã có hướng dẫn để đọc ngay. Cứ đi theo thứ tự."
-          : "Chưa có bài nào sẵn sàng. Hướng dẫn đầu tiên sẽ xuất hiện ở đây."
+          : "Chưa viết xong bài nào."
       }
     </p>
   </div>
+
+  {
+    ready.length === 0 && (
+      <EmptyState
+        title="Chưa có bài nào để đọc"
+        body="Bài đầu tiên viết xong sẽ hiện ngay ở đây. Trong lúc chờ, bạn có thể xem lộ trình 24 bài ở ngay bên dưới để biết sẽ học những gì."
+      />
+    )
+  }
 
   {
     ready.length > 0 && (
