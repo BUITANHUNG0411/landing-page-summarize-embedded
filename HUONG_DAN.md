@@ -28,7 +28,7 @@ Có thể gõ thêm nội dung sau `/next` để giao việc cụ thể, ví d�
 - Muốn quay lại bản trước: nói "quay lại bản trước", agent sẽ liệt kê các mốc cho mình chọn.
 - Xem kế hoạch: `memory/PLAN.md`. Xem đang làm gì: `memory/ACTIVE.md`.
 - Muốn đổi luật (ví dụ đổi màu chủ đạo): sửa trong `docs/`, hoặc bảo agent sửa, đừng chỉ nói miệng trong một phiên.
-- Site hiện chỉ chạy trên máy. Muốn sao lưu thì tự tạo một repo GitHub private rồi tự push; agent không bao giờ push.
+- Site hiện chỉ chạy trên máy. Đã có repo GitHub để sao lưu; agent chỉ push khi mình gõ rõ chữ "push" trong tin nhắn.
 
 ## Các tệp luật
 

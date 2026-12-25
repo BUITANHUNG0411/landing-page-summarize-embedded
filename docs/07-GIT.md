@@ -5,8 +5,9 @@ I am not fluent in code, so git is my "undo button". Every finished task that ha
 ## 1. Rules
 
 - The agent **may** make local commits after every task that has passed `06-QA.md`.
-- The agent **may not** add a remote, push, force-push or change a remote — not ever, not even once a remote exists. It may not delete a branch, run `git reset --hard` or rewrite history without asking.
-- I may connect a private GitHub repo myself and push to it as a backup. That changes nothing for the agent: it still never pushes, deploys or publishes. Once a milestone is finished it may remind me to push.
+- The agent pushes **only when I write the word "push" in my message**. Without that word it never pushes, however finished the work is; after a milestone it may remind me to push.
+- The agent **never** force-pushes, adds or changes a remote, or deletes a branch on GitHub. It may not run `git reset --hard` or rewrite history without asking.
+- Deploying and publishing are still never the agent's to do (see `AGENTS.md` section 3). Pushing to the backup repo is not deploying.
 - Never commit: `node_modules/`, `dist/`, `.astro/`, `screenshots/`, `_to_delete/`, `.env`, or any file over 5 MB.
 - Work on `main` for small tasks. For a large or experimental task (e.g. trying 3D, changing the style direction), create a `try/<short-name>` branch and only merge into `main` once it is finished and I have approved it.
 

@@ -108,3 +108,5 @@ A section that is already `done` never falls back to `learning` unless the new f
 ## 8. Processed files
 
 Move them into `inbox/processed/` named `YYYY-MM-DD_baiXX_<original name>.md`. Never edit the original file's content.
+
+`inbox/` is excluded from git (see `.gitignore`), apart from `inbox/processed/.gitkeep`. The raw progress files carry machine paths and personal notes, so only the sanitized content in `src/content/` ever reaches GitHub. The originals stay on my machine, which is also why they are never edited: they are the record I check the site against.

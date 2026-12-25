@@ -2,6 +2,9 @@
 
 One entry per decision, newest at the top. Record: the date, the decision, the reason, and who decided (me, or the agent proposed and I agreed). Never delete an old entry; when a decision is superseded, add a new entry saying which one it replaces.
 
+## 2026-12-25 – The backup repo is public, and the agent may push on request
+The backup repo is `BUITANHUNG0411/landing-page-summarize-embedded` and it is **public**, not private as the entry below assumed; this entry supersedes that part of it. The agent pushes only when I write the word "push" in my message, and never force-pushes, changes a remote or deletes a branch. `inbox/` is kept out of git so the raw progress files, which hold machine paths and personal notes, stay off GitHub; only the sanitized content in `src/content/` is published. My decision.
+
 ## 2026-12-25 – Local only for now; I back up to a private GitHub repo myself
 Deploy is set aside: the site runs locally (`npm run dev` / `npm run preview`) and there is no publishing procedure. For a backup I may connect a private GitHub repo and push to it myself. The agent never adds a remote, pushes, deploys or publishes, even once a remote exists; after a milestone it may only remind me to push. The requirements aimed at strangers, and the performance and accessibility targets, stay in place so publishing can be switched back on later without rework. My decision.
 

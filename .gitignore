@@ -9,3 +9,11 @@ test-results/
 .env.*
 .DS_Store
 *.log
+
+# Raw progress files stay on my machine (see docs/05-CONTENT.md section 8).
+# `inbox/` alone would not work: git does not descend into an excluded
+# directory, so the parent levels are excluded by contents instead.
+inbox/*
+!inbox/processed/
+inbox/processed/*
+!inbox/processed/.gitkeep

@@ -28,7 +28,7 @@ I can add my own text after `/next` to assign something specific, e.g. `/next l�
 - To go back to an earlier version: say "quay lại bản trước" and the agent will list the safe points for me to choose from.
 - See the plan: `memory/PLAN.md`. See what is in progress: `memory/ACTIVE.md`.
 - To change a rule (e.g. the primary colour): edit it in `docs/`, or have the agent edit it. Do not just say it out loud in one session.
-- The site runs locally only for now. For a backup, create a private GitHub repo and push to it myself; the agent never pushes.
+- The site runs locally only for now. It is backed up to a GitHub repo; the agent only pushes when I write the word "push" in my message.
 
 ## The rules files
 
