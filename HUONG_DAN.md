@@ -1,0 +1,45 @@
+# Hướng dẫn dùng (cho mình)
+
+> Tệp song sinh: `GUIDE.md` là bản tiếng Anh của trang này. Sửa tệp nào thì sửa luôn tệp kia cho khớp.
+
+## Lần đầu
+
+1. Mở terminal ở thư mục này.
+2. Gõ `opencode` (hoặc `claude`).
+3. Gõ `/init`. Đọc kế hoạch agent đưa ra, đồng ý thì gõ "ok".
+4. Xong thì chạy `npm run dev`, mở http://localhost:4321.
+
+## Hằng ngày
+
+| Muốn làm gì | Gõ |
+|---|---|
+| Agent tự làm việc tiếp theo trong kế hoạch | `/next` |
+| Vừa học xong một phần, đã thả tệp `.md` vào `inbox/` | `/update-lesson` |
+| Thấy chỗ nào chưa đẹp, chưa ưng | `/fix-ui` + mô tả, ví dụ `/fix-ui phần lộ trình nhìn rối, thẻ sát nhau quá` |
+| Có lỗi (trang trắng, lệnh báo đỏ…) | `/fix-bug` + dán lỗi hoặc mô tả |
+| Rà lại cả site | `/check` |
+
+Có thể gõ thêm nội dung sau `/next` để giao việc cụ thể, ví dụ `/next làm phần hero trước`.
+
+## Mẹo
+
+- Mỗi phiên một việc. Xong một mốc thì mở phiên mới rồi gõ `/next`; agent đọc `memory/` để biết đang ở đâu.
+- Mô tả bằng cảm giác là đủ ("chưa sang", "rối", "chữ khó đọc"). Gửi kèm ảnh chụp màn hình càng tốt.
+- Muốn quay lại bản trước: nói "quay lại bản trước", agent sẽ liệt kê các mốc cho mình chọn.
+- Xem kế hoạch: `memory/PLAN.md`. Xem đang làm gì: `memory/ACTIVE.md`.
+- Muốn đổi luật (ví dụ đổi màu chủ đạo): sửa trong `docs/`, hoặc bảo agent sửa, đừng chỉ nói miệng trong một phiên.
+- Site hiện chỉ chạy trên máy. Muốn sao lưu thì tự tạo một repo GitHub private rồi tự push; agent không bao giờ push.
+
+## Các tệp luật
+
+- `AGENTS.md`: điểm bắt đầu (OpenCode đọc trực tiếp; Claude Code đọc qua `CLAUDE.md`).
+- `docs/01-PRD.md`: site có những trang gì.
+- `docs/02-DESIGN.md`: màu, chữ, phong cách.
+- `docs/03-MOTION.md`: chuyển động.
+- `docs/04-TECH.md`: công nghệ, thư mục.
+- `docs/05-CONTENT.md`: cách nội dung bài được cập nhật.
+- `docs/06-QA.md`: kiểm tra trước khi báo xong.
+- `docs/07-GIT.md`: mốc an toàn và quay lại bản cũ.
+- `docs/lesson-list.md`: 24 bài và nhóm của từng bài.
+- `docs/workflows/`: các quy trình mà lệnh `/` gọi tới.
+- `memory/`: kế hoạch, trạng thái, nhật ký quyết định.
