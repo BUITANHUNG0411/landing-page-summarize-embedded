@@ -16,49 +16,61 @@ The agent ticks `[x]` when a task is done. Every milestone has criteria I can ap
 - [x] `/styleguide`: the palette, the type scale, buttons, cards, status labels, code blocks, and every motion pattern running
 - [x] `ThemeToggle`, `MotionToggle`
 - [x] Three vibes (A / B / C) switchable on `/styleguide`, sharing one set of components
-- [ ] I pick one vibe; the other two token sets, the vibe switch and the per-vibe screenshots are deleted and `docs/02-DESIGN.md` is rewritten to match
+- [x] I pick one vibe; the other two token sets, the vibe switch and the per-vibe screenshots are deleted and `docs/02-DESIGN.md` is rewritten to match
 
 **I approve by:** opening `/styleguide` and feeling "modern, deep, cute, technical, uncluttered". If I am not happy, use `/fix-ui` until I am, before moving to M2.
 
+## M1b – Turn the site into a public guide (not a study diary)
+- [x] `docs/01-PRD.md`, `docs/05-CONTENT.md`, `docs/workflows/update-lesson.md` rewritten
+- [x] Schema: a lesson is a list of chapters; each chapter carries the eight template blocks; `misconceptions` became `commonMistakes` (`wrong`, `actual`), `myAnswer` gone
+- [x] Status says only whether a chapter's guide is written
+- [x] `course.json` carries `chaptersTotal` / `chaptersDone`, a `source` credit line and a `sample` flag
+- [x] Sample chapters written for lessons 01, 02 and 03
+
+**I approve by:** nothing on the site reading like a diary, and every lesson page carrying the source credit line.
+
 ## M2 – Static landing page (sample data, clearly labelled as sample)
 - [ ] Hero (static image first)
-- [ ] Overall progress
+- [ ] Coverage: how many chapters have a guide
 - [ ] The 24-lesson roadmap, 4 groups
-- [ ] Currently studying, How I study, Footer
+- [ ] Start here, How to use this guide, Footer
 - [ ] Responsive 360 px → wide screens
 
 **I approve by:** the layout and content matching the PRD order, and looking good on both phone and laptop.
 
 ## M3 – Landing page motion
 - [ ] 2.5D hero (SVG): blocks flying into the chip, the chip lighting up, tilt following the cursor
-- [ ] Reveal, stagger and draw for the roadmap; count up for the progress
+- [ ] Reveal, stagger and draw for the roadmap; count up for the coverage figures
 - [ ] Hover lift and tilt on lesson cards
 - [ ] Smooth transition from a card into the lesson page
 - [ ] Reduced-motion mode
 
 **I approve by:** it being smooth in Firefox with no stutter, and still complete with motion switched off.
 
-## M3b – (Optional) 3D hero
-- [ ] Try it on a `try/hero-3d` branch and compare it with the 2.5D version on looks and load time
-- [ ] I choose whether to keep 3D or 2.5D
+## M3b – (Dropped) 3D hero
+Dropped on 2026-12-25: the 2.5D SVG hero is what gets built, and no 3D version is tried.
 
 ## M4 – Lesson page shell
-- [ ] Page header, progress dots, sticky table of contents, navigation
-- [ ] `EmptyState` "Chưa học" for every block
-- [ ] `RememberCard`, `MisconceptionCard` (flip card), `TerminalBlock`
+- [ ] Page header with the source credit line, chapter list, sticky table of contents, navigation
+- [ ] The eight template blocks rendered in order for every chapter
+- [ ] `EmptyState` "Chưa có hướng dẫn" for every block and for a `todo` chapter
+- [ ] `ConceptList`, `StepList`, `SummaryCard`, `CommonMistakeCard` (flip card), `ReadNext`, `TerminalBlock`
 
-**I approve by:** the page of a lesson I have not studied still looking good and reading clearly.
+**I approve by:** a lesson with no guide yet still looking good and reading clearly, and a written chapter reading like a guide a beginner can follow.
 
-## M5 – Study widgets
+## M5 – Teaching widgets
 - [ ] `PipelineDiagram` for Lesson 02
-- [ ] `Quiz`, `PredictReveal`
-- [ ] `MemoryMap` (in place, showing "Chưa học" until there are real build figures)
+- [ ] `Quiz` for "Tự kiểm tra", `PredictReveal`
+- [ ] `MemoryMap` (in place, showing "Chưa có số liệu" until there are real build figures)
+
+**I approve by:** the quiz scoring correctly, the diagram reading clearly on a phone, and no invented figures anywhere.
 
 ## M6 – Import real content
-- [ ] Drop the first Lesson 02 progress file into `inbox/` and run `/update-lesson`
-- [ ] I re-read the cards and correct any wrong statements
+- [ ] Drop the first `ChapXX_Huong_dan.md` into `inbox/` and run `/update-lesson`
+- [ ] Re-read the chapter and correct any wrong statements
+- [ ] Set `sample` to `false` in `course.json` once no placeholder is left
 
-**I approve by:** the Lesson 02 page showing exactly what I have actually studied, with nothing invented.
+**I approve by:** the lesson page showing exactly what the guide file says, with nothing invented, and the sample banner gone.
 
 ## M7 – Lesson 02 scrollytelling
 - [ ] "Hành trình một biến" (only once there are real build figures)
@@ -69,4 +81,4 @@ The agent ticks `[x]` when a task is done. Every milestone has criteria I can ap
 
 ## Ideas for later (not started)
 - A Blue Pill chip mascot (needs my agreement)
-- A page collecting every "misconception" card from all lessons for fast revision
+- A page collecting every "Lỗi hiểu thường gặp" card from all lessons, for fast revision

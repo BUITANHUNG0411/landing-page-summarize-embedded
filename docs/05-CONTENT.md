@@ -2,11 +2,36 @@
 
 ## 1. Principles
 
+- The site is a **public guide for beginners**, not a study diary. Nothing records how far anyone has studied; a status only says whether a chapter's guide has been written.
 - Lesson content lives only in `src/content/`. The interface only reads from there.
-- The source of truth is the progress files I drop into `inbox/` and the real output I ran myself. Never take figures from the original course material or from the agent's memory.
+- The source is the guide files dropped into `inbox/`. Never take figures from the agent's memory, and never copy the original course material: the guide is written in our own words and credits the material it is based on.
 - A content update **must not** change the interface, the layout or the tokens.
 
-## 2. Schema
+## 2. What `inbox/` accepts
+
+Only files named `ChapXX_Huong_dan.md`, where `XX` is the lesson number, `01` to `24`. Everything else in `inbox/` — including any `Nhat_ky_hoc` file — is **ignored and never read**: a study diary is not what this site publishes.
+
+Each file follows this template, in this order:
+
+```markdown
+# Bài 02 — Từ mã C đến ELF và BIN
+
+## Chương 2.1 — Toolchain là gì
+### Vì sao cần bước này
+### Khái niệm cần nắm
+### Thực hành từng bước
+### Ví dụ output thật
+### Lỗi hiểu thường gặp
+### Tự kiểm tra
+### Tóm tắt
+### Đọc tiếp
+
+## Chương 2.2 — ...
+```
+
+A file may hold one chapter or several. If it has no `## Chương` headings at all and only the eight blocks, it becomes a single chapter of that lesson. Read for meaning, not for exact heading text: wording may drift.
+
+## 3. Schema
 
 Defined with zod in `src/content.config.ts`. Bad data must make `npm run check` and `npm run build` fail.
 
@@ -15,98 +40,92 @@ Defined with zod in `src/content.config.ts`. Bad data must make `npm run check` 
 ```json
 {
   "updated": "2026-12-25",
+  "sample": true,
+  "source": "Dựa trên giáo trình tự học STM32F103 Blue Pill (24 bài), bản tiếng Việt.",
   "lessons": [
     { "id": "bai02", "number": 2, "title": "Từ mã C đến ELF và BIN",
-      "shortTitle": "Từ C đến ELF và BIN",
-      "group": "foundation", "status": "learning", "progress": 0.3,
-      "current": "2.1" }
+      "shortTitle": "Từ C đến ELF và BIN", "group": "foundation",
+      "chaptersTotal": 6, "chaptersDone": 6 }
   ]
 }
 ```
 
-- `group`: `foundation` (01–06), `peripherals` (07–16), `vehicle-bus` (17–23), `capstone` (24). The Vietnamese group names shown to the reader live in the UI strings, not in the data.
-- `status`: `done` | `learning` | `todo`. `progress`: 0–1, equal to the number of `done` sections divided by the lesson's known total.
-- All 24 lessons exist from the start; a lesson not yet studied has `status: "todo"` and `progress: 0`.
+- `sample`: `true` while any figure on the site is a placeholder. The interface then shows a "Đây là dữ liệu mẫu" banner. Set it to `false` in the first update that replaces every placeholder with real content.
+- `source`: the credit line for the original course material, shown on every lesson page.
+- `group`: `foundation` (01–06), `peripherals` (07–16), `vehicle-bus` (17–23), `capstone` (24). The Vietnamese group names shown to the reader live in `src/lib/strings.ts`, not in the data.
+- `chaptersTotal`: how many chapters the lesson is known to have; `0` while unknown. `chaptersDone`: how many of them have a written guide. `chaptersDone` can never exceed `chaptersTotal`, and both must agree with `src/content/lessons/baiXX.json` when that file exists.
+- All 24 lessons exist from the start.
 
 `src/content/lessons/baiXX.json`:
 
 ```json
 {
-  "id": "bai02",
   "title": "Từ mã C đến ELF và BIN",
-  "tagline": "",
+  "tagline": "Một dòng C đi qua những chương trình nào để thành file nạp được.",
   "updated": "2026-12-25",
-  "sections": [
+  "source": "",
+  "chapters": [
     {
-      "id": "1.2",
-      "title": "Kiểm tra toolchain",
+      "id": "2.1",
+      "title": "Toolchain là gì và vì sao cần toolchain riêng cho ARM",
       "status": "done",
-      "remember": ["Host là máy chạy compiler; target là CPU chạy firmware."],
-      "misconceptions": [
-        { "question": "", "myAnswer": "", "why": "", "correct": "", "resolved": true }
+      "why": "...",
+      "concepts": [{ "term": "Host", "explain": "..." }],
+      "steps": [{ "title": "...", "detail": "...", "command": "..." }],
+      "outputs": [{ "command": "...", "output": "...", "real": true, "note": "" }],
+      "commonMistakes": [
+        { "question": "...", "wrong": "...", "actual": "...", "why": "" }
       ],
-      "outputs": [
-        { "command": "", "output": "", "real": true, "note": "" }
+      "selfCheck": [
+        { "question": "...", "options": ["", ""], "answer": 0, "explain": "..." }
       ],
-      "review": ["Phân biệt CPU chạy compiler và CPU chạy firmware."]
+      "summary": ["..."],
+      "readNext": [{ "label": "...", "href": "#2.2" }]
     }
-  ],
-  "quiz": [
-    { "question": "", "options": [""], "answer": 0, "explain": "", "section": "1.2" }
   ],
   "facts": {}
 }
 ```
 
-- `facts`: real figures from the build (addresses, sizes, bytes, …), each value shaped as `{ "value": "...", "source": "the command run or the file read" }`. No source means no entry.
-- `outputs[].real`: `true` only when the output was run by me and appears in a progress file. A hypothetical example gets `false` and an explanation in `note`.
-- `quiz`: only covers sections that are `done`; the answers must match verified content; every question has an explanation.
+- The chapter fields are the eight template blocks in order: `why`, `concepts`, `steps`, `outputs`, `commonMistakes`, `selfCheck`, `summary`, `readNext`.
+- `status`: `done` (the guide is written) or `todo` (not yet). Nothing else. A chapter that is only a title stays `todo` with every other field empty — the page then shows the "Chưa có hướng dẫn" placeholder for it.
+- `commonMistakes`: `wrong` is what a beginner usually believes, `actual` is what is really true, `why` is the one line that explains the difference. There is no "my answer" field: the site never speaks about one particular reader.
+- `outputs[].real`: `true` only when the output was really produced and appears in a guide file; the interface then labels it "Output thật". A worked example gets `false`, is labelled "Ví dụ minh họa", and explains itself in `note`.
+- `source`: leave empty to use the course-wide credit line from `course.json`; set it only when a lesson needs its own.
+- `facts`: real figures (addresses, sizes, bytes, …), each shaped as `{ "value": "...", "source": "the command run or the file read" }`. No source means no entry.
 - New fields may be added; renaming or deleting a field requires asking first. When adding one, update both the zod schema and this section.
-
-## 3. The workflow for a new file in `inbox/`
-
-Triggered by `/update-lesson`. The step-by-step version is in `docs/workflows/update-lesson.md`. In summary:
-
-1. Read the new file and the lesson's existing data. Read for meaning, not for exact heading names (the file format may change).
-2. Identify the lesson. If unsure, ask.
-3. Extract per section: status, key takeaways, misconceptions, commands and real output, points to review.
-4. Merge; never blind-overwrite.
-5. Sanitize.
-6. Review for technical accuracy.
-7. Write the data, run the checks, save a safe point, report.
 
 ## 4. Status mapping
 
-| In the progress file | `status` |
+| In the guide file | `status` |
 |---|---|
-| ĐẠT, HOÀN TẤT, xong, đã kiểm chứng | `done` |
-| ĐANG HỌC, đang làm, chưa trả lời | `learning` |
-| not mentioned, chưa học | `todo` |
+| the chapter has all eight blocks written | `done` |
+| only a heading, or blocks still marked as to be written | `todo` |
 
-A section that is already `done` never falls back to `learning` unless the new file explicitly says it has to be relearned.
+A chapter that is already `done` never falls back to `todo` unless the new file says the old guide was wrong.
 
 ## 5. Merge rules
 
-- Add new sections, cards and outputs. Update statuses.
-- Never delete old content unless the new file explicitly says the old one was wrong. When it does, fix it and record it in `CHANGELOG.md`.
-- A misconception that has been cleared up: keep the card and set `resolved: true`.
-- Duplicates (same question, same takeaway): merge into one, keeping the clearer wording.
+- Add new chapters, concepts, steps, mistakes and questions. Update statuses.
+- Never delete existing content unless the new file explicitly says it was wrong. When it does, fix it and record it in `CHANGELOG.md`.
+- Duplicates (same mistake, same takeaway): merge into one, keeping the clearer wording.
+- Keep chapters in the order of their `id`.
 
 ## 6. Sanitizing, so the content is always ready to be public
 
 - Absolute paths (`/home/...`, `/Users/...`, `C:\...`) → paths relative to the lesson directory (e.g. `Bai_02_C_To_ELF/project`).
 - Strip machine names, system usernames, email addresses, tokens, keys, phone numbers and every other personal detail.
-- Never copy in photographs of ST documentation, SPL/CMSIS source, or long excerpts from the original course material. Summarized wording and output I ran myself are fine.
+- Strip anything that reads as a diary: dates of study, "hôm nay mình…", a named person's progress.
+- Never copy in photographs of ST documentation, SPL/CMSIS source, or long excerpts from the original course material. Our own wording and output that was really run are fine.
 - Output longer than 40 lines: keep the relevant part and mark the elision with `…`.
 
 ## 7. Reviewing for technical accuracy
 
-- Read every sentence that will appear as a "takeaway" or a "correct explanation". Any sentence that is technically wrong (compiler, linker, ELF, Cortex-M3, Linux, …) or that you are unsure about does **not** go up as fact.
-- Put those sentences in the report to me, with the reason for the doubt.
-- Never "correct" one yourself and treat it as something I have learned: I have to understand it first.
+- Read every sentence that will appear as a takeaway, a concept or an "actual" line. Any sentence that is technically wrong (compiler, linker, ELF, Cortex-M3, Linux, …) or that you are unsure about does **not** go up.
+- Put those sentences in the report, with the reason for the doubt. A guide that teaches a beginner something false is worse than a gap.
 
 ## 8. Processed files
 
 Move them into `inbox/processed/` named `YYYY-MM-DD_baiXX_<original name>.md`. Never edit the original file's content.
 
-`inbox/` is excluded from git (see `.gitignore`), apart from `inbox/processed/.gitkeep`. The raw progress files carry machine paths and personal notes, so only the sanitized content in `src/content/` ever reaches GitHub. The originals stay on my machine, which is also why they are never edited: they are the record I check the site against.
+`inbox/` is excluded from git (see `.gitignore`), apart from `inbox/processed/.gitkeep`. The raw files may carry machine paths and private notes, so only the sanitized content in `src/content/` ever reaches GitHub.

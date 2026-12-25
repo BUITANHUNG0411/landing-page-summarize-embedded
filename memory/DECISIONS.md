@@ -2,6 +2,26 @@
 
 One entry per decision, newest at the top. Record: the date, the decision, the reason, and who decided (me, or the agent proposed and I agreed). Never delete an old entry; when a decision is superseded, add a new entry saying which one it replaces.
 
+## 2026-12-25 – The site is a public guide for beginners, not a study diary
+The site stops being a record of my own learning and becomes a free, public guide for someone starting the STM32F103 Blue Pill course. Nothing on it records how far anyone has studied. `docs/01-PRD.md`, `docs/05-CONTENT.md` and `docs/workflows/update-lesson.md` were rewritten around that, and the data model with them:
+
+- A lesson (`bài`) is a list of chapters (`chương`). Every chapter carries the eight blocks of the guide template: `why`, `concepts`, `steps`, `outputs`, `commonMistakes`, `selfCheck`, `summary`, `readNext`.
+- `misconceptions` became `commonMistakes` with `wrong` (what a beginner usually believes) and `actual` (what is really true). `myAnswer` and `resolved` are gone, because the site never speaks about one particular reader.
+- `status` has only two values, `done` and `todo`, and means "this chapter's guide is written" or "it is not". The old `learning` value and the `progress` and `current` fields are gone. The `--status-learning` token was renamed `--status-partial`, which now only describes a lesson card that is part written.
+- `course.json` carries `chaptersTotal` and `chaptersDone` per lesson, a course-wide `source` credit line shown on every lesson page, and a `sample` flag.
+- `inbox/` accepts only `ChapXX_Huong_dan.md`. Any `Nhat_ky_hoc` file is ignored and never read.
+- M3b (the 3D hero) is dropped; the 2.5D SVG hero is the one that gets built.
+
+My decision.
+
+## 2026-12-25 – How the sample content is kept honest
+Decided by the agent while putting M1b in place, inside the rule "never invent figures":
+
+- `course.json` has `sample: true` and the interface shows a "Đây là dữ liệu mẫu" banner while it is set. `/update-lesson` turns it off once no placeholder is left.
+- Sample chapters were written for lessons 01, 02 and 03 (12 chapters with a guide out of 108 known). Their prose is ordinary, checkable technical fact about the toolchain, the linker and Cortex-M3 — no addresses, byte counts or build results are invented.
+- `outputs` is left **empty** everywhere in the sample content, so the "Ví dụ output thật" block shows its placeholder instead of output nobody ran. The same goes for `facts`.
+- `XX` in `ChapXX_Huong_dan.md` is read as the **lesson** number, and a file that contains several `## Chương` headings becomes several chapters of that lesson. If a file was meant to be one chapter of a numbered-by-chapter series instead, say so and the workflow doc is a one-line change.
+
 ## 2026-12-25 – Three vibes are tried side by side before M1 is approved
 `/styleguide` carries three complete token sets, switched by `data-vibe="a" | "b" | "c"` on `<html>`: A "Mạch đêm" (the direction already in `docs/02-DESIGN.md`), B "Lò hàn" (warm, orange and pink) and C "Giấy pastel" (light, pastel). Every one of them shares the same components; only the tokens differ, which is the proof that the token layer really is the only place the vibe lives. All three are temporary: once one is chosen the other two blocks, the `VibeSwitch`, the `data-vibe` attribute, the vibe helpers in `src/lib/prefs.ts` and the vibe loop in `tests/shots.mjs` are deleted, and `docs/02-DESIGN.md` is rewritten to match. My request; the agent chose the three palettes.
 

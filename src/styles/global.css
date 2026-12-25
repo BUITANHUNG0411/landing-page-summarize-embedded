@@ -45,7 +45,7 @@
 
   /* Study statuses */
   --color-status-done: var(--status-done);
-  --color-status-learning: var(--status-learning);
+  --color-status-partial: var(--status-partial);
   --color-status-todo: var(--status-todo);
 
   /* Technical colours: one concept, one colour, everywhere on the site */
@@ -150,7 +150,7 @@
   --warning: #8a5b00;
   --danger: #c32b44;
   --status-done: #0b7e6b;
-  --status-learning: #5b48e8;
+  --status-partial: #5b48e8;
   --status-todo: #5f6b87;
   --mem-flash: #2563c7;
   --mem-sram: #0b7e6b;
@@ -196,7 +196,7 @@
   --warning: #ffc861;
   --danger: #ff6f85;
   --status-done: #3ee6c1;
-  --status-learning: #8b7cff;
+  --status-partial: #8b7cff;
   --status-todo: #8a94ad;
   --mem-flash: #5aa9ff;
   --mem-sram: #3ee6c1;

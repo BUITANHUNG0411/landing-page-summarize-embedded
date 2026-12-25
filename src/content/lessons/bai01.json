@@ -1,0 +1,273 @@
+{
+  "title": "ST-Link, SWD và quan sát STM32F103",
+  "tagline": "Nối được máy tính với chip và nhìn thấy nó, trước khi viết dòng mã nào.",
+  "updated": "2026-12-25",
+  "chapters": [
+    {
+      "id": "1.1",
+      "title": "Blue Pill có gì trên bo",
+      "status": "done",
+      "why": "Trước khi nạp bất cứ thứ gì, bạn cần biết mình đang cầm cái gì: chân nào là nguồn, chân nào để nạp, đèn nào là đèn của bạn.",
+      "concepts": [
+        {
+          "term": "STM32F103C8T6",
+          "explain": "Vi điều khiển lõi ARM Cortex-M3 trên bo Blue Pill."
+        },
+        {
+          "term": "Hàng chân SWD",
+          "explain": "Bốn chân ở đầu bo: SWDIO, SWCLK, GND và 3V3, dùng để nạp và gỡ lỗi."
+        },
+        {
+          "term": "Jumper BOOT0 và BOOT1",
+          "explain": "Hai cầu nhảy chọn chip khởi động từ Flash, từ bộ nạp trong ROM hay từ SRAM."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Tìm hàng chân SWD ở đầu bo",
+          "detail": "Thứ tự in trên bo thường là 3V3, SWDIO, SWCLK, GND."
+        },
+        {
+          "title": "Xác nhận đèn người dùng",
+          "detail": "Trên Blue Pill, đèn LED người dùng nối vào chân PC13."
+        },
+        {
+          "title": "Đặt cả hai jumper về vị trí 0",
+          "detail": "Đây là chế độ khởi động từ Flash, dùng cho hầu hết công việc."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "question": "Cấp nguồn 5V vào chân 3V3 có sao không?",
+          "wrong": "Không sao, chip tự hạ áp.",
+          "actual": "Có sao. Chân 3V3 nối thẳng vào nguồn lõi; đưa 5V vào đó là đi qua mạch ổn áp và có thể hỏng chip.",
+          "why": "Chỉ chân 5V trên bo mới đi qua mạch ổn áp xuống 3,3V."
+        }
+      ],
+      "selfCheck": [
+        {
+          "question": "Đèn LED người dùng trên Blue Pill nối vào chân nào?",
+          "options": [
+            "PA0",
+            "PB12",
+            "PC13",
+            "PD2"
+          ],
+          "answer": 2,
+          "explain": "Đèn người dùng của Blue Pill nằm ở PC13."
+        }
+      ],
+      "summary": [
+        "Blue Pill dùng STM32F103C8T6, lõi Cortex-M3.",
+        "Hàng chân SWD gồm SWDIO, SWCLK, GND và 3V3.",
+        "Đèn người dùng nằm ở chân PC13."
+      ],
+      "readNext": [
+        {
+          "label": "Chương 1.2 — ST-Link và giao thức SWD",
+          "href": "#1.2"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "1.2",
+      "title": "ST-Link và giao thức SWD",
+      "status": "done",
+      "why": "Máy tính không nói chuyện thẳng với chip được. ST-Link là người phiên dịch, còn SWD là thứ tiếng nó dùng.",
+      "concepts": [
+        {
+          "term": "SWD",
+          "explain": "Serial Wire Debug: giao thức gỡ lỗi của ARM chỉ cần hai dây tín hiệu, SWDIO và SWCLK."
+        },
+        {
+          "term": "JTAG",
+          "explain": "Giao thức cũ hơn, cần bốn đến năm dây. SWD ra đời để tiết kiệm chân."
+        },
+        {
+          "term": "ST-Link",
+          "explain": "Mạch nạp và gỡ lỗi của ST, nối USB ở một đầu và SWD ở đầu kia."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Nối bốn dây SWD",
+          "detail": "Nối đúng tên với tên: SWDIO với SWDIO, SWCLK với SWCLK, GND với GND, 3V3 với 3V3."
+        },
+        {
+          "title": "Kiểm tra máy tính đã thấy ST-Link",
+          "detail": "Lệnh liệt kê các mạch nạp đang cắm.",
+          "command": "st-info --probe"
+        },
+        {
+          "title": "Cấp quyền truy cập cho người dùng thường",
+          "detail": "Trên Linux, cần một luật udev để không phải chạy bằng quyền quản trị."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "question": "SWD cần mấy dây tín hiệu?",
+          "wrong": "Bốn, giống JTAG.",
+          "actual": "Hai: SWDIO và SWCLK. GND và nguồn là dây bắt buộc nhưng không phải dây tín hiệu.",
+          "why": "SWD được thiết kế riêng để giảm số chân so với JTAG."
+        }
+      ],
+      "selfCheck": [
+        {
+          "question": "Hai dây tín hiệu của SWD tên là gì?",
+          "options": [
+            "TX và RX",
+            "SDA và SCL",
+            "SWDIO và SWCLK",
+            "MISO và MOSI"
+          ],
+          "answer": 2,
+          "explain": "SWDIO mang dữ liệu hai chiều, SWCLK là xung nhịp."
+        }
+      ],
+      "summary": [
+        "SWD chỉ cần hai dây tín hiệu, ít hơn JTAG.",
+        "ST-Link dịch giữa USB của máy tính và SWD của chip.",
+        "st-info --probe là cách nhanh nhất để biết máy đã thấy mạch nạp chưa."
+      ],
+      "readNext": [
+        {
+          "label": "Chương 1.3 — Đọc thông tin chip",
+          "href": "#1.3"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "1.3",
+      "title": "Đọc thông tin chip",
+      "status": "done",
+      "why": "Trước khi nạp, hãy đọc. Nếu đọc được dung lượng Flash và mã chip thì đường truyền đã thông, và mọi lỗi sau này không còn là lỗi dây nối.",
+      "concepts": [
+        {
+          "term": "Chip ID",
+          "explain": "Mã nhận dạng dòng chip, đọc từ một thanh ghi cố định."
+        },
+        {
+          "term": "Flash size register",
+          "explain": "Một ô nhớ chỉ đọc ghi sẵn dung lượng Flash thật của con chip."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Đọc thông tin cơ bản",
+          "detail": "Lệnh in ra mã chip, dung lượng Flash và SRAM mà mạch nạp đọc được.",
+          "command": "st-info --probe"
+        },
+        {
+          "title": "Đọc một vùng Flash ra file",
+          "detail": "Đây cũng là cách sao lưu firmware đang có trên chip trước khi ghi đè.",
+          "command": "st-flash read backup.bin 0x8000000 0x10000"
+        }
+      ],
+      "commonMistakes": [
+        {
+          "question": "Blue Pill ghi 64 KB Flash thì chắc chắn chỉ có 64 KB?",
+          "wrong": "Đúng, ghi sao thì đúng vậy.",
+          "actual": "Không chắc. Nhiều con C8 thực tế có 128 KB Flash dùng được dù nhãn ghi 64 KB; phải đọc để biết.",
+          "why": "ST thử nghiệm toàn bộ Flash nhưng chỉ bảo hành phần ghi trên nhãn."
+        }
+      ],
+      "selfCheck": [
+        {
+          "question": "Vì sao nên đọc thông tin chip trước khi nạp lần đầu?",
+          "options": [
+            "Để chip nóng lên",
+            "Để xác nhận đường truyền SWD đã thông",
+            "Để xóa Flash",
+            "Để đổi tốc độ"
+          ],
+          "answer": 1,
+          "explain": "Đọc được nghĩa là dây nối và quyền truy cập đều ổn."
+        }
+      ],
+      "summary": [
+        "Đọc được thông tin chip nghĩa là đường SWD đã thông.",
+        "Dung lượng Flash thật nên đọc từ chip, đừng tin mỗi cái nhãn.",
+        "Nên sao lưu Flash cũ ra file trước khi ghi đè lần đầu."
+      ],
+      "readNext": [
+        {
+          "label": "Chương 1.4 — Nạp thử và xóa",
+          "href": "#1.4"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "1.4",
+      "title": "Nạp thử và xóa",
+      "status": "done",
+      "why": "Biết cách xóa sạch và nạp lại là cái phao cứu sinh. Khi firmware treo chip, đây là đường quay về.",
+      "concepts": [
+        {
+          "term": "Mass erase",
+          "explain": "Xóa toàn bộ Flash về trạng thái trắng."
+        },
+        {
+          "term": "Read protection",
+          "explain": "Chế độ chống đọc; bật rồi thì muốn nạp lại phải xóa sạch trước."
+        },
+        {
+          "term": "Chân NRST",
+          "explain": "Chân đặt lại cứng, dùng khi firmware tắt mất SWD và mạch nạp không vào được nữa."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Xóa sạch Flash",
+          "detail": "Dùng khi chip không còn nạp được bình thường.",
+          "command": "st-flash erase"
+        },
+        {
+          "title": "Nạp một file vào đầu Flash",
+          "detail": "Địa chỉ bắt đầu của Flash trên STM32F103.",
+          "command": "st-flash write firmware.bin 0x8000000"
+        },
+        {
+          "title": "Dùng chế độ connect under reset khi chip bị treo",
+          "detail": "Giữ chân NRST ở mức thấp lúc mạch nạp bắt tay, để firmware cũ chưa kịp chạy."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "question": "Nạp xong mà chip không chạy, có phải firmware sai không?",
+          "wrong": "Chắc chắn là firmware sai, viết lại thôi.",
+          "actual": "Chưa chắc. Jumper BOOT đặt sai hoặc nạp nhầm địa chỉ cũng cho ra đúng hiện tượng đó.",
+          "why": "Chip khởi động từ nơi mà chân BOOT chỉ định, không nhất thiết là nơi bạn vừa ghi."
+        }
+      ],
+      "selfCheck": [
+        {
+          "question": "Khi firmware làm chip không bắt tay SWD được nữa, cách nào còn dùng được?",
+          "options": [
+            "Thay chip",
+            "Connect under reset qua chân NRST",
+            "Cắm lại USB",
+            "Đợi chip hết pin"
+          ],
+          "answer": 1,
+          "explain": "Giữ chip ở trạng thái reset lúc bắt tay thì firmware cũ chưa kịp chạy."
+        }
+      ],
+      "summary": [
+        "st-flash erase xóa sạch Flash và là đường quay về khi chip treo.",
+        "Flash của STM32F103 bắt đầu ở 0x8000000.",
+        "Connect under reset cứu được chip mà firmware đã tắt mất SWD."
+      ],
+      "readNext": [
+        {
+          "label": "Bài 02 — Từ mã C đến ELF và BIN",
+          "href": "/bai/bai02"
+        }
+      ],
+      "outputs": []
+    }
+  ],
+  "facts": {}
+}

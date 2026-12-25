@@ -1,31 +1,31 @@
 ---
-import { Check, CircleDashed, Radio } from "lucide-react";
+import { Check, CircleDashed } from "lucide-react";
 
 import { statusLabel } from "@/lib/strings";
 
 interface Props {
-  status: "done" | "learning" | "todo";
+  status: "done" | "todo";
+  /** Smaller variant for dense places such as a chapter list. */
+  compact?: boolean;
 }
 
-const { status } = Astro.props;
+const { status, compact = false } = Astro.props;
 
 /** Full class strings, so Tailwind can find them while scanning. */
 const style = {
   done: "border-status-done/40 bg-status-done/12 text-status-done",
-  learning:
-    "border-status-learning/50 bg-status-learning/12 text-status-learning ring-3 ring-status-learning/20",
   todo: "border-border bg-muted text-status-todo",
 } as const;
 ---
 
 <span
   class:list={[
-    "inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-caption font-medium",
+    "inline-flex items-center gap-1.5 rounded-sm border text-caption font-medium",
+    compact ? "px-2 py-0.5" : "px-2.5 py-1",
     style[status],
   ]}
 >
   {status === "done" && <Check aria-hidden="true" className="size-3.5" />}
-  {status === "learning" && <Radio aria-hidden="true" className="size-3.5" />}
   {status === "todo" && <CircleDashed aria-hidden="true" className="size-3.5" />}
   {statusLabel[status]}
 </span>

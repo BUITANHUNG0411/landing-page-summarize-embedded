@@ -38,9 +38,9 @@ const stateSwatches = [
 ];
 
 const statusSwatches = [
-  { name: "status-done", use: "Đã học", className: "bg-status-done" },
-  { name: "status-learning", use: "Đang học", className: "bg-status-learning" },
-  { name: "status-todo", use: "Chưa học", className: "bg-status-todo" },
+  { name: "status-done", use: "Đã có hướng dẫn", className: "bg-status-done" },
+  { name: "status-partial", use: "Đang viết dở", className: "bg-status-partial" },
+  { name: "status-todo", use: "Chưa có hướng dẫn", className: "bg-status-todo" },
 ];
 
 const technicalSwatches = [
@@ -363,11 +363,12 @@ static void led_init(void) {
       </section>
 
       <section class="flex flex-col gap-6">
-        <h2 class="text-h2 font-bold">Nhãn trạng thái học</h2>
+        <h2 class="text-h2 font-bold">Nhãn trạng thái chương</h2>
         <div class="flex flex-wrap gap-3">
           <StatusBadge status="done" />
-          <StatusBadge status="learning" />
           <StatusBadge status="todo" />
+          <StatusBadge status="done" compact={true} />
+          <StatusBadge status="todo" compact={true} />
         </div>
         <ul class="grid grid-cols-3 gap-3 sm:max-w-md">
           {

@@ -61,7 +61,7 @@ Two other directions ("Lò hàn", warm orange and pink, and "Giấy pastel", lig
 
 Build stages `.c` / `.i` / `.s` / `.o` / `.elf` / `.bin` use `stage-1` … `stage-6`, a ramp running from purple to teal.
 
-**Study statuses**: `done` = teal with a checkmark; `learning` = purple with a soft glowing border; `todo` = grey, dimmed but still readable. Tokens `status-done`, `status-learning`, `status-todo`.
+**Statuses**: a chapter is `done` = teal with a checkmark (its guide is written) or `todo` = grey, dimmed but still readable. A lesson card can also be part-written, which uses `status-partial` (purple). Tokens `status-done`, `status-partial`, `status-todo`. Nothing here records how far anyone has studied.
 
 **Syntax highlighting** uses the `--code-*` variables, which point at the technical colours, so code follows the theme instead of being frozen to one palette. The Shiki theme that emits them is `src/lib/code-theme.ts`.
 
@@ -88,17 +88,21 @@ The base is shadcn/ui, adapted to the tokens. The site's own components (in `src
 
 | Component | Short description |
 |---|---|
-| `LessonCard` | a lesson card in the roadmap: number, title, group, status, percentage |
-| `ProgressRing` | a progress ring that draws itself |
-| `SectionDots` | the row of progress dots for a lesson's sections |
+| `LessonCard` | a lesson card in the roadmap: number, title, group, and how many chapters have a guide |
+| `CoverageRing` | a ring that draws itself, showing how many chapters have a guide |
+| `ChapterNav` | the chapter list and sticky table of contents of a lesson |
 | `PipelineDiagram` | the clickable isometric build chain |
 | `MemoryMap` | a to-scale Flash/SRAM map |
-| `RememberCard` | a key-takeaway card |
-| `MisconceptionCard` | the "I used to get this wrong" flip card |
+| `SummaryCard` | the "Tóm tắt" card at the end of a chapter |
+| `CommonMistakeCard` | the "Lỗi hiểu thường gặp" flip card: what people believe, and what is actually true |
 | `TerminalBlock` | a command + output block, highlighted, with a copy button and an "output thật" label |
-| `Quiz` | a scored quiz |
+| `Quiz` | the "Tự kiểm tra" quiz, scored, with explanations |
 | `PredictReveal` | "predict first, then reveal" |
-| `EmptyState` | the cute "Chưa học" placeholder |
+| `EmptyState` | the cute "Chưa có hướng dẫn" placeholder |
+| `ConceptList` | the "Khái niệm cần nắm" list |
+| `StepList` | the numbered "Thực hành từng bước" list |
+| `ReadNext` | the "Đọc tiếp" links at the end of a chapter |
+| `SampleBanner` | the "Đây là dữ liệu mẫu" notice, shown while `course.json` has `sample: true` |
 | `ThemeToggle`, `MotionToggle` | light/dark and motion on/off buttons |
 
 Every interactive component has all of its states: default, hover, pressed, keyboard focus, disabled, loading, empty. All of them are shown on `/styleguide`.
@@ -113,6 +117,6 @@ Every interactive component has all of its states: default, hover, pressed, keyb
 
 ## 7. Do and do not
 
-Do: one strongest accent per screen; generous whitespace; short text; real figures given prominence; make the "Chưa học" state beautiful too.
+Do: one strongest accent per screen; generous whitespace; short text; real figures given prominence; make the "Chưa có hướng dẫn" state beautiful too.
 
 Do not: rainbow gradients everywhere; too much glow; text over a noisy background; cards nested several layers deep; three different button styles for the same job; faint unreadable text just because it "looks nice".
