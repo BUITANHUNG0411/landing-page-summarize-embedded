@@ -11,10 +11,12 @@ The agent ticks `[x]` when a task is done. Every milestone has criteria I can ap
 **I approve by:** running `npm run dev` and opening http://localhost:4321 to see an empty page with no errors.
 
 ## M1 – Design system (approve the "vibe" before any real page)
-- [ ] Self-hosted fonts; tokens for colour / type / spacing / radii / shadows (dark and light)
-- [ ] Motion tokens in `motion.ts`
-- [ ] `/styleguide`: the palette, the type scale, buttons, cards, status labels, code blocks, and every motion pattern running
-- [ ] `ThemeToggle`, `MotionToggle`
+- [x] Self-hosted fonts; tokens for colour / type / spacing / radii / shadows (dark and light)
+- [x] Motion tokens in `motion.ts`
+- [x] `/styleguide`: the palette, the type scale, buttons, cards, status labels, code blocks, and every motion pattern running
+- [x] `ThemeToggle`, `MotionToggle`
+- [x] Three vibes (A / B / C) switchable on `/styleguide`, sharing one set of components
+- [ ] I pick one vibe; the other two token sets, the vibe switch and the per-vibe screenshots are deleted and `docs/02-DESIGN.md` is rewritten to match
 
 **I approve by:** opening `/styleguide` and feeling "modern, deep, cute, technical, uncluttered". If I am not happy, use `/fix-ui` until I am, before moving to M2.
 

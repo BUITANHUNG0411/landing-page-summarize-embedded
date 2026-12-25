@@ -2,6 +2,20 @@
 
 One entry per decision, newest at the top. Record: the date, the decision, the reason, and who decided (me, or the agent proposed and I agreed). Never delete an old entry; when a decision is superseded, add a new entry saying which one it replaces.
 
+## 2026-12-25 – Three vibes are tried side by side before M1 is approved
+`/styleguide` carries three complete token sets, switched by `data-vibe="a" | "b" | "c"` on `<html>`: A "Mạch đêm" (the direction already in `docs/02-DESIGN.md`), B "Lò hàn" (warm, orange and pink) and C "Giấy pastel" (light, pastel). Every one of them shares the same components; only the tokens differ, which is the proof that the token layer really is the only place the vibe lives. All three are temporary: once one is chosen the other two blocks, the `VibeSwitch`, the `data-vibe` attribute, the vibe helpers in `src/lib/prefs.ts` and the vibe loop in `tests/shots.mjs` are deleted, and `docs/02-DESIGN.md` is rewritten to match. My request; the agent chose the three palettes.
+
+## 2026-12-25 – Design system details settled while building M1
+Decided by the agent, inside the bounds `docs/02-DESIGN.md` sets:
+
+- **Fonts** are taken from the Fontsource files (the same files Google Fonts serves) and stored in `public/fonts/` with their OFL licences, rather than installed as npm packages, because `docs/02-DESIGN.md` asks for `public/fonts/`. Only latin and vietnamese subsets, only weights 400/500/700 for the body face and 400 for the code face: 140 KB in total against a 250 KB budget. `@fontsource-variable/geist`, added at `/init`, was removed.
+- **Radii**: the three named values stay (small 8, medium 14, large 24) and three in-between steps were added (10, 18, 32) because shadcn's components reference the whole `--radius-*` ladder. `--radius` itself is 14 px, so a default button is softly rounded rather than a pill.
+- **shadcn's `--secondary`** is the purple/pink accent from the design file rather than shadcn's usual faint grey, so a secondary button really is the secondary accent. `--destructive` is an alias of `--danger`.
+- **Theme default**: when nothing is stored the site follows the operating system's light/dark setting, falling back to dark. `docs/02-DESIGN.md` calls dark "the default"; following the reader's own setting is friendlier and it is what makes the light screenshots in `npm run shots` meaningful.
+- **Syntax highlighting**: Shiki is given a theme whose colours are CSS variables (`src/lib/code-theme.ts`), so highlighted code follows the active vibe and theme like every other colour instead of being frozen to one palette.
+- **Screenshots** are taken with motion switched off, so every element is caught in its finished state instead of part-way through a reveal. `tests/shots.mjs` also stops the `astro preview` daemon, which Astro 7 leaves running.
+- **`src/components/styleguide/`** holds the components that exist only to be looked at on `/styleguide`. It is not in the directory list in `docs/04-TECH.md`, but it is a sub-folder of `components/`, not a new top-level directory, and it keeps the throwaway code in one place.
+
 ## 2026-12-25 – Installed versions at /init, and the Node upgrade
 Installed: astro 7.5.3, @astrojs/react 7.1.11, react / react-dom 19.3.1, @tailwindcss/vite + tailwindcss 4.3.5, motion 15.0.3, lucide-react 1.96.0, zod 4.6.7; dev: @astrojs/check 0.9.12, @playwright/test 1.66.1, typescript 6.0.3. shadcn/ui initialised with style `base-nova`, base colour `neutral`, CSS variables on, alias `@/*` → `./src/*`.
 

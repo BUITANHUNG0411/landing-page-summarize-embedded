@@ -1,10 +1,422 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import { Code } from "astro:components";
+import { ArrowRight, Loader2 } from "lucide-react";
+
+import StatusBadge from "@/components/StatusBadge.astro";
+import { MotionToggle } from "@/components/MotionToggle";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { MotionGallery } from "@/components/styleguide/MotionGallery";
+import { VibeSwitch } from "@/components/styleguide/VibeSwitch";
+import { Button } from "@/components/ui/button";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { codeTheme } from "@/lib/code-theme";
+
+/** Class strings are written out in full so Tailwind finds them. */
+const surfaceSwatches = [
+  { name: "background", use: "Nền trang", className: "bg-background" },
+  { name: "surface", use: "Mặt kính, khối nổi", className: "bg-surface" },
+  { name: "card", use: "Thẻ", className: "bg-card" },
+  { name: "muted", use: "Nền phụ", className: "bg-muted" },
+  { name: "accent", use: "Nền khi rê chuột", className: "bg-accent" },
+  { name: "border", use: "Viền", className: "bg-border" },
+];
+
+const textSwatches = [
+  { name: "foreground", use: "Chữ chính", className: "bg-foreground" },
+  { name: "muted-foreground", use: "Chữ phụ", className: "bg-muted-foreground" },
+];
+
+const accentSwatches = [
+  { name: "primary", use: "Nhấn chính", className: "bg-primary" },
+  { name: "secondary", use: "Nhấn phụ", className: "bg-secondary" },
+  { name: "warm", use: "Chi tiết dễ thương", className: "bg-warm" },
+];
+
+const stateSwatches = [
+  { name: "success", use: "Thành công", className: "bg-success" },
+  { name: "warning", use: "Cảnh báo", className: "bg-warning" },
+  { name: "danger", use: "Lỗi", className: "bg-danger" },
+];
+
+const statusSwatches = [
+  { name: "status-done", use: "Đã học", className: "bg-status-done" },
+  { name: "status-learning", use: "Đang học", className: "bg-status-learning" },
+  { name: "status-todo", use: "Chưa học", className: "bg-status-todo" },
+];
+
+const technicalSwatches = [
+  { name: "mem-flash", use: "Flash", className: "bg-mem-flash" },
+  { name: "mem-sram", use: "SRAM", className: "bg-mem-sram" },
+  { name: "seg-text", use: ".text", className: "bg-seg-text" },
+  { name: "seg-data", use: ".data", className: "bg-seg-data" },
+  { name: "seg-bss", use: ".bss", className: "bg-seg-bss" },
+  { name: "seg-stack", use: "stack", className: "bg-seg-stack" },
+];
+
+const stageSwatches = [
+  { name: "stage-1", use: ".c", className: "bg-stage-1" },
+  { name: "stage-2", use: ".i", className: "bg-stage-2" },
+  { name: "stage-3", use: ".s", className: "bg-stage-3" },
+  { name: "stage-4", use: ".o", className: "bg-stage-4" },
+  { name: "stage-5", use: ".elf", className: "bg-stage-5" },
+  { name: "stage-6", use: ".bin", className: "bg-stage-6" },
+];
+
+const typeScale = [
+  { name: "hero", className: "text-hero font-bold", size: "2.75 → 4.5 rem" },
+  { name: "h1", className: "text-h1 font-bold", size: "2.25 → 3.5 rem" },
+  { name: "h2", className: "text-h2 font-bold", size: "1.75 → 2.25 rem" },
+  { name: "h3", className: "text-h3 font-medium", size: "1.25 → 1.5 rem" },
+  { name: "body", className: "text-body", size: "1 → 1.0625 rem" },
+  { name: "caption", className: "text-caption", size: "0.8125 rem" },
+];
+
+const radii = [
+  { name: "sm · 8 px", className: "rounded-sm" },
+  { name: "lg · 14 px", className: "rounded-lg" },
+  { name: "2xl · 24 px", className: "rounded-2xl" },
+];
+
+const shadows = [
+  { name: "low", className: "shadow-low" },
+  { name: "mid", className: "shadow-mid" },
+  { name: "raised", className: "shadow-raised" },
+];
+
+const spacingSteps = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
+
+const sampleCode = `/* Bật clock cho cổng C rồi cho PC13 làm ngõ ra. */
+#include "stm32f10x.h"
+
+#define LED_PIN 13U
+
+static void led_init(void) {
+    RCC->APB2ENR |= RCC_APB2ENR_IOPCEN;
+    GPIOC->CRH &= ~GPIO_CRH_MODE13;
+    GPIOC->CRH |= GPIO_CRH_MODE13_1;
+}`;
 ---
 
 <BaseLayout title="Styleguide" noindex={true}>
-  <main>
-    <h1>Styleguide</h1>
-    <p>Trang nội bộ. Chưa có nội dung.</p>
-  </main>
+  <div class="min-h-dvh vibe-glow">
+    <header
+      class="glass sticky top-0 z-10 border-b border-border"
+    >
+      <div
+        class="mx-auto flex w-full max-w-(--container-page) items-center justify-between gap-4 px-4 py-3"
+      >
+        <div>
+          <p class="font-medium">Styleguide</p>
+          <p class="text-caption text-muted-foreground">
+            Trang nội bộ để duyệt màu, chữ và chuyển động
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <MotionToggle client:load />
+          <ThemeToggle client:load />
+        </div>
+      </div>
+    </header>
+
+    <main
+      class="mx-auto flex w-full max-w-(--container-page) flex-col gap-16 px-4 py-10"
+    >
+      <section class="flex flex-col gap-4">
+        <div>
+          <h1 class="text-h1 font-bold">Ba phương án giao diện</h1>
+          <p class="prose-measure mt-2 text-muted-foreground">
+            Cả ba dùng chung một bộ component, chỉ khác bộ token màu. Bấm thử
+            từng phương án, và nhớ bấm cả nút nền sáng / nền tối ở góc trên.
+            Khi bạn chọn xong, hai phương án còn lại sẽ bị xóa.
+          </p>
+        </div>
+        <VibeSwitch client:load />
+      </section>
+
+      <section class="flex flex-col gap-6">
+        <h2 class="text-h2 font-bold">Màu</h2>
+
+        <div class="flex flex-col gap-6">
+          <div class="flex flex-col gap-3">
+            <h3 class="text-h3 font-medium">Nền và chữ</h3>
+            <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {
+                [...surfaceSwatches, ...textSwatches].map((swatch) => (
+                  <li class="rounded-lg border border-border bg-card p-3">
+                    <span
+                      class:list={[
+                        "block h-12 rounded-sm border border-border",
+                        swatch.className,
+                      ]}
+                    />
+                    <span class="mt-2 block font-mono text-caption">{swatch.name}</span>
+                    <span class="block text-caption text-muted-foreground">
+                      {swatch.use}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 class="text-h3 font-medium">Màu nhấn và trạng thái</h3>
+            <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              {
+                [...accentSwatches, ...stateSwatches].map((swatch) => (
+                  <li class="rounded-lg border border-border bg-card p-3">
+                    <span
+                      class:list={[
+                        "block h-12 rounded-sm border border-border",
+                        swatch.className,
+                      ]}
+                    />
+                    <span class="mt-2 block font-mono text-caption">{swatch.name}</span>
+                    <span class="block text-caption text-muted-foreground">
+                      {swatch.use}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 class="text-h3 font-medium">Màu kỹ thuật</h3>
+            <p class="prose-measure text-caption text-muted-foreground">
+              Một khái niệm một màu, giống nhau ở mọi bài và mọi sơ đồ.
+            </p>
+            <ul class="grid grid-cols-3 gap-3 sm:grid-cols-6">
+              {
+                technicalSwatches.map((swatch) => (
+                  <li class="rounded-lg border border-border bg-card p-3">
+                    <span
+                      class:list={[
+                        "block h-12 rounded-sm border border-border",
+                        swatch.className,
+                      ]}
+                    />
+                    <span class="mt-2 block font-mono text-caption">{swatch.use}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 class="text-h3 font-medium">Dải màu các bước biên dịch</h3>
+            <ul class="flex overflow-hidden rounded-lg border border-border">
+              {
+                stageSwatches.map((swatch) => (
+                  <li
+                    class:list={[
+                      "flex h-16 flex-1 items-end justify-center pb-1.5",
+                      swatch.className,
+                    ]}
+                  >
+                    <span class="rounded-sm bg-background/80 px-1.5 font-mono text-caption text-foreground">
+                      {swatch.use}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-6">
+        <h2 class="text-h2 font-bold">Chữ</h2>
+        <p class="prose-measure text-muted-foreground">
+          Chữ thường là Be Vietnam Pro, chữ mã là JetBrains Mono. Hãy soi kỹ các
+          dấu tiếng Việt ở mọi cỡ: ạ ặ ẵ ữ ỗ ỹ Ặ Ữ Ỗ.
+        </p>
+        <ul class="flex flex-col gap-5">
+          {
+            typeScale.map((step) => (
+              <li class="flex flex-col gap-1 border-b border-border pb-5 last:border-b-0">
+                <span class="font-mono text-caption text-muted-foreground">
+                  {step.name} · {step.size}
+                </span>
+                <span class:list={[step.className, "prose-measure"]}>
+                  Bộ nhớ, lời gọi hàm và stack
+                </span>
+              </li>
+            ))
+          }
+          <li class="flex flex-col gap-1">
+            <span class="font-mono text-caption text-muted-foreground">
+              mono · dùng cho mã và số liệu
+            </span>
+            <span class="font-mono">0x0800_0000 · SRAM 20 KB · .bss</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="flex flex-col gap-6">
+        <h2 class="text-h2 font-bold">Khoảng cách, bo góc, đổ bóng</h2>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="text-h3 font-medium">Khoảng cách · bước 4 px</h3>
+          <ul class="flex flex-wrap items-end gap-3">
+            {
+              spacingSteps.map((step) => (
+                <li class="flex flex-col items-center gap-1">
+                  <span
+                    class="block w-3 rounded-sm bg-primary"
+                    style={`height:${step}px`}
+                  />
+                  <span class="font-mono text-caption text-muted-foreground">
+                    {step}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="text-h3 font-medium">Bo góc</h3>
+          <ul class="flex flex-wrap gap-3">
+            {
+              radii.map((radius) => (
+                <li
+                  class:list={[
+                    "flex size-24 items-center justify-center border border-border bg-card text-caption",
+                    radius.className,
+                  ]}
+                >
+                  {radius.name}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 class="text-h3 font-medium">Đổ bóng</h3>
+          <ul class="flex flex-wrap gap-6 p-2">
+            {
+              shadows.map((shadow) => (
+                <li
+                  class:list={[
+                    "flex size-24 items-center justify-center rounded-lg border border-border bg-card text-caption",
+                    shadow.className,
+                  ]}
+                >
+                  {shadow.name}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-6">
+        <h2 class="text-h2 font-bold">Nút</h2>
+        <p class="prose-measure text-muted-foreground">
+          Rê chuột, nhấn giữ, rồi nhấn phím Tab để xem đủ các trạng thái: mặc
+          định, rê chuột, đang nhấn, viền bàn phím, vô hiệu hóa, đang tải.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <Button>Bắt đầu học</Button>
+          <Button variant="secondary">Xem lộ trình</Button>
+          <Button variant="outline">Chi tiết</Button>
+          <Button variant="ghost">Bỏ qua</Button>
+          <Button variant="destructive">Xóa ghi chú</Button>
+          <Button variant="link">
+            Mở bài 02
+            <ArrowRight aria-hidden="true" />
+          </Button>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <Button disabled>Vô hiệu hóa</Button>
+          <Button variant="outline" disabled>
+            <Loader2 aria-hidden="true" className="animate-spin" />
+            Đang tải
+          </Button>
+          <Button size="sm">Cỡ nhỏ</Button>
+          <Button size="lg">Cỡ lớn</Button>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-6">
+        <h2 class="text-h2 font-bold">Thẻ</h2>
+        <ul class="grid gap-4 md:grid-cols-3">
+          <li class="rounded-lg border border-border bg-card p-5 shadow-low">
+            <h3 class="text-h3 font-medium">Thẻ thường</h3>
+            <p class="mt-2 text-caption text-muted-foreground">
+              Nền đặc, bóng nhẹ. Dùng cho phần lớn nội dung.
+            </p>
+          </li>
+          <li class="glass rounded-lg border border-border p-5 shadow-mid">
+            <h3 class="text-h3 font-medium">Thẻ mặt kính</h3>
+            <p class="mt-2 text-caption text-muted-foreground">
+              Có làm mờ nền phía sau; trình duyệt không hỗ trợ thì về nền đặc.
+            </p>
+          </li>
+          <li
+            class="rounded-2xl border border-border bg-card p-5 shadow-raised"
+          >
+            <h3 class="text-h3 font-medium">Khối lớn</h3>
+            <p class="mt-2 text-caption text-muted-foreground">
+              Bo góc 24 px, bóng nổi nhất. Dùng cho hero và khối chính.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="flex flex-col gap-6">
+        <h2 class="text-h2 font-bold">Nhãn trạng thái học</h2>
+        <div class="flex flex-wrap gap-3">
+          <StatusBadge status="done" />
+          <StatusBadge status="learning" />
+          <StatusBadge status="todo" />
+        </div>
+        <ul class="grid grid-cols-3 gap-3 sm:max-w-md">
+          {
+            statusSwatches.map((swatch) => (
+              <li class="rounded-lg border border-border bg-card p-3">
+                <span
+                  class:list={[
+                    "block h-10 rounded-sm border border-border",
+                    swatch.className,
+                  ]}
+                />
+                <span class="mt-2 block font-mono text-caption">{swatch.name}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="flex flex-col gap-6">
+        <h2 class="text-h2 font-bold">Khối mã</h2>
+        <div class="overflow-hidden rounded-lg border border-border bg-card shadow-low">
+          <div
+            class="flex items-center justify-between gap-3 border-b border-border px-4 py-2"
+          >
+            <span class="font-mono text-caption text-muted-foreground">main.c</span>
+            <span
+              class="rounded-sm border border-status-done/40 bg-status-done/12 px-2 py-0.5 text-caption text-status-done"
+            >
+              Output thật
+            </span>
+          </div>
+          <div class="overflow-x-auto p-4 text-caption">
+            <Code code={sampleCode} lang="c" theme={codeTheme} />
+          </div>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-6">
+        <h2 class="text-h2 font-bold">Chuyển động</h2>
+        <p class="prose-measure text-muted-foreground">
+          Mỗi ô là một kiểu chuyển động trong bộ quy tắc. Tắt nút tia sét ở góc
+          trên để kiểm tra chế độ không chuyển động.
+        </p>
+        <MotionGallery client:visible />
+      </section>
+    </main>
+  </div>
 </BaseLayout>
