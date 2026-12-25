@@ -37,8 +37,11 @@ The `/` commands (in both OpenCode and Claude Code) only point at files in `docs
 ## 3. Hard rules (never break these)
 
 - Never invent figures, output, memory addresses or study results. If something is missing, show "Chưa học".
-- Never deploy, publish, create accounts or install system software. If a system package is needed, give me the `dnf` command and I will run it myself. Push only when I write the word "push" in my message (see `docs/07-GIT.md`).
-- Never delete my files. Anything that should go moves to `_to_delete/` and you tell me.
+- Never deploy, publish or create accounts. Push only when I write the word "push" in my message (see `docs/07-GIT.md`).
+- **Inside the project directory the agent decides for itself and does not ask**: npm packages from the list in `docs/04-TECH.md`, the browsers Playwright downloads, build output, temporary files it made.
+- Never read or change anything outside the project directory without asking.
+- A system package may be proposed and the `sudo` or `dnf` command run — the tool asks me first and I type my own password. Never configure passwordless sudo, and never put a password in a file, a command or an environment variable.
+- Never delete my files: anything that should go moves to `_to_delete/` and you tell me. `rm` is only for build output and temporary files the agent created itself.
 - Never add a library outside the list in `docs/04-TECH.md` without asking.
 - Never put on the site: screenshots of ST documentation, SPL/CMSIS source, long excerpts from the original course material, `/home/...` paths, machine names, or personal information.
 - Never add user tracking, ads, cookies or third-party scripts.

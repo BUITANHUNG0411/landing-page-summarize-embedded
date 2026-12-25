@@ -29,6 +29,7 @@ I can add my own text after `/next` to assign something specific, e.g. `/next lÃ
 - See the plan: `memory/PLAN.md`. See what is in progress: `memory/ACTIVE.md`.
 - To change a rule (e.g. the primary colour): edit it in `docs/`, or have the agent edit it. Do not just say it out loud in one session.
 - The site runs locally only for now. It is backed up to a GitHub repo; the agent only pushes when I write the word "push" in my message.
+- The agent works on its own inside this directory, so I am not asked about every command. It still stops and asks for: `rm`, `sudo`, `dnf`, `git push`, `git reset --hard`, `git clean`, and anything outside this directory. `dd` and `mkfs` are refused outright. For `sudo` I type my own password â€” it is never stored anywhere.
 
 ## The rules files
 

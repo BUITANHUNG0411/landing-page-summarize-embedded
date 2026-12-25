@@ -29,6 +29,7 @@ Có thể gõ thêm nội dung sau `/next` để giao việc cụ thể, ví d�
 - Xem kế hoạch: `memory/PLAN.md`. Xem đang làm gì: `memory/ACTIVE.md`.
 - Muốn đổi luật (ví dụ đổi màu chủ đạo): sửa trong `docs/`, hoặc bảo agent sửa, đừng chỉ nói miệng trong một phiên.
 - Site hiện chỉ chạy trên máy. Đã có repo GitHub để sao lưu; agent chỉ push khi mình gõ rõ chữ "push" trong tin nhắn.
+- Agent tự làm trong thư mục này, mình không phải duyệt từng lệnh. Nhưng nó vẫn dừng lại hỏi khi gặp: `rm`, `sudo`, `dnf`, `git push`, `git reset --hard`, `git clean`, và mọi thứ nằm ngoài thư mục này. `dd` và `mkfs` thì chặn thẳng. Lệnh `sudo` thì mình tự nhập mật khẩu — không bao giờ lưu mật khẩu ở đâu cả.
 
 ## Các tệp luật
 

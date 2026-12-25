@@ -2,6 +2,9 @@
 
 One entry per decision, newest at the top. Record: the date, the decision, the reason, and who decided (me, or the agent proposed and I agreed). Never delete an old entry; when a decision is superseded, add a new entry saying which one it replaces.
 
+## 2026-12-25 – Tool permissions configured for both tools
+`opencode.json` and `.claude/settings.json` let the agent work without approving each command inside the project: edits, npm scripts, the packages in `docs/04-TECH.md` section 1, and Playwright's browser download. Still asked: `rm`, `sudo`, `dnf`, `git push`, `git reset --hard`, `git clean`, and anything outside the project directory. Refused: `dd`, `mkfs`, reading `.env`. I type my own sudo password and passwordless sudo is never configured. The two files are written differently because OpenCode takes the **last** matching rule (broad rules first, exceptions last) while Claude Code resolves deny > ask > allow. OpenCode's older `permission` key is deprecated in the published schema, so the current `permissions` ruleset form is used; the installed build (v2.5.1) carries `Permission.Ruleset` and accepts it. My decision.
+
 ## 2026-12-25 – The backup repo is public, and the agent may push on request
 The backup repo is `BUITANHUNG0411/landing-page-summarize-embedded` and it is **public**, not private as the entry below assumed; this entry supersedes that part of it. The agent pushes only when I write the word "push" in my message, and never force-pushes, changes a remote or deletes a branch. `inbox/` is kept out of git so the raw progress files, which hold machine paths and personal notes, stay off GitHub; only the sanitized content in `src/content/` is published. My decision.
 

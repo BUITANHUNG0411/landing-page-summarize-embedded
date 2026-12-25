@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": ["Bash"],
+    "ask": [
+      "Bash(rm *)",
+      "Bash(sudo *)",
+      "Bash(dnf *)",
+      "Bash(git push*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean*)"
+    ],
+    "deny": [
+      "Bash(dd *)",
+      "Bash(mkfs*)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}

@@ -50,6 +50,7 @@ Versions: use `npm`; record the required Node version in `.nvmrc` and in `packag
 │   └── styles/global.css
 ├── tests/                   ← Playwright scripts (screenshots, basic checks)
 ├── screenshots/             ← screenshots for me to approve (not committed; in .gitignore)
+├── opencode.json, .claude/settings.json   ← tool permissions (section 8)
 ├── astro.config.mjs, package.json, tsconfig.json
 └── dist/                    ← build output (not committed)
 ```
@@ -92,3 +93,14 @@ Do not add a top-level directory outside this list without asking.
 ## 7. Browsers
 
 Current Firefox, Chrome and Safari. I use Firefox on Fedora, so Firefox is the reference. A feature missing from any of the three is used only as an enhancement layer; without it the site still works well.
+
+## 8. Permissions: what the agent settles alone
+
+Both tools are configured so I do not have to approve each command: `opencode.json` for OpenCode and `.claude/settings.json` for Claude Code. Keep the two in step — a rule added to one belongs in the other.
+
+- **Inside the project directory the agent decides for itself**: editing files, running the npm scripts, installing the packages listed in section 1, and letting Playwright download its browsers. None of that needs my approval.
+- **Outside the project directory**: nothing is read or changed without asking.
+- **`sudo` and `dnf`** may be proposed and run, but the tool stops and asks me first, and I type my own password. Passwordless sudo is never configured, and a password never goes into a file, a command or an environment variable.
+- **Deleting**: files I own move to `_to_delete/` and the agent tells me (`AGENTS.md` section 3). `rm` is only for build output and temporary files the agent created itself; the tool asks before any `rm` anyway.
+- **Always asked**: `rm`, `sudo`, `dnf`, `git push`, `git reset --hard`, `git clean`. **Always refused**: `dd`, `mkfs`, and reading `.env` files.
+- OpenCode applies the **last matching rule**, so in `opencode.json` the broad `*` rules come first and the specific exceptions last. Claude Code resolves by strength instead: `deny` beats `ask`, and `ask` beats `allow`. The two files therefore look different on purpose while meaning the same thing.
