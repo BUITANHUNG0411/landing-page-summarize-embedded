@@ -1,0 +1,35 @@
+---
+interface Props {
+  steps: { title: string; detail: string; command: string }[];
+}
+
+const { steps } = Astro.props;
+---
+
+<ol class="flex flex-col gap-4">
+  {
+    steps.map((step, index) => (
+      <li class="flex gap-4">
+        <span
+          class="grid size-8 shrink-0 place-items-center rounded-sm border border-primary/40 bg-primary/12 font-mono text-caption font-medium text-primary tabular-nums"
+          aria-hidden="true"
+        >
+          {index + 1}
+        </span>
+        <div class="flex min-w-0 flex-1 flex-col gap-2 pt-1">
+          <p class="font-medium">{step.title}</p>
+          {step.detail && (
+            <p class="prose-measure text-caption text-muted-foreground">
+              {step.detail}
+            </p>
+          )}
+          {step.command && (
+            <code class="block overflow-x-auto rounded-sm border border-border bg-muted px-3 py-2 text-caption">
+              <span class="select-none text-muted-foreground">$ </span>{step.command}
+            </code>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>

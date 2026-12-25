@@ -1,0 +1,50 @@
+---
+import { RotateCw } from "lucide-react";
+
+interface Props {
+  mistake: { question: string; wrong: string; actual: string; why: string };
+}
+
+const { mistake } = Astro.props;
+---
+
+{/* A flip card built from a checkbox, so it needs no JavaScript at all: mouse,
+    touch and keyboard all work, and both faces are in the page for a screen
+    reader. The flip itself is dropped when the reader turns motion off. */}
+<label class="group relative block h-60 cursor-pointer [perspective:1000px]">
+  <input type="checkbox" class="peer sr-only" />
+
+  <span
+    class="relative block size-full rounded-lg [transform-style:preserve-3d] transition-transform duration-(--duration-slow) ease-(--ease-in-out) peer-checked:[transform:rotateY(180deg)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-ring motion-off:transition-none"
+  >
+    <span
+      class="absolute inset-0 flex flex-col gap-3 overflow-y-auto rounded-lg border border-warm/40 bg-warm/8 p-5 [backface-visibility:hidden]"
+    >
+      <span class="text-caption font-medium text-warm">Người mới hay nghĩ</span>
+      <span class="font-medium">{mistake.question}</span>
+      <span class="prose-measure text-caption text-muted-foreground">
+        “{mistake.wrong}”
+      </span>
+      <span
+        class="mt-auto inline-flex items-center gap-1.5 text-caption text-muted-foreground"
+      >
+        <RotateCw aria-hidden="true" className="size-3.5" />
+        Bấm để xem sự thật
+      </span>
+    </span>
+
+    <span
+      class="absolute inset-0 flex flex-col gap-3 overflow-y-auto rounded-lg border border-primary/40 bg-primary/8 p-5 [backface-visibility:hidden] [transform:rotateY(180deg)]"
+    >
+      <span class="text-caption font-medium text-primary">Thật ra là</span>
+      <span class="font-medium">{mistake.actual}</span>
+      {
+        mistake.why && (
+          <span class="prose-measure text-caption text-muted-foreground">
+            {mistake.why}
+          </span>
+        )
+      }
+    </span>
+  </span>
+</label>

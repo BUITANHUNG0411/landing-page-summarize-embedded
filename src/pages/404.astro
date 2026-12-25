@@ -1,10 +1,129 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import { getEntry } from "astro:content";
+import { ArrowLeft, Map } from "lucide-react";
+
+import SiteFooter from "@/components/landing/SiteFooter.astro";
+import SiteHeader from "@/components/landing/SiteHeader.astro";
+import { buttonVariants } from "@/components/ui/button";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const course = await getEntry("course", "course");
+const data = course!.data;
 ---
 
 <BaseLayout title="Không tìm thấy trang" noindex={true}>
-  <main>
-    <h1>Không tìm thấy trang</h1>
-    <p><a href="/">Về trang chủ</a></p>
+  <SiteHeader links={[{ label: "Lộ trình", href: "/#lo-trinh" }]} />
+
+  <main class="vibe-glow grid min-h-[60vh] place-items-center px-4 py-20">
+    <div class="flex max-w-lg flex-col items-center gap-6 text-center">
+      <svg
+        viewBox="0 0 180 120"
+        class="h-auto w-44"
+        role="img"
+        aria-label="Con chip với vẻ mặt bối rối"
+      >
+        <rect
+          x="46"
+          y="30"
+          width="88"
+          height="62"
+          rx="14"
+          class="fill-surface stroke-secondary"
+          stroke-width="3"
+        />
+        {
+          [0, 1, 2].map((index) => (
+            <>
+              <line
+                x1="30"
+                y1={46 + index * 18}
+                x2="46"
+                y2={46 + index * 18}
+                class="stroke-warning"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <line
+                x1="134"
+                y1={46 + index * 18}
+                x2="150"
+                y2={46 + index * 18}
+                class="stroke-warning"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </>
+          ))
+        }
+        <line
+          x1="68"
+          y1="50"
+          x2="80"
+          y2="62"
+          class="stroke-foreground"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+        <line
+          x1="80"
+          y1="50"
+          x2="68"
+          y2="62"
+          class="stroke-foreground"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+        <line
+          x1="100"
+          y1="50"
+          x2="112"
+          y2="62"
+          class="stroke-foreground"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+        <line
+          x1="112"
+          y1="50"
+          x2="100"
+          y2="62"
+          class="stroke-foreground"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 74 80 Q 90 70, 106 80"
+          fill="none"
+          class="stroke-foreground"
+          stroke-width="3.5"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <div class="flex flex-col gap-2">
+        <p class="font-mono text-caption text-primary">404</p>
+        <h1 class="text-h1 font-bold">Không tìm thấy trang này</h1>
+        <p class="prose-measure text-muted-foreground">
+          Có thể đường dẫn bị gõ sai, hoặc trang đã đổi tên. Quay về trang chủ
+          rồi đi tiếp từ lộ trình nhé.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="/" class={buttonVariants({ size: "xl" })}>
+          <ArrowLeft aria-hidden="true" />
+          Về trang chủ
+        </a>
+        <a
+          href="/#lo-trinh"
+          class={buttonVariants({ size: "xl", variant: "outline" })}
+        >
+          <Map aria-hidden="true" />
+          Xem lộ trình
+        </a>
+      </div>
+    </div>
   </main>
+
+  <SiteFooter updated={data.updated} source={data.source} />
 </BaseLayout>

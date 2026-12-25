@@ -51,10 +51,11 @@ The agent ticks `[x]` when a task is done. Every milestone has criteria I can ap
 Dropped on 2026-12-25: the 2.5D SVG hero is what gets built, and no 3D version is tried.
 
 ## M4 – Lesson page shell
-- [ ] Page header with the source credit line, chapter list, sticky table of contents, navigation
-- [ ] The eight template blocks rendered in order for every chapter
-- [ ] `EmptyState` "Chưa có hướng dẫn" for every block and for a `todo` chapter
-- [ ] `ConceptList`, `StepList`, `SummaryCard`, `CommonMistakeCard` (flip card), `ReadNext`, `TerminalBlock`
+- [x] Page header with the source credit line, chapter list, sticky table of contents, navigation
+- [x] The eight template blocks rendered in order for every chapter
+- [x] `EmptyState` "Chưa có hướng dẫn" for every block and for a `todo` chapter
+- [x] `ConceptList`, `StepList`, `SummaryCard`, `CommonMistakeCard` (flip card), `ReadNext`, `TerminalBlock`
+- [x] A proper 404 page
 
 **I approve by:** a lesson with no guide yet still looking good and reading clearly, and a written chapter reading like a guide a beginner can follow.
 

@@ -1,0 +1,35 @@
+---
+import { Check, CircleDashed } from "lucide-react";
+
+interface Props {
+  chapters: { id: string; title: string; status: "done" | "todo" }[];
+}
+
+const { chapters } = Astro.props;
+---
+
+<nav aria-label="Các chương trong bài" class="flex flex-col gap-3">
+  <p class="text-caption font-medium text-muted-foreground">Các chương</p>
+  <ol class="flex flex-col gap-1">
+    {
+      chapters.map((chapter) => (
+        <li>
+          <a
+            href={`#${chapter.id}`}
+            class="flex items-start gap-2 rounded-sm px-2 py-1.5 text-caption transition-colors duration-(--duration-instant) hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            {chapter.status === "done" ? (
+              <Check aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-status-done" />
+            ) : (
+              <CircleDashed aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-status-todo" />
+            )}
+            <span class="font-mono text-muted-foreground">{chapter.id}</span>
+            <span class={chapter.status === "done" ? "" : "text-muted-foreground"}>
+              {chapter.title}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

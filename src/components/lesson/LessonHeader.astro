@@ -1,0 +1,54 @@
+---
+import { BookOpen } from "lucide-react";
+
+import type { CourseLesson } from "@/lib/course";
+import { groupLabel, ui } from "@/lib/strings";
+
+interface Props {
+  lesson: CourseLesson;
+  tagline: string;
+  source: string;
+}
+
+const { lesson, tagline, source } = Astro.props;
+---
+
+<header
+  transition:name={`lesson-${lesson.id}`}
+  class="flex flex-col gap-5 border-b border-border pb-8"
+>
+  <nav aria-label="Đường dẫn" class="text-caption text-muted-foreground">
+    <a
+      href="/"
+      class="rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >Trang chủ</a
+    >
+    <span aria-hidden="true"> · </span>
+    <a
+      href="/#lo-trinh"
+      class="rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >{groupLabel[lesson.group]}</a
+    >
+  </nav>
+
+  <div class="flex flex-col gap-3">
+    <p class="font-mono text-caption text-primary">
+      Bài {String(lesson.number).padStart(2, "0")}
+    </p>
+    <h1 class="text-h1 font-bold text-balance">{lesson.title}</h1>
+    {tagline && <p class="prose-measure text-muted-foreground">{tagline}</p>}
+  </div>
+
+  <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-caption">
+    <span
+      class="rounded-sm border border-border bg-muted px-2 py-0.5 font-mono tabular-nums"
+    >
+      {lesson.chaptersDone}/{lesson.chaptersTotal} {ui.chapterCount}
+    </span>
+  </p>
+
+  <p class="flex items-start gap-2 text-caption text-muted-foreground">
+    <BookOpen aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+    <span class="prose-measure">{ui.sourcePrefix}: {source}</span>
+  </p>
+</header>

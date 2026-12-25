@@ -1,0 +1,22 @@
+---
+import { Check } from "lucide-react";
+
+interface Props {
+  lines: string[];
+}
+
+const { lines } = Astro.props;
+---
+
+<div class="rounded-2xl border border-primary/30 bg-primary/8 p-5">
+  <ul class="flex flex-col gap-2.5">
+    {
+      lines.map((line) => (
+        <li class="flex items-start gap-2.5">
+          <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary" />
+          <span>{line}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>

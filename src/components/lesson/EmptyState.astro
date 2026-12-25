@@ -1,0 +1,28 @@
+---
+import { Sprout } from "lucide-react";
+
+interface Props {
+  title?: string;
+  body?: string;
+  compact?: boolean;
+}
+
+const {
+  title = "Chưa có hướng dẫn",
+  body = "Phần này chưa được viết. Khi viết xong nó sẽ xuất hiện ngay ở đây.",
+  compact = false,
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    "flex items-start gap-3 rounded-lg border border-dashed border-border bg-muted/40",
+    compact ? "p-3" : "p-5",
+  ]}
+>
+  <Sprout aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-status-todo" />
+  <div>
+    <p class="font-medium text-status-todo">{title}</p>
+    <p class="mt-1 text-caption text-muted-foreground">{body}</p>
+  </div>
+</div>

@@ -1,24 +1,94 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { getEntry } from "astro:content";
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, getEntry } from "astro:content";
+
+import SampleBanner from "@/components/landing/SampleBanner.astro";
+import SiteFooter from "@/components/landing/SiteFooter.astro";
+import SiteHeader from "@/components/landing/SiteHeader.astro";
+import Chapter from "@/components/lesson/Chapter.astro";
+import ChapterNav from "@/components/lesson/ChapterNav.astro";
+import EmptyState from "@/components/lesson/EmptyState.astro";
+import LessonHeader from "@/components/lesson/LessonHeader.astro";
+import LessonNav from "@/components/lesson/LessonNav.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { CourseLesson } from "@/lib/course";
 
 export const getStaticPaths = (async () => {
   const course = await getEntry("course", "course");
-  return (course?.data.lessons ?? []).map((lesson) => ({
+  const lessons = (course?.data.lessons ?? []) as CourseLesson[];
+  const written = await getCollection("lessons");
+
+  return lessons.map((lesson, index) => ({
     params: { id: lesson.id },
-    props: { lesson },
+    props: {
+      lesson,
+      previous: lessons[index - 1],
+      next: lessons[index + 1],
+      content: written.find((entry) => entry.id === lesson.id)?.data,
+      sample: course?.data.sample ?? false,
+      courseSource: course?.data.source ?? "",
+      updated: course?.data.updated ?? "",
+    },
   }));
 }) satisfies GetStaticPaths;
 
-const { lesson } = Astro.props;
+const { lesson, previous, next, content, sample, courseSource, updated } =
+  Astro.props;
+
+const chapters = content?.chapters ?? [];
+const source = content?.source || courseSource;
+const description = content?.tagline
+  ? content.tagline
+  : `Bài ${lesson.number} của hướng dẫn STM32F103 Blue Pill: ${lesson.title}.`;
 ---
 
-<BaseLayout title={`Bài ${lesson.number} – ${lesson.title}`}>
-  <main>
-    <div transition:name={`lesson-${lesson.id}`}>
-      <h1>Bài {lesson.number} – {lesson.title}</h1>
+<BaseLayout title={`Bài ${lesson.number} — ${lesson.title}`} description={description}>
+  {sample && <SampleBanner />}
+  <SiteHeader links={[{ label: "Lộ trình", href: "/#lo-trinh" }]} />
+
+  <main class="vibe-glow">
+    <div class="mx-auto w-full max-w-(--container-page) px-4 pb-24 pt-10">
+      <LessonHeader
+        lesson={lesson}
+        tagline={content?.tagline ?? ""}
+        source={source}
+      />
+
+      <div
+        class:list={[
+          "mt-10 gap-10",
+          chapters.length > 0 && "lg:grid lg:grid-cols-[16rem_1fr] lg:items-start",
+        ]}
+      >
+        {
+          chapters.length > 0 && (
+            <div class="mb-10 lg:sticky lg:top-24 lg:mb-0">
+              <ChapterNav chapters={chapters} />
+            </div>
+          )
+        }
+
+        <div class="flex min-w-0 flex-col gap-16">
+          {
+            chapters.length === 0 ? (
+              <EmptyState
+                title="Bài này chưa có hướng dẫn"
+                body="Chưa có chương nào của bài này được viết. Trong lúc chờ, bạn có thể đọc những bài đã sẵn sàng ở trang chủ."
+              />
+            ) : (
+              chapters.map((chapter) => <Chapter chapter={chapter} />)
+            )
+          }
+
+          <LessonNav previous={previous} next={next} />
+        </div>
+      </div>
     </div>
-    <p>Chưa có hướng dẫn.</p>
   </main>
+
+  <SiteFooter updated={updated} source={courseSource} />
 </BaseLayout>
+
+<script>
+  import "@/lib/lesson";
+</script>
