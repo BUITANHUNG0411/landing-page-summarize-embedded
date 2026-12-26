@@ -13,6 +13,8 @@ const OUT = "screenshots";
 const PAGES = [
   ["home", "/"],
   ["lesson-bai02", "/bai/bai02"],
+  ["lesson-bai02-chuong-02", "/bai/bai02/chuong-02"],
+  ["lesson-bai02-chuong-03", "/bai/bai02/chuong-03"],
   ["styleguide", "/styleguide"],
   ["404", "/404"],
 ];

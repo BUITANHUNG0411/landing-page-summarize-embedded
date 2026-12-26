@@ -31,6 +31,10 @@ Có thể gõ thêm nội dung sau `/next` để giao việc cụ thể, ví d�
 - Site hiện chỉ chạy trên máy. Đã có repo GitHub để sao lưu; agent chỉ push khi mình gõ rõ chữ "push" trong tin nhắn.
 - Agent tự làm trong thư mục này, mình không phải duyệt từng lệnh. Nhưng nó vẫn dừng lại hỏi khi gặp: `rm`, `sudo`, `dnf`, `git push`, `git reset --hard`, `git clean`, và mọi thứ nằm ngoài thư mục này. `dd` và `mkfs` thì chặn thẳng. Lệnh `sudo` thì mình tự nhập mật khẩu — không bao giờ lưu mật khẩu ở đâu cả.
 
+## Luật cứng về nội dung chương
+
+Nội dung chương lấy nguyên văn từ tệp hướng dẫn của mình; không viết lại, tóm tắt, gộp hay đổi lệnh. Chỉ thẻ lật và quiz được tách ra, dùng đúng câu chữ trong tệp. Chính tả chỉ được sửa khi mình đồng ý. (Luật này nằm trong mục luật cứng của `AGENTS.md`.)
+
 ## Các tệp luật
 
 - `AGENTS.md`: điểm bắt đầu (OpenCode đọc trực tiếp; Claude Code đọc qua `CLAUDE.md`).

@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "shots": "node tests/shots.mjs",
-    "qa": "npm run check && npm run build && npm run shots"
+    "verbatim": "node tests/verbatim.mjs",
+    "qa": "npm run check && npm run build && npm run verbatim && npm run shots"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",

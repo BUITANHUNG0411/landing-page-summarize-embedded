@@ -138,3 +138,19 @@ In Firefox, `backface-visibility: hidden` only hides a face that has a 3D transf
 
 ## 2026-12-26 – The site is deployed by Cloudflare Workers, on every push to main
 The site is served as static assets by Cloudflare Workers, connected to the GitHub repo through Workers Builds: every push to `main` runs `npm run build`, then `npx wrangler deploy`, and the public site updates by itself. The first build failed at `wrangler deploy` because the repo had no Wrangler configuration; `wrangler.jsonc` now names the Worker and serves `./dist` with `not_found_handling: "404-page"`. Checked against the current Cloudflare docs and with `npx wrangler deploy --dry-run` (Wrangler 4.177.0: 91 files read, no config warnings). Since a push now publishes, `docs/07-GIT.md` says so: the word "push" is also the approval to publish. My decision; the configuration was given by me.
+
+## 2026-12-26 – My guide files are the source; the site only displays them
+Chapter pages show the guide file `BaiXX_ChapYY_Huong_dan.md` word for word: every code block, table, text diagram, list and bold word. The agent no longer maps a file onto JSON blocks, because that rewrote, summarized and merged my text and dropped the code excerpts, tables and diagrams, which made Bài 02 hard to learn from. Only "Lỗi hiểu thường gặp" (flip cards, "Hiểu sai" / "Thực tế") and "Tự kiểm tra" (a self-marked quiz, question and "Đáp án") are lifted out, in the file's exact wording; if a line of those sections has an unexpected shape, the section stays plain Markdown. The rest is styled with CSS only. Spelling is corrected only when I agree. The rule is in the hard rules of `AGENTS.md`. My decision.
+
+## 2026-12-26 – One page per chapter, numbered as the course numbers it
+Chapters live at `/bai/baiXX/chuong-YY` with previous/next links and a table of contents of their `##`/`###` headings; `/bai/baiXX` keeps only the lesson header and its table of contents. Chapters are numbered Chương 01, 02 … as in the course, never 2.1, 2.2. The chapter list of all 24 lessons is `src/content/syllabus.json`, built by `scripts/build-syllabus.mjs` from the course's `##` headings: numbered headings when the lesson has them, otherwise its "Phần" headings; Mở đầu, Phụ lục, Phần mở rộng and reference lists are skipped. Chapter names never come from a "Đọc tiếp" line. My decision on the rules, agent's on the details.
+
+## 2026-12-26 – The quiz is self-marked
+The guide gives only a question and its answer, so the quiz offers no choices: the reader thinks, opens the answer, then marks themself "Đúng" or "Chưa đúng", and the score counts those marks. The answer sits in a native `<details>`, so it opens without JavaScript. My decision.
+
+## 2026-12-26 – Guide files are rendered by our own loader, with no new library
+`src/lib/chapter-loader.ts` renders each chapter file with Astro's built-in Markdown processor, created directly with smart punctuation off: Astro's default turns `--version` in running text into `–version`, which would change a command. Code-block bars, table scroll boxes and callouts are added by a small string pass over the rendered HTML (`src/lib/chapter-markdown.ts`), not by a Markdown plugin, so no package was added. The files are read through Vite's `import.meta.glob`, so the loader needs no Node type definitions. `tests/verbatim.mjs` (in `npm run qa`) fails the build check if any word or code character of a guide file is missing from its page. Decided by the agent.
+
+## 2026-12-26 – The JSON chapter blocks are gone
+`ConceptList`, `StepList`, `SummaryCard`, `ReadNext`, `TerminalBlock`, `SelfCheck` and `Chapter` rendered the old eight-block JSON and are no longer used; they were moved to `_to_delete/src-components-lesson/`, and `/styleguide` shows a sample chapter rendered the same way as a real one instead. `_to_delete/` is excluded from `astro check`. Decided by the agent.
+

@@ -12,17 +12,23 @@ committed. M3b was dropped on purpose. Everything up to M5 was pushed to GitHub 
 every push to `main` (`wrangler.jsonc`, `docs/04-TECH.md` section 9). A push
 is therefore also a publish.
 
-The site has a landing page, 24 lesson pages, a styleguide and a 404 page.
+The site has a landing page, 24 lesson pages, one page per chapter (241 in all, 2 written), a styleguide and a 404 page.
 
-**The first real content is in.** Bài 02 has chapters 2.1 "Chuẩn bị
-Terminal và thư mục" and 2.2 "Đọc source trước khi build" written, plus 2.3
-"Kiểm chứng header và macro sau preprocess" listed as not yet written (its
-name comes from the "Đọc tiếp" line of 2.2). The lesson reads 2 / 3 and is
-shown as part written. The other 23 lessons still show "Bài này chưa có
-hướng dẫn". Sample material exists only on `/styleguide`.
+**The first real content is in, word for word.** Bài 02 Chương 01 "Chuẩn
+bị Terminal và thư mục" and Chương 02 "Đọc source trước khi build" are the
+guide files themselves (`src/content/chapters/bai02/`), each on its own page.
+Bài 02 reads 2 / 11. Every lesson now lists its real chapters (from
+`src/content/syllabus.json`); unwritten chapters show "Chưa có hướng dẫn".
+Sample material exists only on `/styleguide`.
 
-Guide files now arrive one per chapter as `BaiXX_ChapYY_Huong_dan.md`;
-`docs/05-CONTENT.md` section 2 and the workflow were updated for that.
+How a chapter is shown changed on 2026-12-26 (see `memory/DECISIONS.md`):
+the guide file is the source and the site only displays it. Only "Lỗi hiểu
+thường gặp" (flip cards) and "Tự kiểm tra" (self-marked quiz) are lifted
+out. `npm run qa` now includes `npm run verbatim`, which fails if a chapter
+page drops a word or a code character of its file.
+
+The screenshots of Chương 02 at 1440 px and 360 px were sent for approval.
+**Nothing is pushed yet** (a push publishes the site).
 
 ## What to look at in the browser
 
@@ -31,15 +37,16 @@ Run `npm run dev`, then:
 | Page | What to check |
 |---|---|
 | http://localhost:4321/ | hero animation, the coverage ring counting up, the roadmap, the cards lifting under the pointer |
-| http://localhost:4321/bai/bai02 | the first real lesson: chapters 2.1 and 2.2 written, 2.3 still empty |
+| http://localhost:4321/bai/bai02 | the lesson's table of contents: Chương 01–11, two written |
+| http://localhost:4321/bai/bai02/chuong-02 | a chapter word for word: code blocks with "Chép", tables, callouts, flip cards, the self-marked quiz, the side table of contents, previous/next |
+| http://localhost:4321/bai/bai02/chuong-03 | a chapter with no guide file yet |
 | http://localhost:4321/bai/bai03 | a lesson page with no guide: header, source credit, empty state, previous/next |
 | http://localhost:4321/styleguide | every colour, component, widget and motion pattern, with sample data clearly labelled as such |
 | http://localhost:4321/khong-co-trang-nay | the 404 page |
 
-Try as well: the two buttons at the top right (theme, motion). The flip
-card, the quiz and the clickable build chain are all on `/styleguide`:
-lift a flip card with the mouse and with Tab then Space, answer a quiz
-question, and click a block of the build chain.
+Try as well: the two buttons at the top right (theme, motion). On a chapter
+page, flip a card with the mouse and with Tab then Space, open an answer and
+mark yourself, and press "Chép" on a code block.
 
 ## Decided alone, worth knowing
 
@@ -52,27 +59,22 @@ question, and click a block of the build chain.
   showing through.
 - The 404 page was built as part of the site shell, although no milestone
   asked for it.
-- Chapter counts are no longer stored in `course.json`. They are counted
-  from the lesson files, so no number can exist without a real file.
+- Chapter counts are not stored anywhere: the total comes from
+  `syllabus.json`, the written count from the chapter files.
 
 ## Open
 
-- Bài 02: the C code excerpts, tables and ASCII diagrams of the guide are
-  written out as prose in the steps, because no component shows a code
-  excerpt yet. A code-excerpt block is proposed in `memory/PLAN.md` (M6);
-  it waits for your OK.
-- Bài 02: the wrong options of the self-check questions and the question
-  heading on each mistake card were written by the agent (the guide gives
-  only the answers). Worth a read.
-- Bài 02 has no `tagline` and no pipeline widget yet. The pipeline can be
-  filled in once the chapters with the real build commands arrive.
-- The landing ring counts **bài** (0 / 24), not chương, because 24 is a
-  real number from `docs/lesson-list.md` while the real chapter total is
-  not known until guide files arrive. Say the word if you would rather it
-  counted chương once real chapters exist.
-- `_to_delete/` holds the three sample lesson files (no longer tracked by
-  git; they slipped into one commit and stay in its history). Delete them whenever
-  you like; nothing reads them.
+- Waiting for your approval of the Chương 02 screenshots, then "push".
+- `scripts/` is a new top-level directory (it holds `build-syllabus.mjs`); `docs/04-TECH.md` lists it, but you have not approved it yet.
+- Text diagrams: arrows and box-drawing characters come from a fallback font (proposed fix in `memory/PLAN.md`, M6). The `┐` in the Chương 02 diagram sits one column right of `┼`; that is how the guide file has it.
+- Chương 02, Bước 4: "DataOk khác 1 thì không cần đọc BssOk" could be tightened in your own file (BssOk is not read at all). Shown as written.
+- Bài 02 has no `tagline` and no pipeline widget yet.
+- `_to_delete/src-components-lesson/` holds the seven old chapter-block components. Delete them whenever you like.
+- The landing ring counts **bài**, not chương. The real chapter total is
+  now known (241, from `syllabus.json`), so it could count chương instead;
+  say the word.
+- `_to_delete/` also holds the three sample lesson files (not tracked by
+  git). Delete them whenever you like; nothing reads them.
 - The small shadcn button sizes may still feel cramped; say the word and
   they go up a step.
 - The Node backup at `~/.local/node.bak-20261225` can be deleted once
@@ -80,6 +82,6 @@ question, and click a block of the build chain.
 
 ## Next
 
-Read Bài 02 on the site and correct anything wrong (M6, second item). Then
-drop the next guide file (`Bai02_Chap03_Huong_dan.md`) into `inbox/` and run
-`/update-lesson`, or say yes to the code-excerpt block first.
+Look at the Chương 02 screenshots and the page itself; say "push" when it is
+right. Then drop `Bai02_Chap03_Huong_dan.md` into `inbox/` and run
+`/update-lesson`, or say yes to the code-font fix first.

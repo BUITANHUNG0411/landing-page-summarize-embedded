@@ -2,20 +2,16 @@ import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "zod";
 
-/**
- * Whether a chapter's guide has been written. Nothing here records how far
- * anyone has studied: the site is a guide, not a diary.
- */
-const statusSchema = z.enum(["done", "todo"]);
+import { chapterLoader } from "./lib/chapter-loader";
 
 /** The four groups of the roadmap. Reader-facing labels live in the UI. */
 const groupSchema = z.enum(["foundation", "peripherals", "vehicle-bus", "capstone"]);
 
 /**
  * The roadmap entry for a lesson: its name and its place, nothing more. How
- * many chapters it has, and how many are written, are never stored here —
- * they are counted from the lesson's own file, so a number can only exist
- * when a real guide file exists.
+ * many chapters it has, and how many are written, are never stored here:
+ * the chapters come from `syllabus.json` and the written ones are counted
+ * from the files in `src/content/chapters/`.
  */
 const courseLessonSchema = z.object({
   id: z.string(),
@@ -39,65 +35,67 @@ const course = defineCollection({
   }),
 });
 
-/** "Lỗi hiểu thường gặp": what people usually believe, and what is actually true. */
-const commonMistakeSchema = z.object({
-  question: z.string(),
-  wrong: z.string(),
-  actual: z.string(),
-  why: z.string().default(""),
+/**
+ * The real chapter list of each lesson: number and name only, taken from the
+ * "##" headings of the course files by `scripts/build-syllabus.mjs`.
+ */
+const syllabusChapterSchema = z.object({
+  number: z.number().int().min(1),
+  title: z.string().min(1),
 });
 
-/** "Khái niệm cần nắm". */
-const conceptSchema = z.object({
-  term: z.string(),
-  explain: z.string(),
+const syllabus = defineCollection({
+  loader: file("src/content/syllabus.json", {
+    parser: (text) => ({ syllabus: JSON.parse(text) }),
+  }),
+  schema: z.object({
+    lessons: z
+      .record(z.string().regex(/^bai\d{2}$/), z.array(syllabusChapterSchema))
+      .refine((lessons) => Object.keys(lessons).length === 24, {
+        message: "syllabus.json must list all 24 lessons",
+      }),
+  }),
 });
 
-/** "Thực hành từng bước". */
-const stepSchema = z.object({
-  title: z.string(),
-  detail: z.string().default(""),
-  command: z.string().default(""),
-});
+/**
+ * One part of a chapter page, in the order of the guide file. "markdown" is
+ * the guide's own text, rendered as written; the other two are the sections
+ * lifted out to be interactive, in the guide's own words. All strings are
+ * HTML rendered from the guide file at build time.
+ */
+const chapterPartSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("markdown"), html: z.string() }),
+  z.object({
+    kind: z.literal("mistakes"),
+    /** "Lỗi hiểu thường gặp": "Hiểu sai" and "Thực tế", word for word. */
+    items: z.array(z.object({ wrong: z.string().min(1), actual: z.string().min(1) })).min(1),
+  }),
+  z.object({
+    kind: z.literal("selfCheck"),
+    /** "Tự kiểm tra": the question and the "Đáp án", word for word. */
+    items: z.array(z.object({ question: z.string().min(1), answer: z.string().min(1) })).min(1),
+  }),
+]);
 
-/** "Ví dụ output thật". */
-const outputSchema = z.object({
-  command: z.string(),
-  output: z.string(),
-  /** true only when the output was really produced and appears in a guide file. */
-  real: z.boolean(),
-  note: z.string().default(""),
-});
-
-/** "Tự kiểm tra". */
-const selfCheckSchema = z.object({
-  question: z.string(),
-  options: z.array(z.string()).min(2),
-  answer: z.number().int().min(0),
-  explain: z.string(),
-});
-
-/** "Đọc tiếp": where to go next, inside this site. */
-const readNextSchema = z.object({
-  label: z.string(),
-  href: z.string(),
-});
-
-/** One chapter of a lesson, in the order of the guide template. */
 const chapterSchema = z.object({
-  id: z.string(),
+  lesson: z.string().regex(/^bai\d{2}$/),
+  number: z.number().int().min(1),
+  /** The file's own "#" heading. */
   title: z.string(),
-  status: statusSchema,
-  /** "Vì sao cần bước này" */
-  why: z.string().default(""),
-  concepts: z.array(conceptSchema).default([]),
-  steps: z.array(stepSchema).default([]),
-  outputs: z.array(outputSchema).default([]),
-  commonMistakes: z.array(commonMistakeSchema).default([]),
-  selfCheck: z.array(selfCheckSchema).default([]),
-  /** "Tóm tắt": a few short lines. */
-  summary: z.array(z.string()).default([]),
-  readNext: z.array(readNextSchema).default([]),
+  parts: z.array(chapterPartSchema).min(1),
+  /** Every heading of the file, for the table of contents. */
+  headings: z.array(z.object({ depth: z.number(), slug: z.string(), text: z.string() })),
+});
+
+const chapters = defineCollection({
+  loader: chapterLoader({
+    files: import.meta.glob<string>("./content/chapters/*/*.md", {
+      query: "?raw",
+      import: "default",
+      eager: true,
+    }),
+  }),
+  schema: chapterSchema,
 });
 
 /** One stage of a build chain, for the PipelineDiagram widget. */
@@ -127,7 +125,6 @@ const lessons = defineCollection({
     updated: z.string(),
     /** Overrides the course-wide credit line when this lesson needs its own. */
     source: z.string().default(""),
-    chapters: z.array(chapterSchema).default([]),
     /** Extra widgets this lesson shows, in this order, above its chapters. */
     widgets: z.array(z.enum(["pipeline", "memory-map"])).default([]),
     pipeline: z.array(pipelineStageSchema).default([]),
@@ -135,4 +132,20 @@ const lessons = defineCollection({
   }),
 });
 
-export const collections = { course, lessons };
+/**
+ * One made-up chapter file, rendered the same way as the real ones, so
+ * `/styleguide` shows exactly what a chapter page looks like. Never shown on
+ * a lesson page.
+ */
+const styleguideChapters = defineCollection({
+  loader: chapterLoader({
+    files: import.meta.glob<string>("./components/styleguide/sample-chapter/*/*.md", {
+      query: "?raw",
+      import: "default",
+      eager: true,
+    }),
+  }),
+  schema: chapterSchema,
+});
+
+export const collections = { course, syllabus, chapters, lessons, styleguideChapters };

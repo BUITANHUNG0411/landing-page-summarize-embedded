@@ -27,18 +27,11 @@ Beautiful enough that someone wants to keep reading. Modern, with depth, cute bu
 
 ## Content shape
 
-The course has **24 lessons** (`bài`). Each lesson holds a list of **chapters** (`chương`), and every chapter follows the same eight-block template:
+The course has **24 lessons** (`bài`). Each lesson holds the **chapters** (`chương`) the course gives it, numbered as the course numbers them (Chương 01 … 11 for Bài 02); their names come from the course's own headings (`src/content/syllabus.json`).
 
-1. **Vì sao cần bước này** — why this step exists at all.
-2. **Khái niệm cần nắm** — the terms needed, each in one or two sentences.
-3. **Thực hành từng bước** — the steps to carry out, with the commands.
-4. **Ví dụ output thật** — what it actually prints. Marked "Output thật" when it was really run, "Ví dụ minh họa" when it is a worked example.
-5. **Lỗi hiểu thường gặp** — what beginners usually believe, and what is actually true.
-6. **Tự kiểm tra** — a few questions with explanations.
-7. **Tóm tắt** — three or four lines worth remembering.
-8. **Đọc tiếp** — where to go next.
+A chapter's guide is a Markdown file I write, and the site shows it **word for word**: every code block, table, text diagram and list. The guide usually follows this template: Vì sao cần bước này, Khái niệm cần nắm, Thực hành từng bước, Ví dụ output thật, Lỗi hiểu thường gặp, Tự kiểm tra, Tóm tắt, Đọc tiếp. Only "Lỗi hiểu thường gặp" (flip cards) and "Tự kiểm tra" (a self-marked quiz) are made interactive, in the file's own words.
 
-A chapter is `done` when its guide is written and `todo` when it is not. A lesson shows **how many of its chapters have a guide**. See `05-CONTENT.md` for the data shape and `docs/workflows/update-lesson.md` for how a file in `inbox/` becomes a chapter.
+A chapter is written when its guide file exists. A lesson shows **how many of its chapters have a guide**. See `05-CONTENT.md` for the data shape and `docs/workflows/update-lesson.md` for how a file in `inbox/` becomes a chapter.
 
 ## The pages
 
@@ -58,10 +51,18 @@ Top to bottom:
 Top to bottom. Anything not written yet shows a nicely made "Chưa có hướng dẫn" placeholder — never hidden, never invented.
 
 1. **Page header**: lesson number, title, a one-sentence summary, how many chapters have a guide, and the **source credit line** for the original course material.
-2. **Chapter list** / sticky table of contents on wide screens.
-3. **The lesson's main diagram** where it helps, clickable. Lesson 02: the isometric build chain; clicking a stage reveals its inputs, tools, outputs and commands.
-4. **Each chapter in turn**, rendered as the eight blocks above.
-5. **Navigation**: previous / next lesson, back to the roadmap.
+2. **The lesson's main diagram** where it helps, clickable. Lesson 02: the isometric build chain; clicking a stage reveals its inputs, tools, outputs and commands.
+3. **Table of contents**: every chapter of the lesson, by number and name, marked "Đã có hướng dẫn" or "Chưa có hướng dẫn", each linking to its own page.
+4. **Navigation**: previous / next lesson.
+
+### Chapter page `/bai/baiXX/chuong-YY`
+
+1. Breadcrumb back to the lesson.
+2. The guide file, word for word, starting with its own `#` heading. Code blocks have a copy button, tables scroll sideways on a phone, and a paragraph opening with **Kết quả mong đợi:** or **Tự kiểm tra:** is drawn as a callout.
+3. A table of contents of the chapter's `##` and `###` headings: beside the text on wide screens, folded above it on a phone.
+4. Previous / next chapter; at either end, back to the lesson's table of contents.
+
+A chapter with no guide file shows its number, its name and "Chưa có hướng dẫn".
 
 ### Secondary pages
 

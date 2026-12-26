@@ -90,18 +90,16 @@ The base is shadcn/ui, adapted to the tokens. The site's own components (in `src
 |---|---|
 | `LessonCard` | a lesson card in the roadmap: number, title, group, and how many chapters have a guide |
 | `CoverageRing` | a ring that draws itself, showing how many chapters have a guide |
-| `ChapterNav` | the chapter list and sticky table of contents of a lesson |
+| `ChapterNav` | a lesson's table of contents: every chapter, written or not, each linking to its page |
+| `ChapterToc` | a chapter's own `##` / `###` headings, beside the text (folded above it on a phone) |
+| `ChapterPager` | previous / next chapter |
+| `.chapter-prose` (CSS, `global.css`) | the look of a guide file's Markdown: headings, lists, tables, inline code, the intro quote, code blocks with a language label and a copy button, and the callouts for "Kết quả mong đợi" (primary) and "Tự kiểm tra" (warm) |
 | `PipelineDiagram` | the clickable isometric build chain |
 | `MemoryMap` | a to-scale Flash/SRAM map |
-| `SummaryCard` | the "Tóm tắt" card at the end of a chapter |
-| `CommonMistakeCard` | the "Lỗi hiểu thường gặp" flip card: what people believe, and what is actually true |
-| `TerminalBlock` | a command + output block, highlighted, with a copy button and an "output thật" label |
-| `Quiz` | the "Tự kiểm tra" quiz, scored, with explanations |
+| `CommonMistakeCard` | the "Lỗi hiểu thường gặp" flip card: "Hiểu sai" on the front, "Thực tế" on the back, word for word from the guide |
+| `Quiz` | the "Tự kiểm tra" quiz: the guide's question, its "Đáp án" behind a reveal, and self-marking (Đúng / Chưa đúng) with a running score |
 | `PredictReveal` | "predict first, then reveal" |
 | `EmptyState` | the cute "Chưa có hướng dẫn" placeholder |
-| `ConceptList` | the "Khái niệm cần nắm" list |
-| `StepList` | the numbered "Thực hành từng bước" list |
-| `ReadNext` | the "Đọc tiếp" links at the end of a chapter |
 | `SampleBanner` | the "Đây là dữ liệu mẫu" notice, shown while `course.json` has `sample: true` |
 | `ThemeToggle`, `MotionToggle` | light/dark and motion on/off buttons |
 

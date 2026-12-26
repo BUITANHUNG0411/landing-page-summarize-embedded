@@ -31,6 +31,10 @@ I can add my own text after `/next` to assign something specific, e.g. `/next lÃ
 - The site runs locally only for now. It is backed up to a GitHub repo; the agent only pushes when I write the word "push" in my message.
 - The agent works on its own inside this directory, so I am not asked about every command. It still stops and asks for: `rm`, `sudo`, `dnf`, `git push`, `git reset --hard`, `git clean`, and anything outside this directory. `dd` and `mkfs` are refused outright. For `sudo` I type my own password â€” it is never stored anywhere.
 
+## Hard rule for chapter content
+
+Chapter content is taken word for word from my guide file: never rewritten, summarized, merged, and commands are never changed. Only the flip cards and the quiz are lifted out, and they use the file's exact wording. Spelling is corrected only when I agree. (This rule is in the hard rules of `AGENTS.md`.)
+
 ## The rules files
 
 - `AGENTS.md`: the starting point (OpenCode reads it directly; Claude Code reads it through `CLAUDE.md`).

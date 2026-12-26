@@ -2,7 +2,8 @@
 import { RotateCw } from "lucide-react";
 
 interface Props {
-  mistake: { question: string; wrong: string; actual: string; why: string };
+  /** "Hiểu sai" and "Thực tế", word for word from the guide (inline HTML). */
+  mistake: { wrong: string; actual: string };
 }
 
 const { mistake } = Astro.props;
@@ -13,7 +14,7 @@ const { mistake } = Astro.props;
     reader. The flip itself is dropped when the reader turns motion off.
     The front face carries rotateY(0deg) on purpose: Firefox only hides the
     back of a face that has a 3D transform of its own. */}
-<label class="group relative block h-60 cursor-pointer [perspective:1000px]">
+<label class="group relative block h-44 cursor-pointer [perspective:1000px]">
   <input type="checkbox" class="peer sr-only" />
 
   <span
@@ -22,31 +23,21 @@ const { mistake } = Astro.props;
     <span
       class="absolute inset-0 flex flex-col gap-3 overflow-y-auto rounded-lg border border-warm/40 bg-warm/8 p-5 [backface-visibility:hidden] [transform:rotateY(0deg)]"
     >
-      <span class="text-caption font-medium text-warm">Người mới hay nghĩ</span>
-      <span class="font-medium">{mistake.question}</span>
-      <span class="prose-measure text-caption text-muted-foreground">
-        “{mistake.wrong}”
-      </span>
+      <span class="text-caption font-medium text-warm">Hiểu sai</span>
+      <span class="guide-inline font-medium" set:html={mistake.wrong} />
       <span
         class="mt-auto inline-flex items-center gap-1.5 text-caption text-muted-foreground"
       >
         <RotateCw aria-hidden="true" className="size-3.5" />
-        Bấm để xem sự thật
+        Bấm để xem thực tế
       </span>
     </span>
 
     <span
       class="absolute inset-0 flex flex-col gap-3 overflow-y-auto rounded-lg border border-primary/40 bg-primary/8 p-5 [backface-visibility:hidden] [transform:rotateY(180deg)]"
     >
-      <span class="text-caption font-medium text-primary">Thật ra là</span>
-      <span class="font-medium">{mistake.actual}</span>
-      {
-        mistake.why && (
-          <span class="prose-measure text-caption text-muted-foreground">
-            {mistake.why}
-          </span>
-        )
-      }
+      <span class="text-caption font-medium text-primary">Thực tế</span>
+      <span class="guide-inline font-medium" set:html={mistake.actual} />
     </span>
   </span>
 </label>

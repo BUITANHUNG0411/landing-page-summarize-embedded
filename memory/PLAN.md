@@ -71,7 +71,10 @@ Dropped on 2026-12-25: the 2.5D SVG hero is what gets built, and no 3D version i
 - [ ] Re-read the chapter and correct any wrong statements
 - [x] Set `sample` to `false` in `course.json` once no placeholder is left
 
-- [ ] Proposed: a code-excerpt block inside a step, so short C excerpts and tables from the guide can be shown as code instead of prose (needs your OK)
+- [x] Show each chapter word for word from its guide file, one page per chapter (`/bai/baiXX/chuong-YY`), with the real chapter list of all 24 lessons; only the flip cards and the quiz are lifted out (2026-12-26)
+- [x] Re-import Bai02_Chap01 and Bai02_Chap02 word for word (2026-12-26)
+- ~~Proposed: a code-excerpt block inside a step~~ (no longer needed: code blocks, tables and diagrams now show as written)
+- [ ] Proposed: give the code font the arrows and box-drawing characters (→ │ ┐ ┼ ┘) used in the text diagrams; today they come from a fallback font and look small (needs your OK)
 
 **I approve by:** the lesson page showing exactly what the guide file says, with nothing invented, and the sample banner gone.
 

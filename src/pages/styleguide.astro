@@ -1,18 +1,14 @@
 ---
 import { Code } from "astro:components";
+import { getEntry } from "astro:content";
 import { ArrowRight, Loader2 } from "lucide-react";
 
 import CommonMistakeCard from "@/components/lesson/CommonMistakeCard.astro";
-import ConceptList from "@/components/lesson/ConceptList.astro";
 import EmptyState from "@/components/lesson/EmptyState.astro";
-import ReadNext from "@/components/lesson/ReadNext.astro";
-import SelfCheck from "@/components/lesson/SelfCheck.astro";
-import StepList from "@/components/lesson/StepList.astro";
-import SummaryCard from "@/components/lesson/SummaryCard.astro";
-import TerminalBlock from "@/components/lesson/TerminalBlock.astro";
 import SampleBanner from "@/components/landing/SampleBanner.astro";
 import MemoryMap from "@/components/widgets/MemoryMap.astro";
 import { PipelineDiagram } from "@/components/widgets/PipelineDiagram";
+import { Quiz } from "@/components/widgets/Quiz";
 import PredictReveal from "@/components/widgets/PredictReveal.astro";
 import StatusBadge from "@/components/StatusBadge.astro";
 import MotionToggle from "@/components/MotionToggle.astro";
@@ -102,34 +98,8 @@ const samplePipeline = [
   { id: "o", label: ".o", title: "File đối tượng", tool: "as", input: "main.s", output: "main.o", command: "arm-none-eabi-gcc -c main.c -o main.o" },
 ];
 
-const sampleMistake = {
-  question: "Sửa file .h thì phải chạy lại từ bước nào?",
-  wrong: "Chỉ cần liên kết lại là đủ.",
-  actual: "Phải chạy lại từ bước tiền xử lý cho mọi file .c có include file .h đó.",
-  why: "Nội dung .h được dán vào từng .c ở bước tiền xử lý.",
-};
-
-const sampleConcepts = [
-  { term: "Host", explain: "Máy bạn đang ngồi gõ lệnh, nơi trình biên dịch chạy." },
-  { term: "Target", explain: "Con chip sẽ chạy firmware." },
-];
-
-const sampleSteps = [
-  {
-    title: "Dừng sau bước tiền xử lý",
-    detail: "File .i dài hơn file .c vì mọi header đã được dán vào.",
-    command: "arm-none-eabi-gcc -E main.c -o main.i",
-  },
-];
-
-const sampleSelfCheck = [
-  {
-    question: "File đuôi .i chứa gì?",
-    options: ["Mã máy", "Mã C đã dán header"],
-    answer: 1,
-    explain: "Tiền xử lý chỉ xử lý các chỉ thị #, kết quả vẫn là mã C.",
-  },
-];
+/** The made-up chapter file, rendered exactly like a real one. */
+const sampleChapter = (await getEntry("styleguideChapters", "bai00/chuong-01"))!.data;
 
 const sampleCode = `/* Bật clock cho cổng C rồi cho PC13 làm ngõ ra. */
 #include "stm32f10x.h"
@@ -480,55 +450,29 @@ static void led_init(void) {
         </div>
 
         <div class="flex flex-col gap-3">
-          <h3 class="text-h3 font-medium">Khái niệm cần nắm</h3>
-          <ConceptList concepts={sampleConcepts} />
-        </div>
-
-        <div class="flex flex-col gap-3">
-          <h3 class="text-h3 font-medium">Thực hành từng bước</h3>
-          <StepList steps={sampleSteps} />
-        </div>
-
-        <div class="flex flex-col gap-3">
-          <h3 class="text-h3 font-medium">Ví dụ output thật</h3>
-          <TerminalBlock
-            command="arm-none-eabi-size firmware.elf"
-            output={"   text\t   data\t    bss\t    dec\t    hex\tfilename\n    ...\t    ...\t    ...\t    ...\t    ...\tfirmware.elf"}
-            real={false}
-            note="Đây là khung hiển thị, chưa phải output chạy thật. Số liệu thật chỉ xuất hiện khi đã chạy và ghi lại được."
-          />
-        </div>
-
-        <div class="flex flex-col gap-3">
-          <h3 class="text-h3 font-medium">Lỗi hiểu thường gặp</h3>
-          <p class="text-caption text-muted-foreground">
-            Bấm vào thẻ, hoặc nhấn Tab rồi Space, để lật.
+          <h3 class="text-h3 font-medium">Nội dung chương</h3>
+          <p class="prose-measure text-caption text-muted-foreground">
+            Trang chương hiện nguyên văn tệp hướng dẫn. Chỉ hai phần được tách ra:
+            "Lỗi hiểu thường gặp" thành thẻ lật và "Tự kiểm tra" thành quiz tự chấm.
+            Bấm thẻ, hoặc nhấn Tab rồi Space, để lật.
           </p>
-          <div class="grid gap-4 md:grid-cols-2">
-            <CommonMistakeCard mistake={sampleMistake} />
+          <div class="flex max-w-3xl flex-col gap-6 rounded-lg border border-dashed border-border p-5">
+            {
+              sampleChapter.parts.map((part) =>
+                part.kind === "markdown" ? (
+                  <div class="chapter-prose" set:html={part.html} />
+                ) : part.kind === "mistakes" ? (
+                  <div class="grid gap-4 md:grid-cols-2">
+                    {part.items.map((mistake) => (
+                      <CommonMistakeCard mistake={mistake} />
+                    ))}
+                  </div>
+                ) : (
+                  <Quiz items={part.items} client:visible />
+                ),
+              )
+            }
           </div>
-        </div>
-
-        <div class="flex flex-col gap-3">
-          <h3 class="text-h3 font-medium">Tự kiểm tra</h3>
-          <SelfCheck items={sampleSelfCheck} />
-        </div>
-
-        <div class="flex flex-col gap-3">
-          <h3 class="text-h3 font-medium">Tóm tắt</h3>
-          <SummaryCard
-            lines={[
-              "Host là máy chạy trình biên dịch; target là con chip chạy firmware.",
-              "Địa chỉ thật chỉ có sau bước liên kết.",
-            ]}
-          />
-        </div>
-
-        <div class="flex flex-col gap-3">
-          <h3 class="text-h3 font-medium">Đọc tiếp</h3>
-          <ReadNext
-            links={[{ label: "Chương 2.2 — Bốn bước của một lần biên dịch", href: "#" }]}
-          />
         </div>
       </section>
 

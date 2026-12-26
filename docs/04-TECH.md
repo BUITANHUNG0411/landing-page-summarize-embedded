@@ -12,6 +12,7 @@
 | **Motion** (`motion`, imported from `motion/react`) | motion inside React |
 | **Lucide** (`lucide-react`) | icons |
 | **Shiki** (bundled with Astro) | code highlighting at build time |
+| Astro's Markdown processor (built in) | renders the guide files; driven by `src/lib/chapter-loader.ts` with smart punctuation off |
 | **zod** (via `astro:content`) | data schema validation |
 | **Playwright** (devDependency only) | screenshots, automated checks |
 | Optional, only once the 3D milestone is approved: `three`, `@react-three/fiber`, `@react-three/drei` | the 3D hero scene |
@@ -35,7 +36,9 @@ Versions: use `npm`; record the required Node version in `.nvmrc` and in `packag
 ├── public/                  ← fonts, favicon, static images, 3D fallback images
 ├── src/
 │   ├── content/
-│   │   ├── lessons/         ← bai01.json … bai24.json
+│   │   ├── chapters/        ← baiXX/chuong-YY.md: the guide files, word for word
+│   │   ├── lessons/         ← baiXX.json: per-lesson extras (widgets, facts)
+│   │   ├── syllabus.json    ← every lesson's chapter numbers and names
 │   │   └── course.json
 │   ├── content.config.ts    ← the zod schema
 │   ├── components/
@@ -45,10 +48,11 @@ Versions: use `npm`; record the required Node version in `.nvmrc` and in `packag
 │   │   ├── widgets/
 │   │   └── three/
 │   ├── layouts/
-│   ├── pages/               ← index.astro, bai/[id].astro, styleguide.astro, 404.astro
+│   ├── pages/               ← index.astro, bai/[id].astro, bai/[id]/[chapter].astro, styleguide.astro, 404.astro
 │   ├── lib/                 ← motion.ts, shared helpers
 │   └── styles/global.css
-├── tests/                   ← Playwright scripts (screenshots, basic checks)
+├── scripts/                 ← one-off helpers (build-syllabus.mjs)
+├── tests/                   ← Playwright screenshots, the verbatim check
 ├── screenshots/             ← screenshots for me to approve (not committed; in .gitignore)
 ├── opencode.json, .claude/settings.json   ← tool permissions (section 8)
 ├── astro.config.mjs, package.json, tsconfig.json
@@ -66,7 +70,8 @@ Do not add a top-level directory outside this list without asking.
 | `npm run preview` | serve the build |
 | `npm run check` | `astro check` (type errors, schema errors) |
 | `npm run shots` | Playwright screenshots the main pages at 360 px and 1440 px, light and dark, into `screenshots/` |
-| `npm run qa` | runs `check`, `build`, `shots` in sequence |
+| `npm run verbatim` | checks every built chapter page against its guide file: code blocks character for character, every word in order |
+| `npm run qa` | runs `check`, `build`, `verbatim`, `shots` in sequence |
 
 ## 4. Coding conventions
 

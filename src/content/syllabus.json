@@ -1,0 +1,1016 @@
+{
+  "lessons": {
+    "bai01": [
+      {
+        "number": 1,
+        "title": "Hệ thống gỡ lỗi qua SWD"
+      },
+      {
+        "number": 2,
+        "title": "Chuẩn bị công cụ"
+      },
+      {
+        "number": 3,
+        "title": "Đấu nối phần cứng"
+      },
+      {
+        "number": 4,
+        "title": "Thực hành trên hai cửa sổ lệnh"
+      },
+      {
+        "number": 5,
+        "title": "Đọc hiểu thông tin chip và bộ nhớ"
+      },
+      {
+        "number": 6,
+        "title": "Thanh ghi CPU và điều khiển LED"
+      },
+      {
+        "number": 7,
+        "title": "Xử lý lỗi"
+      },
+      {
+        "number": 8,
+        "title": "Câu hỏi tự kiểm tra"
+      }
+    ],
+    "bai02": [
+      {
+        "number": 1,
+        "title": "Chuẩn bị Terminal và thư mục"
+      },
+      {
+        "number": 2,
+        "title": "Đọc source trước khi build"
+      },
+      {
+        "number": 3,
+        "title": "Preprocess: xử lý header và macro"
+      },
+      {
+        "number": 4,
+        "title": "Compile: chuyển C thành assembly"
+      },
+      {
+        "number": 5,
+        "title": "Assemble: tạo object từ assembly"
+      },
+      {
+        "number": 6,
+        "title": "Startup và linker script"
+      },
+      {
+        "number": 7,
+        "title": "Link: tạo ELF và MAP từ ba object"
+      },
+      {
+        "number": 8,
+        "title": "Tạo và đọc BIN"
+      },
+      {
+        "number": 9,
+        "title": "Tổng hợp trước khi sang phần mở rộng"
+      },
+      {
+        "number": 10,
+        "title": "Xử lý lỗi"
+      },
+      {
+        "number": 11,
+        "title": "Bài tập và tự kiểm tra"
+      }
+    ],
+    "bai03": [
+      {
+        "number": 1,
+        "title": "Chuẩn bị Terminal và project"
+      },
+      {
+        "number": 2,
+        "title": "Đọc chương trình trước khi chạy"
+      },
+      {
+        "number": 3,
+        "title": "Bộ nhớ và lời gọi hàm"
+      },
+      {
+        "number": 4,
+        "title": "Terminal A — build thủ công và kiểm tra ELF"
+      },
+      {
+        "number": 5,
+        "title": "Đọc một frame từ disassembly"
+      },
+      {
+        "number": 6,
+        "title": "Terminal A và B — nạp Flash, dừng tại main"
+      },
+      {
+        "number": 7,
+        "title": "Quan sát lời gọi đầu tiên rồi đi sâu đệ quy"
+      },
+      {
+        "number": 8,
+        "title": "Theo dõi từng lần return và phép gán ở hàm gọi"
+      },
+      {
+        "number": 9,
+        "title": "Đối chiếu với vòng lặp và hoàn tất phiên"
+      },
+      {
+        "number": 10,
+        "title": "Tính lượng stack từ kết quả đã quan sát"
+      },
+      {
+        "number": 11,
+        "title": "Xử lý lỗi theo điểm dừng"
+      },
+      {
+        "number": 12,
+        "title": "Bài tập và điều kiện hoàn thành"
+      }
+    ],
+    "bai04": [
+      {
+        "number": 1,
+        "title": "Chuẩn bị và thư mục làm việc"
+      },
+      {
+        "number": 2,
+        "title": "Đọc chương trình và dự đoán trạng thái"
+      },
+      {
+        "number": 3,
+        "title": "Reset, alias Flash và bảng vector"
+      },
+      {
+        "number": 4,
+        "title": "Linker bố trí bộ nhớ và cung cấp symbol"
+      },
+      {
+        "number": 5,
+        "title": "Đọc startup assembly theo thứ tự chạy"
+      },
+      {
+        "number": 6,
+        "title": "Terminal A — build thủ công và đọc ELF"
+      },
+      {
+        "number": 7,
+        "title": "Terminal A và B — nạp Flash, xác nhận điểm bắt đầu"
+      },
+      {
+        "number": 8,
+        "title": "Theo dõi copy .data qua từng instruction"
+      },
+      {
+        "number": 9,
+        "title": "Theo dõi clear .bss và giới hạn vùng ghi"
+      },
+      {
+        "number": 10,
+        "title": "Vào main, xem kết quả và kết thúc"
+      },
+      {
+        "number": 11,
+        "title": "Xử lý lỗi theo điểm dừng"
+      },
+      {
+        "number": 12,
+        "title": "Bài tập và tự kiểm tra"
+      }
+    ],
+    "bai05": [
+      {
+        "number": 1,
+        "title": "Chuẩn bị project và công cụ"
+      },
+      {
+        "number": 2,
+        "title": "Chương trình cần quan sát"
+      },
+      {
+        "number": 3,
+        "title": "Từ instruction gây lỗi tới handler"
+      },
+      {
+        "number": 4,
+        "title": "CPU lưu gì trên stack?"
+      },
+      {
+        "number": 5,
+        "title": "Đọc SCB và các phép toán trong source"
+      },
+      {
+        "number": 6,
+        "title": "Terminal A — build thủ công và đọc ELF"
+      },
+      {
+        "number": 7,
+        "title": "Terminal A và B — kết nối và nạp Flash"
+      },
+      {
+        "number": 8,
+        "title": "Thí nghiệm Normal — chứng minh Count tăng"
+      },
+      {
+        "number": 9,
+        "title": "Thí nghiệm HardFault — UsageFault bị chuyển cấp"
+      },
+      {
+        "number": 10,
+        "title": "Thí nghiệm UsageFault trực tiếp"
+      },
+      {
+        "number": 11,
+        "title": "Kết thúc phiên và xử lý sai khác"
+      },
+      {
+        "number": 12,
+        "title": "Bài tập và đối chiếu kết quả"
+      }
+    ],
+    "bai06": [
+      {
+        "number": 1,
+        "title": "Chuẩn bị và thư mục làm việc"
+      },
+      {
+        "number": 2,
+        "title": "Terminal A — build project có sẵn"
+      },
+      {
+        "number": 3,
+        "title": "Terminal A/B — điều khiển PC13 trực tiếp"
+      },
+      {
+        "number": 4,
+        "title": "Giải thích các thao tác vừa thực hiện"
+      },
+      {
+        "number": 5,
+        "title": "Đặt tên thanh ghi bằng struct"
+      },
+      {
+        "number": 6,
+        "title": "Đọc Rcc và System"
+      },
+      {
+        "number": 7,
+        "title": "Đọc Gpio.h và Gpio.c"
+      },
+      {
+        "number": 8,
+        "title": "Cấu hình board và ứng dụng"
+      },
+      {
+        "number": 9,
+        "title": "GDB — quan sát API bật rồi tắt LED"
+      },
+      {
+        "number": 10,
+        "title": "Từ API tới instruction STR"
+      },
+      {
+        "number": 11,
+        "title": "Kết thúc phiên và xử lý lỗi"
+      },
+      {
+        "number": 12,
+        "title": "Phần mở rộng và bài tập"
+      }
+    ],
+    "bai07": [
+      {
+        "number": 1,
+        "title": "Từ chương trình C đến sơ đồ phần cứng"
+      },
+      {
+        "number": 2,
+        "title": "CPU khởi động và hệ thống clock"
+      },
+      {
+        "number": 3,
+        "title": "Đường bus, địa chỉ thanh ghi và RCC"
+      },
+      {
+        "number": 4,
+        "title": "Cấu hình và điều khiển GPIO qua SPL"
+      },
+      {
+        "number": 5,
+        "title": "Định thời tương đối, build và debug"
+      },
+      {
+        "number": 6,
+        "title": "Tự kiểm tra và củng cố"
+      }
+    ],
+    "bai08": [
+      {
+        "number": 1,
+        "title": "Clock và RCC"
+      },
+      {
+        "number": 2,
+        "title": "Từ reset đến main"
+      },
+      {
+        "number": 3,
+        "title": "Các nguồn oscillator"
+      },
+      {
+        "number": 4,
+        "title": "PLL — bộ nhân clock"
+      },
+      {
+        "number": 5,
+        "title": "SYSCLK mux và SW/SWS"
+      },
+      {
+        "number": 6,
+        "title": "Clock Tree tổng thể"
+      },
+      {
+        "number": 7,
+        "title": "Prescaler AHB/APB"
+      },
+      {
+        "number": 8,
+        "title": "Timer clock không luôn bằng PCLK"
+      },
+      {
+        "number": 9,
+        "title": "ADC clock"
+      },
+      {
+        "number": 10,
+        "title": "Địa chỉ thanh ghi"
+      },
+      {
+        "number": 11,
+        "title": "RCC_CR — control register"
+      },
+      {
+        "number": 12,
+        "title": "RCC_CFGR — configuration register"
+      },
+      {
+        "number": 13,
+        "title": "FLASH_ACR — wait state và prefetch"
+      },
+      {
+        "number": 14,
+        "title": "Từ API SPL đến thanh ghi"
+      },
+      {
+        "number": 15,
+        "title": "Bước 1–2: quan sát Startup, khởi tạo LED"
+      },
+      {
+        "number": 16,
+        "title": "Bước 3–4: chuyển về HSI 8 MHz"
+      },
+      {
+        "number": 17,
+        "title": "Bước 5–8: HSE + PLL 72 MHz"
+      },
+      {
+        "number": 18,
+        "title": "Bước 9–10: chia bus và xử lý lỗi"
+      },
+      {
+        "number": 19,
+        "title": "Chuẩn bị và build"
+      },
+      {
+        "number": 20,
+        "title": "Nhận diện board, backup và nạp"
+      },
+      {
+        "number": 21,
+        "title": "Debug bằng Terminal A và Terminal B"
+      },
+      {
+        "number": 22,
+        "title": "Xử lý lỗi"
+      }
+    ],
+    "bai09": [
+      {
+        "number": 1,
+        "title": "CPU xử lý ngắt như thế nào?"
+      },
+      {
+        "number": 2,
+        "title": "GPIO, AFIO, EXTI và NVIC"
+      },
+      {
+        "number": 3,
+        "title": "Project 01: EXTI và NVIC"
+      },
+      {
+        "number": 4,
+        "title": "SysTick và Project 02"
+      },
+      {
+        "number": 5,
+        "title": "Chẩn đoán và kết thúc"
+      }
+    ],
+    "bai10": [
+      {
+        "number": 1,
+        "title": "PWM là gì và hoạt động ra sao?"
+      },
+      {
+        "number": 2,
+        "title": "Hiểu TIM2 từ các thanh ghi"
+      },
+      {
+        "number": 3,
+        "title": "Đọc toàn bộ source `main.c`"
+      },
+      {
+        "number": 4,
+        "title": "Thực hành trên STM32 thật: Terminal A/B và GDB"
+      },
+      {
+        "number": 5,
+        "title": "Kiểm chứng, chẩn đoán và khôi phục"
+      }
+    ],
+    "bai11": [
+      {
+        "number": 1,
+        "title": "Kiến thức nền phải hiểu trước khi nạp"
+      },
+      {
+        "number": 2,
+        "title": "Mạch thực hành và điều kiện an toàn"
+      },
+      {
+        "number": 3,
+        "title": "Đọc kiến trúc source trước khi chạy"
+      },
+      {
+        "number": 4,
+        "title": "Kiểm tra công cụ trên Linux và Windows"
+      },
+      {
+        "number": 5,
+        "title": "Thực hành — Bước 1: Build và phân tích firmware"
+      },
+      {
+        "number": 6,
+        "title": "Thực hành — Bước 2: Admission, backup, Flash và readback"
+      },
+      {
+        "number": 7,
+        "title": "Thực hành — Bước 3: Terminal A chạy OpenOCD"
+      },
+      {
+        "number": 8,
+        "title": "Thực hành — Bước 4: Terminal B mở GDB và đọc CPU/RAM"
+      },
+      {
+        "number": 9,
+        "title": "Thực hành — Bước 5: Đóng băng buffer, quan sát và đánh giá"
+      },
+      {
+        "number": 10,
+        "title": "Thực hành — Bước 6: Đo điện áp với nguồn xác nhận"
+      },
+      {
+        "number": 11,
+        "title": "Thực hành — Bước 7: Kết thúc an toàn và rollback"
+      },
+      {
+        "number": 12,
+        "title": "Bản đồ lỗi thường gặp"
+      },
+      {
+        "number": 13,
+        "title": "Tự đánh giá và bài tập"
+      },
+      {
+        "number": 14,
+        "title": "Nguồn đối chiếu"
+      }
+    ],
+    "bai12": [
+      {
+        "number": 1,
+        "title": "Từ mức điện áp đến thời gian truyền bit"
+      },
+      {
+        "number": 2,
+        "title": "Từ thời gian bit sang timer và ngắt STM32F103"
+      },
+      {
+        "number": 3,
+        "title": "Kiến trúc code, Config và API"
+      },
+      {
+        "number": 4,
+        "title": "Đọc source TX/RX theo thứ tự chương trình chạy"
+      },
+      {
+        "number": 5,
+        "title": "Đi từ source C đến thanh ghi: vì sao UART thật sự chạy?"
+      },
+      {
+        "number": 6,
+        "title": "Hai STM32 giao tiếp và GDB đúng cách"
+      },
+      {
+        "number": 7,
+        "title": "Kiểm thử, chẩn đoán lỗi và tự đánh giá"
+      }
+    ],
+    "bai13": [
+      {
+        "number": 1,
+        "title": "USART xử lý frame, CPU xử lý byte"
+      },
+      {
+        "number": 2,
+        "title": "Cấu hình nào làm USART1 hoạt động?"
+      },
+      {
+        "number": 3,
+        "title": "P01 — Nhận bằng IRQ, giữ trong ring, phát từ main"
+      },
+      {
+        "number": 4,
+        "title": "P02 — DMA chuyển packet vào USART TX"
+      }
+    ],
+    "bai14": [
+      {
+        "number": 1,
+        "title": "Một clock cho hai hướng dữ liệu"
+      },
+      {
+        "number": 2,
+        "title": "CPOL và CPHA xác định cạnh nào?"
+      },
+      {
+        "number": 3,
+        "title": "Vì sao trao đổi đúng byte vẫn chưa đủ để đọc một cảm biến?"
+      },
+      {
+        "number": 4,
+        "title": "Đi hết một ví dụ: vì sao master phát 0x96 nhưng nhận 0x3C?"
+      },
+      {
+        "number": 5,
+        "title": "Hai example hardware: Master phát, Slave nhận"
+      },
+      {
+        "number": 6,
+        "title": "Từ Init đến clock và chân: đọc source theo trách nhiệm"
+      },
+      {
+        "number": 7,
+        "title": "SPI software: API, vai trò và hướng dữ liệu"
+      },
+      {
+        "number": 8,
+        "title": "SPI1: ngoại vi tạo clock và dịch bit"
+      },
+      {
+        "number": 9,
+        "title": "Lỗi và trạng thái sau giao dịch"
+      },
+      {
+        "number": 10,
+        "title": "Cấu hình ứng dụng và cách đọc lời gọi"
+      },
+      {
+        "number": 11,
+        "title": "Nguồn và bản đồ source"
+      }
+    ],
+    "bai15": [
+      {
+        "number": 1,
+        "title": "SDA, SCL và cách các thiết bị cùng dùng bus"
+      },
+      {
+        "number": 2,
+        "title": "Từ START đến byte địa chỉ và ACK"
+      },
+      {
+        "number": 3,
+        "title": "Theo một lượt ghi rồi đọc"
+      },
+      {
+        "number": 4,
+        "title": "Cấu hình I2C1: phần cứng làm gì, CPU làm gì?"
+      },
+      {
+        "number": 5,
+        "title": "Đọc các cờ ngoại vi trước khi theo source"
+      },
+      {
+        "number": 6,
+        "title": "Master: START, gửi địa chỉ và ghi dữ liệu"
+      },
+      {
+        "number": 7,
+        "title": "Master nhận: một byte trước, hai và nhiều byte sau"
+      },
+      {
+        "number": 8,
+        "title": "Slave: theo cờ ngay trong vòng `while (1)`"
+      },
+      {
+        "number": 9,
+        "title": "Hiểu đúng kết quả và phần dữ liệu hợp lệ"
+      },
+      {
+        "number": 10,
+        "title": "Source, giới hạn và cách chuyển sang ứng dụng khác"
+      },
+      {
+        "number": 11,
+        "title": "Tài liệu tham chiếu"
+      }
+    ],
+    "bai16": [
+      {
+        "number": 1,
+        "title": "Flash giữ dữ liệu như thế nào, CPU đọc ra sao?"
+      },
+      {
+        "number": 2,
+        "title": "Ba word của record biến thành một giá trị ứng dụng"
+      },
+      {
+        "number": 3,
+        "title": "Cây source, kiến trúc thư viện và Config"
+      },
+      {
+        "number": 4,
+        "title": "Đọc source C theo đúng thứ tự chương trình chạy"
+      },
+      {
+        "number": 5,
+        "title": "Linker, vùng nhớ và bằng chứng từ ELF"
+      },
+      {
+        "number": 6,
+        "title": "Quan sát trên STM32 bằng GDB, tách rõ bằng chứng"
+      },
+      {
+        "number": 7,
+        "title": "Giới hạn thiết kế, chẩn đoán và kết luận"
+      }
+    ],
+    "bai17": [
+      {
+        "number": 1,
+        "title": "Từ hai ECU đến câu hỏi: ai được truyền trước?"
+      },
+      {
+        "number": 2,
+        "title": "Nhắc UART vừa đủ: tại sao một byte không thể thay BREAK?"
+      },
+      {
+        "number": 3,
+        "title": "LIN Header gồm những gì và tại sao đúng thứ tự đó?"
+      },
+      {
+        "number": 4,
+        "title": "Từ ID sáu bit đến PID tám bit: bảo vệ điều gì?"
+      },
+      {
+        "number": 5,
+        "title": "Master phát header, nhưng ai tạo response và ba byte DATA?"
+      },
+      {
+        "number": 6,
+        "title": "Checksum: làm sao phát hiện response có byte bị sai?"
+      },
+      {
+        "number": 7,
+        "title": "Đặt tất cả vào một LIN frame hoàn chỉnh"
+      },
+      {
+        "number": 8,
+        "title": "Đọc source: từ dữ liệu ứng dụng đến kết quả GDB"
+      }
+    ],
+    "bai18": [
+      {
+        "number": 1,
+        "title": "Một frame LIN thực sự xảy ra như thế nào?"
+      },
+      {
+        "number": 2,
+        "title": "Kết nối hai STM32 qua transceiver LIN"
+      },
+      {
+        "number": 3,
+        "title": "USART tạo BREAK, SYNC, PID ở mức bit"
+      },
+      {
+        "number": 4,
+        "title": "Một byte đi từ chân RXD vào chương trình như thế nào?"
+      },
+      {
+        "number": 5,
+        "title": "Nhận header rồi chọn publisher theo bảng ID"
+      },
+      {
+        "number": 6,
+        "title": "Master publish và slave publish khác nhau ở đâu?"
+      },
+      {
+        "number": 7,
+        "title": "Echo: phân biệt byte mình vừa phát với DATA từ node kia"
+      },
+      {
+        "number": 8,
+        "title": "DWT: timeout có đơn vị, nhưng không phải scheduler LIN"
+      },
+      {
+        "number": 9,
+        "title": "Kiến trúc Lin.h, Lin.c và hợp đồng API"
+      },
+      {
+        "number": 10,
+        "title": "Bốn ví dụ: theo dõi từng lời gọi và từng byte response"
+      },
+      {
+        "number": 11,
+        "title": "Khi lỗi: dữ liệu nào giữ lại, dữ liệu nào không được dùng?"
+      },
+      {
+        "number": 12,
+        "title": "Build firmware và quan sát bằng GDB"
+      },
+      {
+        "number": 13,
+        "title": "Hai tình huống gỡ lỗi dễ nhầm: timeout và dữ liệu cũ"
+      },
+      {
+        "number": 14,
+        "title": "Ranh giới sử dụng và tài liệu đối chiếu"
+      }
+    ],
+    "bai19": [
+      {
+        "number": 1,
+        "title": "ECU tạo dữ liệu gì, và tại sao ECU khác phải nhận dữ liệu đó?"
+      },
+      {
+        "number": 2,
+        "title": "Từ vi điều khiển đến một bus chung"
+      },
+      {
+        "number": 3,
+        "title": "Hai dây CAN tạo ra bit 0 và bit 1 như thế nào?"
+      },
+      {
+        "number": 4,
+        "title": "Vì sao truyền vi sai giúp chống nhiễu?"
+      },
+      {
+        "number": 5,
+        "title": "Vì sao điện trở 120 Ω nằm ở hai đầu đường bus?"
+      },
+      {
+        "number": 6,
+        "title": "A phát 1, B phát 0: không có master thì ai dừng?"
+      },
+      {
+        "number": 7,
+        "title": "Vì sao ID 0x080 thắng ID 0x120?"
+      },
+      {
+        "number": 8,
+        "title": "Một dòng thời gian, hai node và ba biến bitmask"
+      },
+      {
+        "number": 9,
+        "title": "Từ hai byte RPM tới một Classical CAN Data Frame hoàn chỉnh"
+      },
+      {
+        "number": 10,
+        "title": "Hai ECU không dùng chung đồng hồ: tại sao vẫn đọc đúng bit?"
+      },
+      {
+        "number": 11,
+        "title": "Project C: A phát một frame, B lấy mẫu rồi mới quyết định ACK"
+      },
+      {
+        "number": 12,
+        "title": "Build và kiểm chứng trên STM32F103 bằng GDB"
+      },
+      {
+        "number": 13,
+        "title": "Những gì source mô phỏng được và chưa mô phỏng"
+      }
+    ],
+    "bai20": [
+      {
+        "number": 1,
+        "title": "HIỂU ĐƯỜNG ĐI CỦA MỘT FRAME"
+      },
+      {
+        "number": 2,
+        "title": "TỪ LỆNH GỬI ĐẾN MỘT FRAME THỰC SỰ ĐƯỢC PHÁT"
+      },
+      {
+        "number": 3,
+        "title": "ECU CLUSTER NHẬN, LỌC VÀ XỬ LÝ FRAME"
+      },
+      {
+        "number": 4,
+        "title": "TỪ HAI ECU ĐẾN MỘT MẠNG CÓ DEADLINE"
+      },
+      {
+        "number": 5,
+        "title": "KHI ĐƯỜNG BUS KHÔNG CÒN HOẠT ĐỘNG BÌNH THƯỜNG"
+      },
+      {
+        "number": 6,
+        "title": "ĐỌC SOURCE SPL, GDB VÀ KIỂM CHỨNG HỆ THỐNG"
+      }
+    ],
+    "bai21": [
+      {
+        "number": 1,
+        "title": "Vì sao Classical CAN 8 byte trở thành giới hạn?"
+      },
+      {
+        "number": 2,
+        "title": "Hai tốc độ trong một frame: tại sao lại hợp lý?"
+      },
+      {
+        "number": 3,
+        "title": "Đọc cấu trúc một CAN FD Frame thực sự"
+      },
+      {
+        "number": 4,
+        "title": "DLC vẫn bốn bit: vì sao nhận được 64 byte?"
+      },
+      {
+        "number": 5,
+        "title": "Bit Timing: làm sao chuyển tốc độ mà vẫn đọc đúng?"
+      },
+      {
+        "number": 6,
+        "title": "CRC và stuffing mới: vì sao 64 byte cần cách bảo vệ khác?"
+      },
+      {
+        "number": 7,
+        "title": "Hiệu quả thực tế và giới hạn triển khai trên Blue Pill"
+      }
+    ],
+    "bai22": [
+      {
+        "number": 1,
+        "title": "CAN FD nhanh hơn rồi, còn vấn đề gì chưa giải quyết?"
+      },
+      {
+        "number": 2,
+        "title": "Ai thực sự quyết định quyền truyền và đưa bit lên dây?"
+      },
+      {
+        "number": 3,
+        "title": "Microtick, macrotick và action point: ba khái niệm khác nhau"
+      },
+      {
+        "number": 4,
+        "title": "Communication Cycle được tổ chức ra sao?"
+      },
+      {
+        "number": 5,
+        "title": "Static Segment: tại sao phải cấp slot từ trước?"
+      },
+      {
+        "number": 6,
+        "title": "Dynamic Segment: vì sao không thể coi mọi minislot là slot cố định?"
+      },
+      {
+        "number": 7,
+        "title": "Đồng bộ clock: điều gì xảy ra nếu A và B không đếm như nhau?"
+      },
+      {
+        "number": 8,
+        "title": "Từ số RPM trong RAM đến Header, Payload và Trailer"
+      },
+      {
+        "number": 9,
+        "title": "Frame logic chưa phải tín hiệu phát trên dây"
+      },
+      {
+        "number": 10,
+        "title": "CRC-11 và CRC-24: hai phép tính bảo vệ hai miền dữ liệu"
+      },
+      {
+        "number": 11,
+        "title": "Mạng FlexRay biết bắt đầu từ đâu và xử lý lỗi thế nào?"
+      },
+      {
+        "number": 12,
+        "title": "Từ lý thuyết quay về source: đọc từng phép tính bằng GDB"
+      }
+    ],
+    "bai23": [
+      {
+        "number": 1,
+        "title": "Tại sao không viết hết FlexRay trong `main.c`?"
+      },
+      {
+        "number": 2,
+        "title": "Một API chuẩn phải hứa đúng điều gì?"
+      },
+      {
+        "number": 3,
+        "title": "`FlexRayFrame_Type`: đưa 2.400 RPM vào cấu trúc C như thế nào?"
+      },
+      {
+        "number": 4,
+        "title": "`Encode()`: từ bảy field C ra một frame 12 byte"
+      },
+      {
+        "number": 5,
+        "title": "`Decode()`: kiểm một frame sai ở bước nào?"
+      },
+      {
+        "number": 6,
+        "title": "`EncodeStaticBits()`: thêm bit để xác định ranh giới"
+      },
+      {
+        "number": 7,
+        "title": "`FlexRay_ConfigType`, trạng thái và vòng đời"
+      },
+      {
+        "number": 8,
+        "title": "Static Scheduler: một request thành snapshot như thế nào?"
+      },
+      {
+        "number": 9,
+        "title": "Dynamic Scheduler: vì sao ID6 phải chờ tới cycle 2?"
+      },
+      {
+        "number": 10,
+        "title": "Một pending request, một scheduled snapshot: lợi ích và giới hạn"
+      },
+      {
+        "number": 11,
+        "title": "TIM2 ở main.c: một scheduler, hai nguồn tạo tick"
+      },
+      {
+        "number": 12,
+        "title": "Sync monitor và cách tự chứng minh năm example"
+      }
+    ],
+    "bai24": [
+      {
+        "number": 1,
+        "title": "Từ một đèn LED đến hệ thống hai ECU"
+      },
+      {
+        "number": 2,
+        "title": "Phân tích yêu cầu và những tình huống vận hành"
+      },
+      {
+        "number": 3,
+        "title": "Thiết kế phần cứng và nguyên lý tín hiệu"
+      },
+      {
+        "number": 4,
+        "title": "Thiết kế giao tiếp CAN giữa hai ECU"
+      },
+      {
+        "number": 5,
+        "title": "Thuật toán điều khiển đèn và xử lý cảm biến"
+      },
+      {
+        "number": 6,
+        "title": "Thời gian, trạng thái mạng và khả năng phục hồi"
+      },
+      {
+        "number": 7,
+        "title": "Kiến trúc phần mềm, Config và hợp đồng API"
+      },
+      {
+        "number": 8,
+        "title": "Từ một board hoạt động đến hệ thống hoàn chỉnh"
+      },
+      {
+        "number": 9,
+        "title": "Gỡ lỗi và kiểm chứng kết quả"
+      },
+      {
+        "number": 10,
+        "title": "Báo cáo, đánh giá thiết kế và hướng phát triển"
+      }
+    ]
+  }
+}

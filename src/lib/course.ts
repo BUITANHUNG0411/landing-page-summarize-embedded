@@ -13,15 +13,15 @@ export interface RoadmapLesson {
 
 /**
  * A lesson with its chapters counted. The two counts never come from
- * `course.json`: they are counted from the lesson's own file, so a lesson
- * with no guide file is always 0 of 0 and can never claim otherwise.
+ * `course.json`: the total is the length of the lesson's syllabus entry and
+ * the done count is the number of guide files that really exist.
  */
 export interface CourseLesson extends RoadmapLesson {
   chaptersTotal: number;
   chaptersDone: number;
 }
 
-/** Counted from the lessons collection: `{ bai02: { total: 6, done: 4 } }`. */
+/** Counted from the syllabus and the chapter files: `{ bai02: { total: 11, done: 2 } }`. */
 export interface ChapterCount {
   total: number;
   done: number;
@@ -78,8 +78,9 @@ export interface Coverage {
   /** 0 to 1, over the lessons. */
   ratio: number;
   /**
-   * Chapters, counted only from guide files that really exist. Both are 0
-   * until the first file arrives, and the interface then shows no number
+   * Chapters: the total from the syllabus, the done count only from guide
+   * files that really exist. With no syllabus at all both are 0, and the
+   * interface then shows no number
    * rather than a made-up one.
    */
   chaptersDone: number;

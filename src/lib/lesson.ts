@@ -1,6 +1,6 @@
 /**
- * Lesson-page behaviour: the copy buttons, and the reveal of each chapter as
- * it scrolls into view. Delegated from the document so it keeps working after
+ * Lesson-page behaviour: the copy buttons, and the reveal of blocks as
+ * they scroll into view. Delegated from the document so it keeps working after
  * a view transition replaces the page.
  */
 import { animate, inView } from "motion";
@@ -48,16 +48,24 @@ function setUpReveals(): void {
   });
 }
 
-/** Copy the command of a terminal block, and say so for a moment. */
+/**
+ * Copy a command or a code block, and say so for a moment. A `data-copy`
+ * button carries its text; a `data-copy-code` button copies the code block
+ * it sits in.
+ */
 document.addEventListener("click", async (event) => {
   const target = event.target;
   if (!(target instanceof Element)) return;
-  const button = target.closest<HTMLButtonElement>("[data-copy]");
+  const button = target.closest<HTMLButtonElement>("[data-copy], [data-copy-code]");
   if (!button) return;
 
+  const text =
+    button.dataset.copy ??
+    button.closest(".code-block")?.querySelector("pre")?.textContent ??
+    "";
   const label = button.querySelector<HTMLElement>("[data-copy-text]");
   try {
-    await navigator.clipboard.writeText(button.dataset.copy ?? "");
+    await navigator.clipboard.writeText(text);
     if (!label) return;
     label.textContent = button.dataset.copiedLabel ?? "";
     window.setTimeout(() => {

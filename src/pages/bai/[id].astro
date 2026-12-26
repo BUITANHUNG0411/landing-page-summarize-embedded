@@ -5,7 +5,6 @@ import { getCollection } from "astro:content";
 import SampleBanner from "@/components/landing/SampleBanner.astro";
 import SiteFooter from "@/components/landing/SiteFooter.astro";
 import SiteHeader from "@/components/landing/SiteHeader.astro";
-import Chapter from "@/components/lesson/Chapter.astro";
 import ChapterNav from "@/components/lesson/ChapterNav.astro";
 import EmptyState from "@/components/lesson/EmptyState.astro";
 import LessonHeader from "@/components/lesson/LessonHeader.astro";
@@ -13,12 +12,13 @@ import LessonNav from "@/components/lesson/LessonNav.astro";
 import MemoryMap from "@/components/widgets/MemoryMap.astro";
 import { PipelineDiagram } from "@/components/widgets/PipelineDiagram";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { loadCourse } from "@/lib/course-data";
+import { loadChapters, loadCourse } from "@/lib/course-data";
 
 export const getStaticPaths = (async () => {
   const course = await loadCourse();
   const lessons = course.lessons;
   const written = await getCollection("lessons");
+  const chapters = await loadChapters();
 
   return lessons.map((lesson, index) => ({
     params: { id: lesson.id },
@@ -27,6 +27,7 @@ export const getStaticPaths = (async () => {
       previous: lessons[index - 1],
       next: lessons[index + 1],
       content: written.find((entry) => entry.id === lesson.id)?.data,
+      chapters: chapters[lesson.id] ?? [],
       sample: course.sample,
       courseSource: course.source,
       updated: course.updated,
@@ -34,10 +35,9 @@ export const getStaticPaths = (async () => {
   }));
 }) satisfies GetStaticPaths;
 
-const { lesson, previous, next, content, sample, courseSource, updated } =
+const { lesson, previous, next, content, chapters, sample, courseSource, updated } =
   Astro.props;
 
-const chapters = content?.chapters ?? [];
 const widgets = content?.widgets ?? [];
 const pipeline = content?.pipeline ?? [];
 const facts = content?.facts ?? {};
@@ -59,48 +59,33 @@ const description = content?.tagline
         source={source}
       />
 
-      <div
-        class:list={[
-          "mt-10 gap-10",
-          chapters.length > 0 && "lg:grid lg:grid-cols-[16rem_1fr] lg:items-start",
-        ]}
-      >
+      <div class="mt-10 flex max-w-3xl flex-col gap-16">
         {
-          chapters.length > 0 && (
-            <div class="mb-10 lg:sticky lg:top-24 lg:mb-0">
-              <ChapterNav chapters={chapters} />
+          widgets.includes("pipeline") && pipeline.length > 0 && (
+            <div data-reveal>
+              <PipelineDiagram stages={pipeline} client:visible />
             </div>
           )
         }
+        {
+          widgets.includes("memory-map") && (
+            <div data-reveal>
+              <MemoryMap facts={facts} />
+            </div>
+          )
+        }
+        {
+          chapters.length === 0 ? (
+            <EmptyState
+              title="Bài này chưa có hướng dẫn"
+              body="Chưa có chương nào của bài này được viết. Xem lộ trình ở trang chủ để biết bài này nằm ở đâu trong 24 bài."
+            />
+          ) : (
+            <ChapterNav lessonId={lesson.id} chapters={chapters} />
+          )
+        }
 
-        <div class="flex min-w-0 flex-col gap-16">
-          {
-            widgets.includes("pipeline") && pipeline.length > 0 && (
-              <div data-reveal>
-                <PipelineDiagram stages={pipeline} client:visible />
-              </div>
-            )
-          }
-          {
-            widgets.includes("memory-map") && (
-              <div data-reveal>
-                <MemoryMap facts={facts} />
-              </div>
-            )
-          }
-          {
-            chapters.length === 0 ? (
-              <EmptyState
-                title="Bài này chưa có hướng dẫn"
-                body="Chưa có chương nào của bài này được viết. Xem lộ trình ở trang chủ để biết bài này nằm ở đâu trong 24 bài."
-              />
-            ) : (
-              chapters.map((chapter) => <Chapter chapter={chapter} />)
-            )
-          }
-
-          <LessonNav previous={previous} next={next} />
-        </div>
+        <LessonNav previous={previous} next={next} />
       </div>
     </div>
   </main>

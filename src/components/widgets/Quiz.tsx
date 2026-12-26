@@ -1,41 +1,51 @@
 import { Check, RotateCcw, X } from "lucide-react";
-import { useState } from "react";
-
-import { duration, ease } from "@/lib/motion";
-import { useMotionEnabled } from "@/lib/use-prefs";
-import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 
 export interface QuizItem {
+  /** The question, word for word from the guide (inline HTML). */
   question: string;
-  options: string[];
-  answer: number;
-  explain: string;
+  /** The guide's "Đáp án", word for word (inline HTML). */
+  answer: string;
 }
 
 interface Props {
   items: QuizItem[];
 }
 
-const LETTER = "ABCDEFGH";
+type Mark = "right" | "wrong";
 
-/** "Tự kiểm tra": pick an answer, see straight away whether it was right. */
+/**
+ * "Tự kiểm tra": think of an answer, open the guide's answer, then mark
+ * yourself. The guide gives only the question and the answer, so the quiz
+ * offers no made-up choices. The answer sits in a native <details>, so it
+ * opens before any JavaScript has loaded; the marking buttons only appear
+ * once the island is live.
+ */
 export function Quiz({ items }: Props) {
-  const enabled = useMotionEnabled();
-  const [chosen, setChosen] = useState<Record<number, number>>({});
+  const [live, setLive] = useState(false);
+  const [marks, setMarks] = useState<Record<number, Mark>>({});
+  const answers = useRef<(HTMLDetailsElement | null)[]>([]);
 
-  const answered = Object.keys(chosen).length;
-  const correct = items.filter(
-    (item, index) => chosen[index] === item.answer,
-  ).length;
+  useEffect(() => setLive(true), []);
+
+  const marked = Object.keys(marks).length;
+  const right = Object.values(marks).filter((mark) => mark === "right").length;
+
+  function reset() {
+    setMarks({});
+    answers.current.forEach((element) => {
+      if (element) element.open = false;
+    });
+  }
+
+  const markClass =
+    "inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-caption transition-colors duration-(--duration-instant) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
   return (
     <div className="flex flex-col gap-4">
       <ol className="flex flex-col gap-4">
         {items.map((item, index) => {
-          const pick = chosen[index];
-          const done = pick !== undefined;
-          const right = pick === item.answer;
-
+          const mark = marks[index];
           return (
             <li
               key={item.question}
@@ -45,113 +55,92 @@ export function Quiz({ items }: Props) {
                 <span className="font-mono text-muted-foreground">
                   {index + 1}.
                 </span>{" "}
-                {item.question}
+                <span
+                  className="guide-inline"
+                  dangerouslySetInnerHTML={{ __html: item.question }}
+                />
               </p>
 
-              <ul className="mt-3 flex flex-col gap-1.5">
-                {item.options.map((option, optionIndex) => {
-                  const isAnswer = optionIndex === item.answer;
-                  const isPick = optionIndex === pick;
-                  const tone = !done
-                    ? "border-border hover:border-primary/50 hover:bg-accent"
-                    : isAnswer
-                      ? "border-status-done/50 bg-status-done/12"
-                      : isPick
-                        ? "border-danger/50 bg-danger/12"
-                        : "border-border opacity-70";
-
-                  return (
-                    <li key={option}>
-                      <button
-                        type="button"
-                        disabled={done}
-                        aria-pressed={isPick}
-                        onClick={() =>
-                          setChosen({ ...chosen, [index]: optionIndex })
-                        }
-                        className={`flex w-full items-start gap-2 rounded-sm border px-3 py-2 text-left text-caption transition-colors duration-(--duration-instant) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-default ${tone}`}
-                      >
-                        <span className="font-mono text-muted-foreground">
-                          {LETTER[optionIndex]}.
-                        </span>
-                        <span className="flex-1">{option}</span>
-                        {done && isAnswer && (
-                          <Check
-                            aria-hidden="true"
-                            className="mt-0.5 size-4 shrink-0 text-status-done"
-                          />
-                        )}
-                        {done && isPick && !isAnswer && (
-                          <X
-                            aria-hidden="true"
-                            className="mt-0.5 size-4 shrink-0 text-danger"
-                          />
-                        )}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-
-              {done && (
-                <motion.p
-                  className="mt-3 border-t border-border pt-3 text-caption"
-                  initial={enabled ? { opacity: 0 } : false}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: duration.fast, ease: ease.out }}
-                >
-                  <span
-                    className={
-                      right
-                        ? "font-medium text-status-done"
-                        : "font-medium text-danger"
-                    }
-                  >
-                    {right ? "Đúng. " : "Chưa đúng. "}
+              <details
+                ref={(element) => {
+                  answers.current[index] = element;
+                }}
+                className="group mt-3 border-t border-border pt-3"
+              >
+                <summary className="cursor-pointer rounded-sm text-caption text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                  <span className="group-open:hidden">
+                    Nghĩ ra câu trả lời rồi bấm để xem đáp án
                   </span>
-                  {item.explain}
-                </motion.p>
-              )}
+                  <span className="hidden group-open:inline">Ẩn đáp án</span>
+                </summary>
+                <p className="mt-2">
+                  <span className="font-medium text-primary">Đáp án:</span>{" "}
+                  <span
+                    className="guide-inline"
+                    dangerouslySetInnerHTML={{ __html: item.answer }}
+                  />
+                </p>
 
-              {/* Always in the page, so the explanation is never out of reach
-                  for someone without JavaScript. */}
-              {!done && (
-                <details className="mt-3 border-t border-border pt-3">
-                  <summary className="cursor-pointer rounded-sm text-caption text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-                    Xem đáp án mà không trả lời
-                  </summary>
-                  <p className="mt-2 text-caption">
-                    <span className="font-medium text-primary">
-                      {LETTER[item.answer]}.
-                    </span>{" "}
-                    {item.explain}
-                  </p>
-                </details>
-              )}
+                {live && (
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <span className="text-caption text-muted-foreground">
+                      Bạn trả lời:
+                    </span>
+                    <button
+                      type="button"
+                      aria-pressed={mark === "right"}
+                      onClick={() => setMarks({ ...marks, [index]: "right" })}
+                      className={`${markClass} ${
+                        mark === "right"
+                          ? "border-status-done/50 bg-status-done/12 text-status-done"
+                          : "border-border text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                      }`}
+                    >
+                      <Check aria-hidden="true" className="size-3.5" />
+                      Đúng
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={mark === "wrong"}
+                      onClick={() => setMarks({ ...marks, [index]: "wrong" })}
+                      className={`${markClass} ${
+                        mark === "wrong"
+                          ? "border-danger/50 bg-danger/12 text-danger"
+                          : "border-border text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                      }`}
+                    >
+                      <X aria-hidden="true" className="size-3.5" />
+                      Chưa đúng
+                    </button>
+                  </div>
+                )}
+              </details>
             </li>
           );
         })}
       </ol>
 
-      {answered > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 px-4 py-3">
-          <p className="text-caption">
-            Đúng{" "}
-            <span className="font-medium text-primary tabular-nums">
-              {correct}/{answered}
-            </span>{" "}
-            câu đã trả lời.
-          </p>
-          <button
-            type="button"
-            onClick={() => setChosen({})}
-            className="inline-flex items-center gap-1.5 rounded-sm border border-border px-2.5 py-1 text-caption text-muted-foreground transition-colors duration-(--duration-instant) hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            <RotateCcw aria-hidden="true" className="size-3.5" />
-            Làm lại
-          </button>
-        </div>
-      )}
+      <div aria-live="polite">
+        {marked > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 px-4 py-3">
+            <p className="text-caption">
+              Bạn tự chấm đúng{" "}
+              <span className="font-medium text-primary tabular-nums">
+                {right}/{marked}
+              </span>{" "}
+              câu đã chấm, trên tổng {items.length} câu.
+            </p>
+            <button
+              type="button"
+              onClick={reset}
+              className="inline-flex items-center gap-1.5 rounded-sm border border-border px-2.5 py-1 text-caption text-muted-foreground transition-colors duration-(--duration-instant) hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              <RotateCcw aria-hidden="true" className="size-3.5" />
+              Làm lại
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

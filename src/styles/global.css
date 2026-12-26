@@ -282,4 +282,131 @@
   .prose-measure {
     max-width: 68ch;
   }
+
+  /* A chapter page: the guide file's own Markdown, shown as written. Only
+     its look is set here; nothing is added to or taken from the text. */
+  .chapter-prose {
+    line-height: 1.75;
+  }
+
+  .chapter-prose > * + * {
+    @apply mt-4;
+  }
+
+  .chapter-prose h1 {
+    @apply text-h1 font-bold text-balance;
+  }
+
+  .chapter-prose h2 {
+    @apply mt-14 scroll-mt-24 border-t border-border pt-8 text-h2 font-bold text-balance;
+  }
+
+  .chapter-prose h3 {
+    @apply mt-10 scroll-mt-24 text-h3 font-medium text-balance;
+  }
+
+  .chapter-prose > :first-child {
+    @apply mt-0;
+  }
+
+  /* A Markdown part that follows the flip cards or the quiz opens with its
+     own heading: it keeps its rule, a little closer to what is above. */
+  .chapter-prose > h2:first-child {
+    @apply mt-8;
+  }
+
+  .chapter-prose h2 + *,
+  .chapter-prose h3 + * {
+    @apply mt-3;
+  }
+
+  .chapter-prose ul {
+    @apply list-disc pl-6;
+  }
+
+  .chapter-prose ol {
+    @apply list-decimal pl-6;
+  }
+
+  .chapter-prose li + li {
+    @apply mt-1.5;
+  }
+
+  .chapter-prose li::marker {
+    color: var(--muted-foreground);
+  }
+
+  .chapter-prose strong {
+    @apply font-semibold text-foreground;
+  }
+
+  .chapter-prose a {
+    @apply rounded-sm text-primary underline underline-offset-4;
+  }
+
+  .chapter-prose blockquote {
+    @apply rounded-lg border border-l-4 border-border border-l-primary bg-card px-5 py-4 text-muted-foreground shadow-low;
+  }
+
+  /* Inline code, in the prose and in the flip cards and quiz. */
+  .chapter-prose :not(pre) > code,
+  .guide-inline code {
+    @apply rounded-sm border border-border bg-muted px-1.5 py-0.5 font-mono;
+    font-size: 0.875em;
+  }
+
+  .chapter-prose .table-wrap {
+    @apply overflow-x-auto rounded-lg border border-border bg-card shadow-low;
+  }
+
+  .chapter-prose table {
+    @apply w-full border-collapse text-caption;
+  }
+
+  .chapter-prose th {
+    @apply bg-muted text-left font-semibold;
+  }
+
+  .chapter-prose th,
+  .chapter-prose td {
+    @apply border-b border-border px-3 py-2 align-top;
+  }
+
+  .chapter-prose tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .chapter-prose .code-block {
+    @apply overflow-hidden rounded-lg border border-border bg-card shadow-low;
+  }
+
+  .chapter-prose .code-block-bar {
+    @apply flex items-center justify-between gap-2 border-b border-border bg-muted/40 px-4 py-1.5;
+  }
+
+  .chapter-prose .code-block-lang {
+    @apply font-mono text-caption text-muted-foreground;
+  }
+
+  .chapter-prose .code-block-copy {
+    @apply inline-flex items-center gap-1.5 rounded-sm border border-border px-2 py-0.5 text-caption text-muted-foreground transition-colors duration-(--duration-instant) hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+  }
+
+  .chapter-prose pre {
+    @apply overflow-x-auto px-4 py-3 text-caption;
+    line-height: 1.6;
+  }
+
+  /* "Kết quả mong đợi" and "Tự kiểm tra" inside a step. */
+  .chapter-prose .callout {
+    @apply rounded-lg border border-l-4 px-4 py-3;
+  }
+
+  .chapter-prose .callout-expected {
+    @apply border-primary/30 border-l-primary bg-primary/8;
+  }
+
+  .chapter-prose .callout-check {
+    @apply border-warm/30 border-l-warm bg-warm/8;
+  }
 }

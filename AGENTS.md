@@ -37,6 +37,7 @@ The `/` commands (in both OpenCode and Claude Code) only point at files in `docs
 ## 3. Hard rules (never break these)
 
 - Never invent figures, output, memory addresses or study results. If something is missing, show "Chưa học".
+- Chapter content is taken word for word from my guide file (`BaiXX_ChapYY_Huong_dan.md`): never rewrite, summarize, merge or change its commands. Only the flip cards ("Lỗi hiểu thường gặp") and the quiz ("Tự kiểm tra") are lifted out, and they use the file's exact wording. Spelling is corrected only when I agree. See `docs/05-CONTENT.md`.
 - Never deploy, publish or create accounts. Push only when I write the word "push" in my message (see `docs/07-GIT.md`).
 - **Inside the project directory the agent decides for itself and does not ask**: npm packages from the list in `docs/04-TECH.md`, the browsers Playwright downloads, build output, temporary files it made.
 - Never read or change anything outside the project directory without asking.

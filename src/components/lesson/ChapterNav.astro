@@ -1,32 +1,59 @@
 ---
-import { Check, CircleDashed } from "lucide-react";
+import { ArrowRight, Check, CircleDashed } from "lucide-react";
+
+import { chapterLabel, type LessonChapter } from "@/lib/course-data";
+import { statusLabel } from "@/lib/strings";
 
 interface Props {
-  chapters: { id: string; title: string; status: "done" | "todo" }[];
+  lessonId: string;
+  chapters: LessonChapter[];
 }
 
-const { chapters } = Astro.props;
+const { lessonId, chapters } = Astro.props;
 ---
 
-<nav aria-label="Các chương trong bài" class="flex flex-col gap-3">
-  <p class="text-caption font-medium text-muted-foreground">Các chương</p>
-  <ol class="flex flex-col gap-1">
+{/* The lesson's table of contents: every chapter the course has, by its
+    number and name, each one a link to its own page. */}
+<nav aria-labelledby="muc-luc-chuong" class="flex flex-col gap-4">
+  <h2 id="muc-luc-chuong" class="text-h2 font-bold">Mục lục chương</h2>
+  <ol class="flex flex-col gap-2" data-stagger-group>
     {
       chapters.map((chapter) => (
         <li>
           <a
-            href={`#${chapter.id}`}
-            class="flex items-start gap-2 rounded-sm px-2 py-1.5 text-caption transition-colors duration-(--duration-instant) hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            href={`/bai/${lessonId}/${chapter.slug}`}
+            class:list={[
+              "group flex items-center gap-3 rounded-lg border p-4 transition-colors duration-(--duration-instant) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+              chapter.entry
+                ? "border-border bg-card shadow-low hover:border-primary/40"
+                : "border-dashed border-border bg-muted/30 hover:bg-muted/60",
+            ]}
           >
-            {chapter.status === "done" ? (
-              <Check aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-status-done" />
+            {chapter.entry ? (
+              <Check aria-hidden="true" className="size-4 shrink-0 text-status-done" />
             ) : (
-              <CircleDashed aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-status-todo" />
+              <CircleDashed aria-hidden="true" className="size-4 shrink-0 text-status-todo" />
             )}
-            <span class="font-mono text-muted-foreground">{chapter.id}</span>
-            <span class={chapter.status === "done" ? "" : "text-muted-foreground"}>
-              {chapter.title}
+            <span class="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+              <span class="shrink-0 font-mono text-caption text-muted-foreground">
+                {chapterLabel(chapter.number)}
+              </span>
+              <span class:list={["font-medium", !chapter.entry && "text-muted-foreground"]}>
+                {chapter.title}
+              </span>
             </span>
+            <span
+              class:list={[
+                "hidden shrink-0 text-caption sm:inline",
+                chapter.entry ? "text-status-done" : "text-status-todo",
+              ]}
+            >
+              {chapter.entry ? statusLabel.done : statusLabel.todo}
+            </span>
+            <ArrowRight
+              aria-hidden="true"
+              className="size-4 shrink-0 text-muted-foreground transition-transform duration-(--duration-instant) group-hover:translate-x-0.5 motion-off:transition-none"
+            />
           </a>
         </li>
       ))

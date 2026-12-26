@@ -3,11 +3,19 @@
 The agent writes an entry after every `/update-lesson`, newest at the top.
 
 <!-- Template:
-## 2026-12-25 – Bài 02
-- Done: 1.1, 1.2, 1.3, 1.4, 1.5. In progress: 2.1.
-- Added: 12 takeaway cards, 7 misconception cards, 5 real outputs, 10 quiz questions.
-- Needs review: (quote any statement suspected of being technically wrong)
+## 2026-12-27 – Bài 02
+- Guide written: Chương 03 "…" (new) / Chương 01 (replaced by a new version). Lesson now 3 / 11.
+- Interactive parts: 6 flip cards, 5 quiz questions.
+- Sanitized: (what was removed or shortened, or "nothing")
+- Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
+
+## 2026-12-26 – Bài 02, re-imported word for word
+- Chapters are now shown word for word from the guide files: `src/content/chapters/bai02/chuong-01.md` and `chuong-02.md` are byte-for-byte copies of `Bai02_Chap01_Huong_dan.md` and `Bai02_Chap02_Huong_dan.md` (nothing needed sanitizing; the `cd ~/Github_Project/…` command was kept as written, by decision).
+- Chapters are numbered as the course numbers them: Bài 02 has Chương 01–11 (from `syllabus.json`), so the lesson now reads 2 / 11. The former "2.3" entry named after the "Đọc tiếp" line is gone.
+- Interactive parts: Chương 01 has 7 flip cards and 5 quiz questions; Chương 02 has 8 flip cards and 5 quiz questions.
+- Removed: everything the agent had written itself in the previous import (rewritten prose, the wrong quiz options, the question heading on each mistake card, the tightened short-circuit line).
+- Needs review: nothing found technically wrong, no spelling mistakes found. One loose wording you may want to tighten in your own file: Chương 02, Bước 4: "&& có short-circuit: DataOk khác 1 thì không cần đọc BssOk." — with short-circuit evaluation BssOk is not read at all, not just "not needed".
 
 ## 2026-12-26 – Bài 02
 - Guide written: 2.1 "Chuẩn bị Terminal và thư mục", 2.2 "Đọc source trước khi build". Added as not yet written: 2.3 "Kiểm chứng header và macro sau preprocess" (name taken from the "Đọc tiếp" line of 2.2). Lesson now 2 of 3 chapters.
