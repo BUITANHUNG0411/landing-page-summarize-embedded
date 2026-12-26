@@ -46,6 +46,7 @@ A new pattern goes into this table first (with its justification), and only then
 - 60 fps on a mainstream laptop and a mid-range phone. Do no heavy work in `scroll` handlers; use Motion's `useScroll` / `useInView`, or `IntersectionObserver`.
 - Never shift the layout: reserve space for every element that will appear.
 - Never leave `will-change` on permanently.
+- Flip and other two-faced 3D cards: every face carries `backface-visibility: hidden` **and its own 3D transform** — the back face `rotateY(180deg)`, the front face `rotateY(0deg)` even though it looks like a no-op. Firefox only hides the back of a face that has a transform of its own; without it the front face shows through mirrored after the flip (this happened to `CommonMistakeCard` on 2026-12-26).
 - 3D scenes: `dpr` capped at 2, rendering stopped when off-screen or when the tab is hidden, `frameloop="demand"` while at rest, simple models, few lights.
 
 ## 4. Behaviour rules
