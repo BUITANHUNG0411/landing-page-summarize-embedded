@@ -129,3 +129,6 @@ The rules live in `AGENTS.md` and `docs/`; `CLAUDE.md` only imports `AGENTS.md`;
 
 ## 2026-12-25 – The agent may commit locally but never push
 Every task that is finished and has passed the checks becomes a commit, so I have an undo button. Pushing is mine to do.
+
+## 2026-12-26 – Guide files are named per chapter
+The first real guide files arrived as `Bai02_Chap01_Huong_dan.md` and `Bai02_Chap02_Huong_dan.md`: one file per chapter, with the lesson and the chapter both in the name. `docs/05-CONTENT.md` section 2 and the `/update-lesson` workflow now take `BaiXX_ChapYY_Huong_dan.md` as the main form (`YY` = chapter `X.Y`) and still accept the older `ChapXX_Huong_dan.md`. When a guide's "Đọc tiếp" names a chapter that has no file yet, that chapter is added as `todo` with the name the guide gives it, so a lesson with two written chapters is shown as part written, not complete. Decided by the agent from the file names.

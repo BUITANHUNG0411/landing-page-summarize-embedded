@@ -67,9 +67,11 @@ Dropped on 2026-12-25: the 2.5D SVG hero is what gets built, and no 3D version i
 **I approve by:** the quiz scoring correctly, the diagram reading clearly on a phone, and no invented figures anywhere.
 
 ## M6 – Import real content
-- [ ] Drop the first `ChapXX_Huong_dan.md` into `inbox/` and run `/update-lesson`
+- [x] Drop the first guide file into `inbox/` and run `/update-lesson` (Bài 02, chapters 2.1 and 2.2, on 2026-12-26)
 - [ ] Re-read the chapter and correct any wrong statements
-- [ ] Set `sample` to `false` in `course.json` once no placeholder is left
+- [x] Set `sample` to `false` in `course.json` once no placeholder is left
+
+- [ ] Proposed: a code-excerpt block inside a step, so short C excerpts and tables from the guide can be shown as code instead of prose (needs your OK)
 
 **I approve by:** the lesson page showing exactly what the guide file says, with nothing invented, and the sample banner gone.
 

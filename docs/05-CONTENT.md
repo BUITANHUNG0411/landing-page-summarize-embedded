@@ -9,7 +9,7 @@
 
 ## 2. What `inbox/` accepts
 
-Only files named `ChapXX_Huong_dan.md`, where `XX` is the lesson number, `01` to `24`. Everything else in `inbox/` — including any `Nhat_ky_hoc` file — is **ignored and never read**: a study diary is not what this site publishes.
+Only files named `BaiXX_ChapYY_Huong_dan.md`, where `XX` is the lesson number (`01` to `24`) and `YY` the chapter number inside that lesson (`01` becomes chapter id `X.1`). The older form `ChapXX_Huong_dan.md` (`XX` = lesson, chapters taken from its `## Chương` headings) is still accepted. Everything else in `inbox/` — including any `Nhat_ky_hoc` file — is **ignored and never read**: a study diary is not what this site publishes.
 
 Each file follows this template, in this order:
 
@@ -29,7 +29,7 @@ Each file follows this template, in this order:
 ## Chương 2.2 — ...
 ```
 
-A file may hold one chapter or several. If it has no `## Chương` headings at all and only the eight blocks, it becomes a single chapter of that lesson. Read for meaning, not for exact heading text: wording may drift.
+A file may hold one chapter or several. If it has no `## Chương` headings at all and only the eight blocks, it becomes a single chapter of that lesson. A `BaiXX_ChapYY` file holds one chapter; its heading may be a top-level `# Chương YY – …`. Read for meaning, not for exact heading text: wording may drift.
 
 ## 3. Schema
 
