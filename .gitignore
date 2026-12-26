@@ -17,3 +17,6 @@ inbox/*
 !inbox/processed/
 inbox/processed/*
 !inbox/processed/.gitkeep
+
+# Wrangler local state (from `wrangler deploy --dry-run`)
+.wrangler/

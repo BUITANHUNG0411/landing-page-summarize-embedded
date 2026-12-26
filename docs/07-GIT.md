@@ -7,7 +7,7 @@ I am not fluent in code, so git is my "undo button". Every finished task that ha
 - The agent **may** make local commits after every task that has passed `06-QA.md`.
 - The agent pushes **only when I write the word "push" in my message**. Without that word it never pushes, however finished the work is; after a milestone it may remind me to push.
 - The agent **never** force-pushes, adds or changes a remote, or deletes a branch on GitHub. It may not run `git reset --hard` or rewrite history without asking.
-- Deploying and publishing are still never the agent's to do (see `AGENTS.md` section 3). Pushing to the backup repo is not deploying.
+- Deploying and publishing are still never the agent's to do (see `AGENTS.md` section 3). **But a push to `main` now republishes the public site** through Cloudflare Workers (`docs/04-TECH.md` section 9), so the word "push" is also my approval to publish. Before pushing, `npm run build` must pass.
 - Never commit: `node_modules/`, `dist/`, `.astro/`, `screenshots/`, `_to_delete/`, `.env`, or any file over 5 MB.
 - Work on `main` for small tasks. For a large or experimental task (e.g. trying 3D, changing the style direction), create a `try/<short-name>` branch and only merge into `main` once it is finished and I have approved it.
 

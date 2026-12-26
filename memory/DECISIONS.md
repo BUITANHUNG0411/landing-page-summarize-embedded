@@ -135,3 +135,6 @@ The first real guide files arrived as `Bai02_Chap01_Huong_dan.md` and `Bai02_Cha
 
 ## 2026-12-26 – Flip cards: every face needs its own 3D transform
 In Firefox, `backface-visibility: hidden` only hides a face that has a 3D transform of its own. The front face of `CommonMistakeCard` had none, so after the flip its text showed through mirrored over the back face (Chromium was fine). The front face now carries `rotateY(0deg)`. Any future flip or 3D card must give every face an explicit transform, and be checked in Firefox, not only Chromium.
+
+## 2026-12-26 – The site is deployed by Cloudflare Workers, on every push to main
+The site is served as static assets by Cloudflare Workers, connected to the GitHub repo through Workers Builds: every push to `main` runs `npm run build`, then `npx wrangler deploy`, and the public site updates by itself. The first build failed at `wrangler deploy` because the repo had no Wrangler configuration; `wrangler.jsonc` now names the Worker and serves `./dist` with `not_found_handling: "404-page"`. Checked against the current Cloudflare docs and with `npx wrangler deploy --dry-run` (Wrangler 4.177.0: 91 files read, no config warnings). Since a push now publishes, `docs/07-GIT.md` says so: the word "push" is also the approval to publish. My decision; the configuration was given by me.

@@ -104,3 +104,13 @@ Both tools are configured so I do not have to approve each command: `opencode.js
 - **Deleting**: files I own move to `_to_delete/` and the agent tells me (`AGENTS.md` section 3). `rm` is only for build output and temporary files the agent created itself; the tool asks before any `rm` anyway.
 - **Always asked**: `rm`, `sudo`, `dnf`, `git push`, `git reset --hard`, `git clean`. **Always refused**: `dd`, `mkfs`, and reading `.env` files.
 - OpenCode applies the **last matching rule**, so in `opencode.json` the broad `*` rules come first and the specific exceptions last. Claude Code resolves by strength instead: `deny` beats `ask`, and `ask` beats `allow`. The two files therefore look different on purpose while meaning the same thing.
+
+## 9. Deploy
+
+The site is deployed by **Cloudflare Workers** (static assets only, no Worker script), connected to the GitHub repo through Workers Builds. **Every push to `main` rebuilds and republishes the site by itself**: Cloudflare runs `npm run build`, then `npx wrangler deploy`.
+
+- The configuration is `wrangler.jsonc` at the repo root: the Worker `name`, a `compatibility_date`, and `assets` pointing at `./dist` with `not_found_handling: "404-page"`, so an unknown URL gets `dist/404.html` with a 404 status. No `main` key: an assets-only Worker does not need one.
+- Default `html_handling` (`auto-trailing-slash`): `/bai/bai02` redirects to `/bai/bai02/`, which serves `dist/bai/bai02/index.html`.
+- Wrangler is **not** a project dependency; Cloudflare's build fetches it with `npx`. To check the configuration locally without deploying: `npm run build && npx wrangler deploy --dry-run`. Its local state folder `.wrangler/` is git-ignored.
+- Because a push to `main` publishes the site, the push rule in `docs/07-GIT.md` is also the deploy rule. The agent never runs `wrangler deploy` itself (without `--dry-run`) and never touches the Cloudflare account.
+

@@ -8,6 +8,10 @@ M1 (design system), M1b (the guide direction), M2 (landing page), M3
 (motion), M4 (lesson pages) and M5 (teaching widgets) are finished and
 committed. M3b was dropped on purpose. Everything up to M5 was pushed to GitHub on 2026-12-26.
 
+**The site is live.** Cloudflare Workers serves it and republishes it on
+every push to `main` (`wrangler.jsonc`, `docs/04-TECH.md` section 9). A push
+is therefore also a publish.
+
 The site has a landing page, 24 lesson pages, a styleguide and a 404 page.
 
 **The first real content is in.** Bài 02 has chapters 2.1 "Chuẩn bị
