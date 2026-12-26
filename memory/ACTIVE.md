@@ -1,12 +1,12 @@
 # ACTIVE – Where the project stands
 
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 ## Done
 
 M1 (design system), M1b (the guide direction), M2 (landing page), M3
 (motion), M4 (lesson pages) and M5 (teaching widgets) are finished and
-committed locally. M3b was dropped on purpose. Nothing has been pushed.
+committed. M3b was dropped on purpose. Everything up to M5 was pushed to GitHub on 2026-12-26.
 
 The site has a landing page, 24 lesson pages, a styleguide and a 404 page.
 
@@ -57,7 +57,8 @@ question, and click a block of the build chain.
   counted chương once real chapters exist.
 - `npm run build` prints two warnings about the empty `lessons`
   collection. That is correct for now and goes away with the first file.
-- `_to_delete/` holds the three sample lesson files. Delete them whenever
+- `_to_delete/` holds the three sample lesson files (no longer tracked by
+  git; they slipped into one commit and stay in its history). Delete them whenever
   you like; nothing reads them.
 - The small shadcn button sizes may still feel cramped; say the word and
   they go up a step.
