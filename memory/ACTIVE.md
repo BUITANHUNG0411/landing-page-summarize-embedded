@@ -27,8 +27,8 @@ thường gặp" (flip cards) and "Tự kiểm tra" (self-marked quiz) are lifte
 out. `npm run qa` now includes `npm run verbatim`, which fails if a chapter
 page drops a word or a code character of its file.
 
-The screenshots of Chương 02 at 1440 px and 360 px were sent for approval.
-**Nothing is pushed yet** (a push publishes the site).
+Pushed to GitHub on 2026-12-26 (commit a5478c1), which also publishes the
+site through Cloudflare Workers.
 
 ## What to look at in the browser
 
@@ -64,7 +64,6 @@ mark yourself, and press "Chép" on a code block.
 
 ## Open
 
-- Waiting for your approval of the Chương 02 screenshots, then "push".
 - `scripts/` is a new top-level directory (it holds `build-syllabus.mjs`); `docs/04-TECH.md` lists it, but you have not approved it yet.
 - Text diagrams: arrows and box-drawing characters come from a fallback font (proposed fix in `memory/PLAN.md`, M6). The `┐` in the Chương 02 diagram sits one column right of `┼`; that is how the guide file has it.
 - Chương 02, Bước 4: "DataOk khác 1 thì không cần đọc BssOk" could be tightened in your own file (BssOk is not read at all). Shown as written.
@@ -82,6 +81,5 @@ mark yourself, and press "Chép" on a code block.
 
 ## Next
 
-Look at the Chương 02 screenshots and the page itself; say "push" when it is
-right. Then drop `Bai02_Chap03_Huong_dan.md` into `inbox/` and run
+Drop `Bai02_Chap03_Huong_dan.md` into `inbox/` and run
 `/update-lesson`, or say yes to the code-font fix first.
