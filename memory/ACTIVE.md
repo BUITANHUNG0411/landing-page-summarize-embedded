@@ -10,11 +10,15 @@ committed. M3b was dropped on purpose. Everything up to M5 was pushed to GitHub 
 
 The site has a landing page, 24 lesson pages, a styleguide and a 404 page.
 
-**There is no content yet, and the site says so.** The sample chapters were
-removed on purpose: all 24 lessons show "Bài này chưa có hướng dẫn", the
-landing ring reads 0 / 24, and no tick or "Đã có hướng dẫn" appears
-anywhere. Sample material exists only on `/styleguide`, to check the
-components. The three sample lesson files are in `_to_delete/`.
+**The first real content is in.** Bài 02 has chapters 2.1 "Chuẩn bị
+Terminal và thư mục" and 2.2 "Đọc source trước khi build" written, plus 2.3
+"Kiểm chứng header và macro sau preprocess" listed as not yet written (its
+name comes from the "Đọc tiếp" line of 2.2). The lesson reads 2 / 3 and is
+shown as part written. The other 23 lessons still show "Bài này chưa có
+hướng dẫn". Sample material exists only on `/styleguide`.
+
+Guide files now arrive one per chapter as `BaiXX_ChapYY_Huong_dan.md`;
+`docs/05-CONTENT.md` section 2 and the workflow were updated for that.
 
 ## What to look at in the browser
 
@@ -23,7 +27,8 @@ Run `npm run dev`, then:
 | Page | What to check |
 |---|---|
 | http://localhost:4321/ | hero animation, the coverage ring counting up, the roadmap, the cards lifting under the pointer |
-| http://localhost:4321/bai/bai02 | a lesson page with no guide: header, source credit, empty state, previous/next |
+| http://localhost:4321/bai/bai02 | the first real lesson: chapters 2.1 and 2.2 written, 2.3 still empty |
+| http://localhost:4321/bai/bai03 | a lesson page with no guide: header, source credit, empty state, previous/next |
 | http://localhost:4321/styleguide | every colour, component, widget and motion pattern, with sample data clearly labelled as such |
 | http://localhost:4321/khong-co-trang-nay | the 404 page |
 
@@ -48,15 +53,19 @@ question, and click a block of the build chain.
 
 ## Open
 
-- `ChapXX_Huong_dan.md`: `XX` is read as the **lesson** number, and several
-  `## Chương` headings in one file become several chapters. If that is not
-  how you number the files, say so — it is a one-line change.
+- Bài 02: the C code excerpts, tables and ASCII diagrams of the guide are
+  written out as prose in the steps, because no component shows a code
+  excerpt yet. A code-excerpt block is proposed in `memory/PLAN.md` (M6);
+  it waits for your OK.
+- Bài 02: the wrong options of the self-check questions and the question
+  heading on each mistake card were written by the agent (the guide gives
+  only the answers). Worth a read.
+- Bài 02 has no `tagline` and no pipeline widget yet. The pipeline can be
+  filled in once the chapters with the real build commands arrive.
 - The landing ring counts **bài** (0 / 24), not chương, because 24 is a
   real number from `docs/lesson-list.md` while the real chapter total is
   not known until guide files arrive. Say the word if you would rather it
   counted chương once real chapters exist.
-- `npm run build` prints two warnings about the empty `lessons`
-  collection. That is correct for now and goes away with the first file.
 - `_to_delete/` holds the three sample lesson files (no longer tracked by
   git; they slipped into one commit and stay in its history). Delete them whenever
   you like; nothing reads them.
@@ -67,6 +76,6 @@ question, and click a block of the build chain.
 
 ## Next
 
-M6 — real content. Drop the first `ChapXX_Huong_dan.md` into `inbox/` and
-run `/update-lesson`. Once no placeholder is left, set `sample` to `false`
-in `src/content/course.json` and the banner disappears by itself.
+Read Bài 02 on the site and correct anything wrong (M6, second item). Then
+drop the next guide file (`Bai02_Chap03_Huong_dan.md`) into `inbox/` and run
+`/update-lesson`, or say yes to the code-excerpt block first.
