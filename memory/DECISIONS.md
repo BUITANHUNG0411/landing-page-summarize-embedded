@@ -132,3 +132,6 @@ Every task that is finished and has passed the checks becomes a commit, so I hav
 
 ## 2026-12-26 – Guide files are named per chapter
 The first real guide files arrived as `Bai02_Chap01_Huong_dan.md` and `Bai02_Chap02_Huong_dan.md`: one file per chapter, with the lesson and the chapter both in the name. `docs/05-CONTENT.md` section 2 and the `/update-lesson` workflow now take `BaiXX_ChapYY_Huong_dan.md` as the main form (`YY` = chapter `X.Y`) and still accept the older `ChapXX_Huong_dan.md`. When a guide's "Đọc tiếp" names a chapter that has no file yet, that chapter is added as `todo` with the name the guide gives it, so a lesson with two written chapters is shown as part written, not complete. Decided by the agent from the file names.
+
+## 2026-12-26 – Flip cards: every face needs its own 3D transform
+In Firefox, `backface-visibility: hidden` only hides a face that has a 3D transform of its own. The front face of `CommonMistakeCard` had none, so after the flip its text showed through mirrored over the back face (Chromium was fine). The front face now carries `rotateY(0deg)`. Any future flip or 3D card must give every face an explicit transform, and be checked in Firefox, not only Chromium.
