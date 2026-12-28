@@ -89,8 +89,50 @@ Before/after images of the Starlight move: `screenshots/before-after/`
 - The Node backup at `~/.local/node.bak-20261225` can be deleted once
   things have been stable for a while.
 
+## Batch run (started 2026-12-28)
+
+I asked for `/generate-lesson` on every remaining lesson, one after another,
+without waiting for my review. Order and ticks: `memory/PLAN.md`, "Generate
+lessons". For each lesson: follow `docs/workflows/generate-lesson.md` (course
+repo clean before and after), `npm run qa` must pass, commit
+`content: baiXX ai-draft`, rewrite this file, add a CHANGELOG entry, go on.
+
+Per-lesson notes from my check of the course repo:
+- Bài 07: `make check` / `make test` / `make matrix` fail because `tests/` is
+  missing from the course repo. Record it as a course bug, use plain `make`,
+  never write the test scripts yourself.
+- Bài 21: run `prepare_vendor.sh` inside the `~/stm32-scratch` copy before `make`.
+- Bài 24: the skeleton firmware stops at `#error` on purpose (student work).
+  Never change code to make it build; say so in the guide.
+- Bài 01, 09, 12, 24 are mostly board work: concepts, what builds on the
+  machine, "Cần mạch – tạm bỏ qua", self-check.
+
+When something goes wrong:
+- A command still failing after 2 fixes: put it in the lesson's report, mark
+  the chapter below, go on.
+- A whole lesson that does not build, or qa failing after 2 fixes:
+  `git stash` that lesson's work, list it under "Skipped lessons", go on.
+- Stop and ask me only when: the course repo is not clean, sudo or a new
+  system package is needed, or a file outside `~/stm32-scratch` must be deleted.
+- Never push during the run. At the end, report: a table of all 24 lessons
+  with terminal / nửa / mạch counts, skipped lessons or chapters and why,
+  places that differ from the course and deserve a look.
+
+### Progress
+
+| Lesson | terminal | nửa | mạch | Notes |
+|---|---|---|---|---|
+| 02 | 7 | 2 | 0 | Chương 01–02 `studied`; pushed 2026-12-28 |
+
+### Chapters with a problem
+
+(none yet)
+
+### Skipped lessons
+
+(none yet)
+
 ## Next
 
-Review the Bài 02 drafts (Chương 03–11, `ai-draft`) in the browser; when one
-reads right, set its `status` to `studied` (or drop a corrected file into
-`inbox/`). Then open a new session and type `/generate-lesson 03`.
+Continue the batch run: the next unticked lesson in `memory/PLAN.md`,
+"Generate lessons" (now Bài 03). In a new session, `/next` picks it up.

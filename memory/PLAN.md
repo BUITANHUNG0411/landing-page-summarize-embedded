@@ -100,7 +100,7 @@ Dropped on 2026-12-25: the 2.5D SVG hero is what gets built, and no 3D version i
 ## Generate lessons
 - [x] Write the `/generate-lesson` workflow (`docs/workflows/generate-lesson.md` and both command pointers). **Mandatory step**: before and after every run, `git -C ~/Github_Project/learning-stm32 status --porcelain` must print nothing; if it prints anything, stop and tell me, and never restore it yourself.
 
-Order, one lesson per session (`/generate-lesson XX`):
+Batch order (2026-12-28, run without stopping; rules in `memory/ACTIVE.md`, "Batch run"):
 - [x] Bài 02 (chapters 03–11; 01–02 are `studied`) – drafted 2026-12-28
 - [ ] Bài 03
 - [ ] Bài 04
@@ -109,7 +109,22 @@ Order, one lesson per session (`/generate-lesson XX`):
 - [ ] Bài 21
 - [ ] Bài 22
 - [ ] Bài 23
-- [ ] Then the rest: 01, 06–16, 18–20, 24
+- [ ] Bài 06
+- [ ] Bài 07
+- [ ] Bài 08
+- [ ] Bài 10
+- [ ] Bài 11
+- [ ] Bài 13
+- [ ] Bài 14
+- [ ] Bài 15
+- [ ] Bài 16
+- [ ] Bài 18
+- [ ] Bài 19
+- [ ] Bài 20
+- [ ] Bài 09
+- [ ] Bài 12
+- [ ] Bài 24
+- [ ] Bài 01
 
 ## Ideas for later (not started)
 - Search: make "d" find "đ" ("dinh" → "định"); Pagefind has no option for it, so it needs a workaround
