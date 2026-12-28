@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 04, AI drafts (`/generate-lesson 04`)
+- Bai 04 (Startup) ai-draft: 12 chapters. The course link command fails with binutils 2.45 (Unknown destination type for the global NOTYPE labels Startup_*); the guide patches a copy in build/ by adding .type ... %function. All addresses match the course (Reset_Handler 0x08000154, 416/4/16, BIN 420). GDB steps on QEMU.
+
 ## 2026-12-28 – Bài 03, AI drafts (`/generate-lesson 03`)
 - Guide written: Chương 01–12 (new), all `ai-draft`. Lesson now 12 / 12.
 - Kinds: terminal 01–05, 10; half 06–09, 11, 12 (GDB on QEMU netduinoplus2; OpenOCD, load and board checks under "Cần mạch – tạm bỏ qua"); none board-only.
