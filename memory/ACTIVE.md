@@ -138,6 +138,7 @@ When something goes wrong:
 | 13 | 4 | 0 | 0 | Both projects build; BRR, ring, packet, vectors checked; guide has no board steps |
 | 14 | 11 | 0 | 0 | All 4 firmware build; mode table, exchange table, SCK math, enums checked; guide has no board steps |
 | 15 | 11 | 0 | 0 | Master/Slave build; address bytes, CCR/TRISE, payload, enums checked; guide has no board steps |
+| 16 | 6 | 1 | 0 | 1 half-board chapter (06 GDB); text 1060 vs course 1064, decoder 0x080002BC vs 0x080002C0 |
 
 ### Chapters with a problem
 
@@ -150,4 +151,4 @@ When something goes wrong:
 ## Next
 
 Continue the batch run: the next unticked lesson in `memory/PLAN.md`,
-"Generate lessons" (now Bài 16). In a new session, `/next` picks it up.
+"Generate lessons" (now Bài 18). In a new session, `/next` picks it up.

@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 16, AI drafts (`/generate-lesson 16`)
+- Bai 16 (internal Flash) ai-draft: 7 chapters. The build, inspect and matrix targets were run; text is 1060 bytes and the BIN 1068 bytes, against the course's 1064 and 1072. FlashRecord_Decode sits at 0x080002BC (the course gives 0x080002C0); the final loop is at 0x08000170, the same as the course. The little-endian bytes, the XOR checksum, the range checks and the enums were checked on the machine. Chapter 06 (GDB on the board) has a 'needs a board' part.
+
 ## 2026-12-28 – Bài 15, AI drafts (`/generate-lesson 15`)
 - Bai 15 (I2C hardware) ai-draft: 11 chapters. Master and Slave build with make EXAMPLE=... and make matrix. Address bytes 0xA0/0xA1, CCR 180 and TRISE 37 (from the SPL formula with PCLK1 36 MHz), the Tx/Expected/payload arrays, every result code and the RAM variables were checked on the machine. The guide has no board steps, so all chapters are terminal.
 
