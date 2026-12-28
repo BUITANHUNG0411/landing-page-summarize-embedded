@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 22, AI drafts (`/generate-lesson 22`)
+- Bai 22 (FlexRay theory) ai-draft: 12 chapters. Schedule, dynamic-segment, ppm drift, header bytes, CRC-11 0x195 and CRC-24 (51D1DE, 378BDB, test vectors 7979BD, 1F23B8) all recomputed in shell and match the course. make matrix builds O0/Og/Os; the GDB read-out needs a board and is listed as expected values.
+
 ## 2026-12-28 – Bài 21, AI drafts (`/generate-lesson 21`)
 - Bai 21 (CAN FD software) ai-draft: 7 chapters. prepare_vendor.sh was run in a scratch copy that also holds the Bai 12 platform folder (the script copies from ../../Bai_12_UART_Software). make all-matrix built 36/36 firmware with no warnings. Timing, DLC, SBC and Gray-code numbers were re-checked in shell; the CRC-21 value 0x08AAF8 and the 19 stuff-bit positions are quoted from the course, not recomputed.
 
