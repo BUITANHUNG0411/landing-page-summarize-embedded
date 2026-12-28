@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 14, AI drafts (`/generate-lesson 14`)
+- Bai 14 (SPI) ai-draft: 11 chapters. All four firmware (SPI_Hardware and SPI_Software, Master and Slave) build with make EXAMPLE=... and make matrix. Bit order, the four modes, the 0x96/0x3C exchange table, SCK for every prescaler, the init order and all enums/result codes were checked on the machine. The guide has no board steps, so all chapters are terminal.
+
 ## 2026-12-28 – Bài 13, AI drafts (`/generate-lesson 13`)
 - Bai 13 (USART hardware) ai-draft: 4 chapters. project01 and project02 build cleanly with make and make matrix (P01 Og text 2156, P02 Og text 2716). Bit order, bit/frame times, BRR 0x0271, ring layout (72 bytes, 63 usable), full condition, DMB in the code, the 7-byte packet in .data and the IRQ37/IRQ14 vectors were checked on the machine. The guide has no board steps, so all four chapters are terminal.
 
