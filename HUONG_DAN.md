@@ -15,6 +15,7 @@
 |---|---|
 | Agent tự làm việc tiếp theo trong kế hoạch | `/next` |
 | Vừa học xong một phần, đã thả tệp `.md` vào `inbox/` | `/update-lesson` |
+| Nhờ agent viết nháp mọi chương của một bài (hiện nhãn "Chưa kiểm duyệt") | `/generate-lesson` + số bài, ví dụ `/generate-lesson 03` |
 | Thấy chỗ nào chưa đẹp, chưa ưng | `/fix-ui` + mô tả, ví dụ `/fix-ui phần lộ trình nhìn rối, thẻ sát nhau quá` |
 | Có lỗi (trang trắng, lệnh báo đỏ…) | `/fix-bug` + dán lỗi hoặc mô tả |
 | Rà lại cả site | `/check` |

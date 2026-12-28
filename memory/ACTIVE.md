@@ -63,9 +63,12 @@ Before/after images of the Starlight move: `screenshots/before-after/`
 - The sitemap lists `/styleguide`, which carries `noindex`. Harmless; it
   would need `@astrojs/sitemap` added directly (with a filter) to drop it.
 - Search: "d" does not find "đ" (in `memory/PLAN.md`, ideas for later).
-- `/generate-lesson` does not exist yet. When it is written it must check
-  `git -C ~/Github_Project/learning-stm32 status --porcelain` is empty
-  before and after every run (`memory/PLAN.md`, "Generate lessons").
+- `/generate-lesson XX` exists (2026-12-28, `docs/workflows/generate-lesson.md`).
+  Decided with it: scratch paths in output are rewritten to the course path;
+  "Phần mở rộng"/"Phụ lục" are sources, not chapters; the template is the
+  two Bài 02 files only. `qemu-system-arm` is **not installed** yet (the
+  workflow proposes `sudo dnf install qemu-system-arm`); the debugger is
+  `gdb-multiarch` (no `arm-none-eabi-gdb` on this machine).
 - `scripts/` is a new top-level directory (it holds `build-syllabus.mjs`);
   `docs/04-TECH.md` lists it, but you have not approved it yet.
 - Text diagrams: arrows and box-drawing characters come from a fallback
@@ -83,6 +86,5 @@ Before/after images of the Starlight move: `screenshots/before-after/`
 
 ## Next
 
-Check the live site once Cloudflare has rebuilt it. Then: write the
-`/generate-lesson` workflow, or drop `Bai02_Chap03_Huong_dan.md` into
-`inbox/` and run `/update-lesson`.
+Open a new session and type `/generate-lesson 02` (chapters 03–11). The
+order of lessons is in `memory/PLAN.md`, "Generate lessons".

@@ -69,7 +69,7 @@ status: studied
 # Chương 02 – …
 ```
 
-`status` is required, or the build fails: `studied` (I studied the chapter and wrote or checked the guide; shown as "Đã học") or `ai-draft` (written by an AI and not yet reviewed; shown as "Chưa kiểm duyệt"). The frontmatter is data about the file, not guide text: the loader and `npm run verbatim` both skip it. A guide file from `inbox/` that has no frontmatter gets `status: studied`, since those are my own files; the report says so. Its chapter number must exist in `syllabus.json` for that lesson, or the build fails. The loader (`src/lib/chapter-loader.ts`) renders it with Astro's own Markdown processor, with smart punctuation off so `--version` never turns into `–version`, and stores it as an ordered list of parts:
+`status` is required, or the build fails: `studied` (I studied the chapter and wrote or checked the guide; shown as "Đã học") or `ai-draft` (written by an AI and not yet reviewed; shown as "Chưa kiểm duyệt"). `ai-draft` files are written by `/generate-lesson` (`docs/workflows/generate-lesson.md`). The frontmatter is data about the file, not guide text: the loader and `npm run verbatim` both skip it. A guide file from `inbox/` that has no frontmatter gets `status: studied`, since those are my own files; the report says so. Its chapter number must exist in `syllabus.json` for that lesson, or the build fails. The loader (`src/lib/chapter-loader.ts`) renders it with Astro's own Markdown processor, with smart punctuation off so `--version` never turns into `–version`, and stores it as an ordered list of parts:
 
 - `markdown`: the guide's own text as HTML;
 - `mistakes`: the "Hiểu sai" / "Thực tế" pairs, word for word;

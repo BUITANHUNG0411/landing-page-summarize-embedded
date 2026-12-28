@@ -15,6 +15,7 @@
 |---|---|
 | Agent does the next task in the plan | `/next` |
 | I just finished a part and dropped a `.md` file into `inbox/` | `/update-lesson` |
+| Have the agent draft every chapter of one lesson (marked "Chưa kiểm duyệt") | `/generate-lesson` + the lesson number, e.g. `/generate-lesson 03` |
 | Something does not look good enough yet | `/fix-ui` + a description, e.g. `/fix-ui phần lộ trình nhìn rối, thẻ sát nhau quá` |
 | Something is broken (blank page, red error, …) | `/fix-bug` + the error pasted in, or a description |
 | Sweep the whole site | `/check` |
