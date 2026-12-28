@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 08, AI drafts (`/generate-lesson 08`)
+- Bai 08 (RCC and Clock Tree) ai-draft: 22 chapters. make, make inspect and make matrix build cleanly (Og text 2088, O0 3280, Os 1856; BIN 2092 bytes vs 2096 in the course). Every SPL mask, flag code, bit-band address and base address was looked up or computed on the machine; the course's board readings of RCC_CR, RCC_CFGR and FLASH_ACR are quoted as expected values and decoded with shell arithmetic; all GDB breakpoint lines (88, 169, 213, 228, 241, 250, 251, 253, 255, 263, 265) checked on the ELF with gdb-multiarch. Flashing and register reads need a board.
+
 ## 2026-12-28 – Bài 07, AI drafts (`/generate-lesson 07`)
 - Bai 07 (GPIO with SPL) ai-draft: 6 chapters. Course bug: make check / test / matrix call tests/audit_vendor.py but tests/ is not in the course repo, so they stop with an error; the guide uses plain make all / inspect instead (no test scripts written). -Og text 984, -O0 1360, -Os 884; startup bl SystemInit/bl main, SPL masks, BSRR/BRR stores and exercise answers checked on the machine; register reads need a board.
 
