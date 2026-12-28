@@ -135,6 +135,7 @@ When something goes wrong:
 | 08 | 13 | 8 | 1 | Builds clean; BIN 2092 vs course 2096; board register values quoted from the course and decoded; all breakpoint lines checked on the ELF; flashing/GDB on chip need a board |
 | 10 | 3 | 1 | 1 | Builds clean, BIN 2108 matches course; register values quoted from the course and decoded; line 241 checked on the ELF; flashing/GDB/PA0 need a board |
 | 11 | 6 | 4 | 4 | Builds clean; ADC math, divider logic, addresses, vector checked; board steps and course sample values left as expected |
+| 13 | 4 | 0 | 0 | Both projects build; BRR, ring, packet, vectors checked; guide has no board steps |
 
 ### Chapters with a problem
 
@@ -147,4 +148,4 @@ When something goes wrong:
 ## Next
 
 Continue the batch run: the next unticked lesson in `memory/PLAN.md`,
-"Generate lessons" (now Bài 13). In a new session, `/next` picks it up.
+"Generate lessons" (now Bài 14). In a new session, `/next` picks it up.

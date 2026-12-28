@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 13, AI drafts (`/generate-lesson 13`)
+- Bai 13 (USART hardware) ai-draft: 4 chapters. project01 and project02 build cleanly with make and make matrix (P01 Og text 2156, P02 Og text 2716). Bit order, bit/frame times, BRR 0x0271, ring layout (72 bytes, 63 usable), full condition, DMB in the code, the 7-byte packet in .data and the IRQ37/IRQ14 vectors were checked on the machine. The guide has no board steps, so all four chapters are terminal.
+
 ## 2026-12-28 – Bài 11, AI drafts (`/generate-lesson 11`)
 - Bai 11 (ADC + DMA) ai-draft: 14 chapters. make all/inspect/matrix build cleanly (Og text 3052, BIN 3060 bytes; O0 5036, Os 2600). LSB, conversion time, ADC divider choice, register addresses, buffer layout, enum values and the DMA1_Channel1 vector checked on the machine. Board GDB values and the course's sample run (codes near 1950) are quoted as expected values; flashing, GDB on chip and voltage measurement need a board.
 
