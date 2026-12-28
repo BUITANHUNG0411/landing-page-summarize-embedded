@@ -123,6 +123,7 @@ When something goes wrong:
 | Lesson | terminal | nửa | mạch | Notes |
 |---|---|---|---|---|
 | 02 | 7 | 2 | 0 | Chương 01–02 `studied`; pushed 2026-12-28 |
+| 03 | 6 | 6 | 0 | QEMU for all GDB parts; numbers match the course |
 
 ### Chapters with a problem
 
@@ -135,4 +136,4 @@ When something goes wrong:
 ## Next
 
 Continue the batch run: the next unticked lesson in `memory/PLAN.md`,
-"Generate lessons" (now Bài 03). In a new session, `/next` picks it up.
+"Generate lessons" (now Bài 04). In a new session, `/next` picks it up.

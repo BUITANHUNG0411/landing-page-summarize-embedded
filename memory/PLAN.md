@@ -102,7 +102,7 @@ Dropped on 2026-12-25: the 2.5D SVG hero is what gets built, and no 3D version i
 
 Batch order (2026-12-28, run without stopping; rules in `memory/ACTIVE.md`, "Batch run"):
 - [x] Bài 02 (chapters 03–11; 01–02 are `studied`) – drafted 2026-12-28
-- [ ] Bài 03
+- [x] Bài 03 – drafted 2026-12-28
 - [ ] Bài 04
 - [ ] Bài 05
 - [ ] Bài 17

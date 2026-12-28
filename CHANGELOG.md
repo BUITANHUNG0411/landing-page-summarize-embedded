@@ -10,6 +10,13 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 03, AI drafts (`/generate-lesson 03`)
+- Guide written: Chương 01–12 (new), all `ai-draft`. Lesson now 12 / 12.
+- Kinds: terminal 01–05, 10; half 06–09, 11, 12 (GDB on QEMU netduinoplus2; OpenOCD, load and board checks under "Cần mạch – tạm bỏ qua"); none board-only.
+- Every figure matched the course on this toolchain: text/data/bss 504/4/16, BIN 508, SumRecursive 0x080000ec, frame 32 byte, SP 0x20004ff8 → 0x20004f78 (136 byte), returns 7/15/24/34, exercise 19 and 24, `.su` 32/32/8.
+- Differences: the course runs GDB in one session from 6.3 to 9.2; the drafts use one GDB command file per chapter, each started from reset.
+- Needs review: Chương 03 reads the ELF built in Chương 04 (it says so).
+
 ## 2026-12-28 – Bài 02, AI drafts (`/generate-lesson 02`)
 - Guide written: Chương 03–11 (new), all `status: ai-draft` ("Chưa kiểm duyệt"). Chương 01–02 stay `studied`, untouched. Lesson now 11 / 11.
 - Written by the agent from the course file, with output really run in `~/stm32-scratch/Bai02/` (Fedora, GCC 15.2.0, binutils 2.45; Chương 09 also QEMU 11.1.4 netduinoplus2 and gdb-multiarch 18.1).

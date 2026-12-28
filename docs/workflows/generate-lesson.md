@@ -106,7 +106,8 @@ Writing rules:
 
 - Outside `## Tự kiểm tra`, use `-` bullets, never numbered lists, and only
   `bash` or `text` code fences (no `gdb`): numbered lists and unknown fence
-  labels make `npm run verbatim` fail.
+  labels make `npm run verbatim` fail. A quiz answer must not be a bare
+  number (`Đáp án: 8.` renders as an empty list item): write `Đáp án: bằng 8.`
 - Linux only. Short sentences. Rewrite in our own words so it is easy to
   learn; never copy long passages of the course.
 - Paths in commands are always the course path on my machine:
