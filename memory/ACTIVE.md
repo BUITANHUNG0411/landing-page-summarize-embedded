@@ -7,7 +7,8 @@ Updated: 2026-12-28
 M1 (design system), M1b (the guide direction), M2 (landing page), M3
 (motion), M4 (lesson pages) and M5 (teaching widgets) are finished. M3b was
 dropped on purpose. M6b (lesson and chapter pages on Starlight) is finished,
-approved and committed locally on 2026-12-28. **It is not pushed yet.**
+approved, and pushed on 2026-12-28 (commit 91aa209), which also republished
+the public site.
 
 **The site is live.** Cloudflare Workers serves it at
 https://landing-page-summarize-embedded.hbui7915.workers.dev and republishes
@@ -82,6 +83,6 @@ Before/after images of the Starlight move: `screenshots/before-after/`
 
 ## Next
 
-Write "push" to publish the Starlight move. Then: write the
+Check the live site once Cloudflare has rebuilt it. Then: write the
 `/generate-lesson` workflow, or drop `Bai02_Chap03_Huong_dan.md` into
 `inbox/` and run `/update-lesson`.
