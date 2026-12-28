@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 19, AI drafts (`/generate-lesson 19`)
+- Bai 19 (CAN theory) ai-draft: 13 chapters. The matrix and inspect targets build. CRC15 0x71CD, the 7-step CRC trace, the stuff bits at 10/16/27, the 66 bit-time total, the arbitration bitmask trace, the RPM encoding, the timing drift, the bxCAN 500 kbit/s and 77.8% sample point and the line-182 breakpoint were recomputed or checked on the machine; all match the course. Chapter 12 (GDB on the board) has a 'needs a board' part.
+
 ## 2026-12-28 – Bài 18, AI drafts (`/generate-lesson 18`)
 - Bai 18 (LIN library) ai-draft: 14 chapters. All eight example firmware build (make all-examples), and matrix and inspect were run as well. Every PID and checksum in the four examples, the 0xFF88 signal packing, the 19,200 bit/s timing table, the DWT tick counts, BRR 0x0EA6 and CR2 0x4060, the 31-slot FIFO and the USART1 vector were checked on the machine. Chapters 02 (transceiver wiring) and 12 (GDB on the board) have a 'needs a board' part.
 
