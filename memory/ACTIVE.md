@@ -158,6 +158,7 @@ When something goes wrong:
 ## Next
 
 The batch run is finished (2026-12-28): all 24 lessons have ai-draft
-chapters, with 25 local commits not pushed. Next is the owner's review of the
-ai-draft lessons in the browser. Push only when the owner writes "push"; a
-push also republishes the public site.
+chapters. All batch commits were pushed on 2026-12-29 (up to c5505f2), which
+republished the public site with every lesson marked "Chưa kiểm duyệt". Next
+is the owner's review of the ai-draft lessons in the browser. Push only when
+the owner writes "push"; a push also republishes the public site.
