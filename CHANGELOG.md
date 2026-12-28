@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 12, AI drafts (`/generate-lesson 12`)
+- Bai 12 (Software UART) ai-draft: 7 chapters. make OPT=-Og all, make matrix and make dual-build all exit 0. Checked on the machine: bit times, the frame bits and parity of 0x03/0x55/7E1, PSC 0 with ARR 3749/1874 at a 72 MHz timer clock, the TX edge times for 0x03, the 1.5-stop sample points, the FIFO's 15 usable slots, the MMIO addresses, the TIM2/TIM3/EXTI15_10 vectors and the post-Init breakpoint lines (ecu_a 45, ecu_b 59). Chapter 06 has a 'needs a board' part; the course itself says the two-board run was never accepted. The host test suite the course mentions is not in the project (the course says so).
+
 ## 2026-12-28 – Bài 09, AI drafts (`/generate-lesson 09`)
 - Bai 09 (EXTI, NVIC, SysTick) ai-draft: 5 chapters. Both projects build (Og, plus the O0/Os matrix). The EXTI0 and SysTick vectors (0x08000155 = handler + 1), the breakpoint lines 124 (P01) and 85/122/138 (P02), the CRL/EXTICR/IPR values, the NVIC_Init priority 0x80, the LOAD table and the unsigned wrap difference of 500 were checked on the machine. Course difference: the P01 BIN is 1456 bytes against the course's 1448 (GCC 12.2.1); P02 is 1280, the same. Chapters 01, 03, 04 and 05 have 'needs a board' parts (flash, GDB, restore).
 
