@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 18, AI drafts (`/generate-lesson 18`)
+- Bai 18 (LIN library) ai-draft: 14 chapters. All eight example firmware build (make all-examples), and matrix and inspect were run as well. Every PID and checksum in the four examples, the 0xFF88 signal packing, the 19,200 bit/s timing table, the DWT tick counts, BRR 0x0EA6 and CR2 0x4060, the 31-slot FIFO and the USART1 vector were checked on the machine. Chapters 02 (transceiver wiring) and 12 (GDB on the board) have a 'needs a board' part.
+
 ## 2026-12-28 – Bài 16, AI drafts (`/generate-lesson 16`)
 - Bai 16 (internal Flash) ai-draft: 7 chapters. The build, inspect and matrix targets were run; text is 1060 bytes and the BIN 1068 bytes, against the course's 1064 and 1072. FlashRecord_Decode sits at 0x080002BC (the course gives 0x080002C0); the final loop is at 0x08000170, the same as the course. The little-endian bytes, the XOR checksum, the range checks and the enums were checked on the machine. Chapter 06 (GDB on the board) has a 'needs a board' part.
 
