@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 06, AI drafts (`/generate-lesson 06`)
+- Bai 06 (GPIO API) ai-draft: 12 chapters. The course link command fails with binutils 2.45 (Startup_ labels lack .type, same as Bai 04); the guide patches a copy in build/. text 1332 (course 1324 with GCC 10.3.1); BSRR stores at 0x080003FA/0x08000408 (course 0x080003F2/0x08000400). Register arithmetic and the static-assert exercise checked on the machine; all direct register writes and GDB steps need a board.
+
 ## 2026-12-28 – Bài 23, AI drafts (`/generate-lesson 23`)
 - Bai 23 (FlexRay software) ai-draft: 12 chapters. all-matrix builds 15 ELF with 0 warnings. Header packing, CRC-11/CRC-24, corrupted-byte CRCs, packed bitstream (128 bit, Bits[0]=0x06), dynamic start 210, PSC 71/ARR 99 and the TIM2 vector entry checked on the machine. Reading the example variables in GDB needs a board and is listed as expected values.
 
