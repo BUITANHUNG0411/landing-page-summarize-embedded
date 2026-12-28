@@ -149,13 +149,15 @@ When something goes wrong:
 
 ### Chapters with a problem
 
-(none yet)
+(none)
 
 ### Skipped lessons
 
-(none yet)
+(none)
 
 ## Next
 
-Continue the batch run: the next unticked lesson in `memory/PLAN.md`,
-"Generate lessons" (now Owner review of the ai-draft lessons; no push until the owner writes push). In a new session, `/next` picks it up.
+The batch run is finished (2026-12-28): all 24 lessons have ai-draft
+chapters, with 25 local commits not pushed. Next is the owner's review of the
+ai-draft lessons in the browser. Push only when the owner writes "push"; a
+push also republishes the public site.
