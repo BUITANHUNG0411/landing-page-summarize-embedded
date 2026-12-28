@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 07, AI drafts (`/generate-lesson 07`)
+- Bai 07 (GPIO with SPL) ai-draft: 6 chapters. Course bug: make check / test / matrix call tests/audit_vendor.py but tests/ is not in the course repo, so they stop with an error; the guide uses plain make all / inspect instead (no test scripts written). -Og text 984, -O0 1360, -Os 884; startup bl SystemInit/bl main, SPL masks, BSRR/BRR stores and exercise answers checked on the machine; register reads need a board.
+
 ## 2026-12-28 – Bài 06, AI drafts (`/generate-lesson 06`)
 - Bai 06 (GPIO API) ai-draft: 12 chapters. The course link command fails with binutils 2.45 (Startup_ labels lack .type, same as Bai 04); the guide patches a copy in build/. text 1332 (course 1324 with GCC 10.3.1); BSRR stores at 0x080003FA/0x08000408 (course 0x080003F2/0x08000400). Register arithmetic and the static-assert exercise checked on the machine; all direct register writes and GDB steps need a board.
 

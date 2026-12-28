@@ -131,6 +131,7 @@ When something goes wrong:
 | 22 | 11 | 1 | 0 | Theory; every number incl. CRC-11 and CRC-24 recomputed in shell and matches; make matrix OK; GDB read-out left as expected values |
 | 23 | 10 | 2 | 0 | Software model; all-matrix 15/15, 0 warnings; codec, bitstream, dynamic and TIM2 numbers recomputed and match; TIM2 vector checked in ELF; GDB read-out and the course DWT timings not re-measured |
 | 06 | 6 | 5 | 1 | Course link bug again (Startup_ labels lack .type); text 1332 vs 1324; STR at 0x080003FA/0x08000408 vs course 0x080003F2/0x08000400; static-assert exercise run on a scratch copy; all GDB parts need a board |
+| 07 | 2 | 4 | 0 | Course bug: make check/test/matrix need tests/ which is missing; used plain make all/inspect; -Og text 984; SPL masks, BSRR/BRR stores, startup calls and exercise answers checked; register reads need a board |
 
 ### Chapters with a problem
 
@@ -143,4 +144,4 @@ When something goes wrong:
 ## Next
 
 Continue the batch run: the next unticked lesson in `memory/PLAN.md`,
-"Generate lessons" (now Bài 07). In a new session, `/next` picks it up.
+"Generate lessons" (now Bài 08). In a new session, `/next` picks it up.
