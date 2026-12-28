@@ -11,6 +11,9 @@
     { "action": "shell", "resource": "git reset --hard *", "effect": "ask" },
     { "action": "shell", "resource": "git clean *", "effect": "ask" },
     { "action": "shell", "resource": "dd *", "effect": "deny" },
-    { "action": "shell", "resource": "mkfs*", "effect": "deny" }
+    { "action": "shell", "resource": "mkfs*", "effect": "deny" },
+    { "action": "external_directory", "resource": "~/Github_Project/learning-stm32/**", "effect": "allow" },
+    { "action": "edit", "resource": "~/Github_Project/learning-stm32/**", "effect": "deny" },
+    { "action": "external_directory", "resource": "~/stm32-scratch/**", "effect": "allow" }
   ]
 }

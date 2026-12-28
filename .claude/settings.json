@@ -1,6 +1,7 @@
 {
   "permissions": {
     "defaultMode": "acceptEdits",
+    "additionalDirectories": ["../learning-stm32/", "../../stm32-scratch/"],
     "allow": ["Bash"],
     "ask": [
       "Bash(rm *)",
@@ -14,7 +15,8 @@
       "Bash(dd *)",
       "Bash(mkfs*)",
       "Read(./.env)",
-      "Read(./.env.*)"
+      "Read(./.env.*)",
+      "Edit(~/Github_Project/learning-stm32/**)"
     ]
   }
 }

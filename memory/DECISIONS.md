@@ -154,3 +154,6 @@ The guide gives only a question and its answer, so the quiz offers no choices: t
 ## 2026-12-26 – The JSON chapter blocks are gone
 `ConceptList`, `StepList`, `SummaryCard`, `ReadNext`, `TerminalBlock`, `SelfCheck` and `Chapter` rendered the old eight-block JSON and are no longer used; they were moved to `_to_delete/src-components-lesson/`, and `/styleguide` shows a sample chapter rendered the same way as a real one instead. `_to_delete/` is excluded from `astro check`. Decided by the agent.
 
+
+## 2026-12-28 – The agent may read the course repo and use a scratch folder without asking
+To generate lessons without approving each step, both tools now allow two folders outside the project: `~/Github_Project/learning-stm32/` read only (edits refused), and `~/stm32-scratch/` for reading, writing and running commands. Syntax was checked against the documentation of the installed versions (OpenCode 2.5.1 V2 `permissions` rules; Claude Code 2.1.358). Two deviations from my request, both from the docs: Claude Code gets only an `Edit(...)` deny rule, because a `Write(path)` rule is accepted but never matches and `Edit` already covers writing; and `additionalDirectories` uses project-relative paths, the documented form, since the docs do not say `~` is expanded there. Details in `docs/04-TECH.md` section 8. My decision.

@@ -104,7 +104,12 @@ Current Firefox, Chrome and Safari. I use Firefox on Fedora, so Firefox is the r
 Both tools are configured so I do not have to approve each command: `opencode.json` for OpenCode and `.claude/settings.json` for Claude Code. Keep the two in step — a rule added to one belongs in the other.
 
 - **Inside the project directory the agent decides for itself**: editing files, running the npm scripts, installing the packages listed in section 1, and letting Playwright download its browsers. None of that needs my approval.
-- **Outside the project directory**: nothing is read or changed without asking.
+- **Outside the project directory**: nothing is read or changed without asking, with two exceptions I approved on 2026-12-28 for generating lessons:
+  - `~/Github_Project/learning-stm32/` (the course material): **read only**. Reading needs no approval; editing or writing there is refused.
+  - `~/stm32-scratch/` (a scratch area for trying builds): read, write and run commands without approval.
+  - In `opencode.json` these are rules at the end of `permissions`: `external_directory` allowed for both, then `edit` denied for `learning-stm32`. OpenCode expands a leading `~/` in `external_directory`, `read` and `edit` resources, and `*` there matches across `/`.
+  - In `.claude/settings.json` both are in `permissions.additionalDirectories`, written relative to the project (`../learning-stm32/`, `../../stm32-scratch/`), the form Claude Code's documentation shows. The deny rule is `Edit(~/Github_Project/learning-stm32/**)`. There is no `Write(...)` rule on purpose: Claude Code accepts a `Write(path)` rule but never matches it, and `Edit(path)` already covers writing.
+  - Neither tool can fully stop a shell command from writing into `learning-stm32` (Claude Code's `Edit` deny does catch redirections and the file commands it recognizes, such as `sed` and `tee`). The agent still never changes anything there.
 - **`sudo` and `dnf`** may be proposed and run, but the tool stops and asks me first, and I type my own password. Passwordless sudo is never configured, and a password never goes into a file, a command or an environment variable.
 - **Deleting**: files I own move to `_to_delete/` and the agent tells me (`AGENTS.md` section 3). `rm` is only for build output and temporary files the agent created itself; the tool asks before any `rm` anyway.
 - **Always asked**: `rm`, `sudo`, `dnf`, `git push`, `git reset --hard`, `git clean`. **Always refused**: `dd`, `mkfs`, and reading `.env` files.
