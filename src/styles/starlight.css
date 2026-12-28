@@ -1,0 +1,131 @@
+/* Lesson and chapter pages, laid out by Starlight. The layer order and the
+   imports below follow the setup Starlight's Tailwind guide gives; then
+   the site's own tokens, so these pages share the home page's look. */
+@layer base, starlight, theme, components, utilities;
+
+@import "@astrojs/starlight-tailwind";
+@import "tailwindcss/theme.css" layer(theme);
+/* Our components are written for Tailwind's Preflight reset (unstyled
+   lists, links that inherit their colour). It sits in the lowest layer, so
+   every Starlight style still wins over it. */
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./tokens.css";
+
+/* ---------------------------------------------------------------------------
+   Starlight's own variables, pointed at the "Mạch đêm" tokens. The tokens
+   switch between light and dark with the `.dark` class, so these follow.
+   Unlayered, so they win over every Starlight layer.
+   --------------------------------------------------------------------------- */
+:root {
+  --sl-font: var(--font-sans);
+  --sl-font-mono: var(--font-mono);
+
+  --sl-color-white: var(--foreground);
+  --sl-color-gray-1: var(--foreground);
+  --sl-color-gray-2: var(--foreground);
+  --sl-color-gray-3: var(--muted-foreground);
+  --sl-color-gray-4: var(--muted-foreground);
+  --sl-color-gray-5: var(--accent);
+  --sl-color-gray-6: var(--muted);
+  --sl-color-gray-7: var(--muted);
+  --sl-color-black: var(--background);
+
+  --sl-color-accent-low: color-mix(in oklab, var(--primary) 16%, var(--background));
+  --sl-color-accent: var(--primary);
+  --sl-color-accent-high: var(--primary);
+
+  --sl-color-text: var(--foreground);
+  --sl-color-text-accent: var(--primary);
+  --sl-color-text-invert: var(--primary-foreground);
+  --sl-color-bg: var(--background);
+  --sl-color-bg-nav: var(--surface);
+  --sl-color-bg-sidebar: var(--background);
+  --sl-color-bg-inline-code: var(--muted);
+  --sl-color-bg-accent: var(--primary);
+  --sl-color-hairline-light: var(--border);
+  --sl-color-hairline: var(--border);
+  --sl-color-hairline-shade: var(--border);
+  --sl-color-backdrop-overlay: color-mix(in oklab, var(--background) 72%, transparent);
+
+  --sl-shadow-sm: var(--elev-low);
+  --sl-shadow-md: var(--elev-mid);
+  --sl-shadow-lg: var(--elev-raised);
+
+  --sl-text-h1: var(--text-h1);
+  --sl-line-height: 1.75;
+  --sl-line-height-headings: 1.15;
+  --sl-content-width: 48rem;
+}
+
+/* The header is frosted glass, as on the home page. */
+.header {
+  background-color: color-mix(in oklab, var(--surface) 88%, transparent);
+}
+
+@supports (backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px)) {
+  .header {
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+}
+
+/* Radii from the design tokens: small for chips, medium for buttons, large
+   for the search panel. */
+site-search button[data-open-modal] {
+  border-radius: var(--radius-lg);
+}
+
+site-search dialog {
+  border-radius: var(--radius-2xl);
+}
+
+.sl-badge {
+  border-radius: var(--radius-sm);
+  font-family: var(--sl-font);
+}
+
+.sidebar-content a[aria-current="page"] {
+  border-radius: var(--radius-sm);
+}
+
+/* A chapter with no guide file yet: still listed, dimmed, marked "Chưa có". */
+.sidebar-content a.chapter-missing {
+  color: var(--muted-foreground);
+  opacity: 0.7;
+}
+
+.sidebar-content a.chapter-missing[aria-current="page"] {
+  color: var(--primary-foreground);
+  opacity: 1;
+}
+
+.sl-badge.chapter-missing-badge {
+  border-color: var(--border);
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+}
+
+/* Written chapters and lesson pages print their own title, so the title
+   panel holds only the status label (or nothing): no rule under it, and no
+   empty band above the page. */
+.content-panel:has(span#_top) {
+  padding-bottom: 0;
+}
+
+.content-panel:has(span#_top) + .content-panel {
+  border-top: 0;
+}
+
+.content-panel:has(> .sl-container > span#_top:only-child) {
+  padding-block: 0;
+}
+
+/* The same soft two-colour glow as at the top of the home page. */
+.main-frame {
+  background-image:
+    radial-gradient(60% 55% at 18% 8%, var(--glow-1) 0%, transparent 70%),
+    radial-gradient(55% 50% at 85% 0%, var(--glow-2) 0%, transparent 72%);
+  background-repeat: no-repeat;
+  background-size: 100% 100vh;
+}

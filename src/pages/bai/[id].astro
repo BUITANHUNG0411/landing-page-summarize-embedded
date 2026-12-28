@@ -2,16 +2,14 @@
 import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
 
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+
 import SampleBanner from "@/components/landing/SampleBanner.astro";
-import SiteFooter from "@/components/landing/SiteFooter.astro";
-import SiteHeader from "@/components/landing/SiteHeader.astro";
 import ChapterNav from "@/components/lesson/ChapterNav.astro";
 import EmptyState from "@/components/lesson/EmptyState.astro";
 import LessonHeader from "@/components/lesson/LessonHeader.astro";
-import LessonNav from "@/components/lesson/LessonNav.astro";
 import MemoryMap from "@/components/widgets/MemoryMap.astro";
 import { PipelineDiagram } from "@/components/widgets/PipelineDiagram";
-import BaseLayout from "@/layouts/BaseLayout.astro";
 import { loadChapters, loadCourse } from "@/lib/course-data";
 
 export const getStaticPaths = (async () => {
@@ -20,23 +18,19 @@ export const getStaticPaths = (async () => {
   const written = await getCollection("lessons");
   const chapters = await loadChapters();
 
-  return lessons.map((lesson, index) => ({
+  return lessons.map((lesson) => ({
     params: { id: lesson.id },
     props: {
       lesson,
-      previous: lessons[index - 1],
-      next: lessons[index + 1],
       content: written.find((entry) => entry.id === lesson.id)?.data,
       chapters: chapters[lesson.id] ?? [],
       sample: course.sample,
       courseSource: course.source,
-      updated: course.updated,
     },
   }));
 }) satisfies GetStaticPaths;
 
-const { lesson, previous, next, content, chapters, sample, courseSource, updated } =
-  Astro.props;
+const { lesson, content, chapters, sample, courseSource } = Astro.props;
 
 const widgets = content?.widgets ?? [];
 const pipeline = content?.pipeline ?? [];
@@ -47,51 +41,40 @@ const description = content?.tagline
   : `Bài ${lesson.number} của hướng dẫn STM32F103 Blue Pill: ${lesson.title}.`;
 ---
 
-<BaseLayout title={`Bài ${lesson.number} — ${lesson.title}`} description={description}>
+<StarlightPage
+  frontmatter={{ title: `Bài ${lesson.number} — ${lesson.title}`, description, hideTitle: true }}
+>
   {sample && <SampleBanner />}
-  <SiteHeader links={[{ label: "Lộ trình", href: "/#lo-trinh" }]} />
 
-  <main class="vibe-glow">
-    <div class="mx-auto w-full max-w-(--container-page) px-4 pb-24 pt-10">
-      <LessonHeader
-        lesson={lesson}
-        tagline={content?.tagline ?? ""}
-        source={source}
-      />
+  <LessonHeader lesson={lesson} tagline={content?.tagline ?? ""} source={source} />
 
-      <div class="mt-10 flex max-w-3xl flex-col gap-16">
-        {
-          widgets.includes("pipeline") && pipeline.length > 0 && (
-            <div data-reveal>
-              <PipelineDiagram stages={pipeline} client:visible />
-            </div>
-          )
-        }
-        {
-          widgets.includes("memory-map") && (
-            <div data-reveal>
-              <MemoryMap facts={facts} />
-            </div>
-          )
-        }
-        {
-          chapters.length === 0 ? (
-            <EmptyState
-              title="Bài này chưa có hướng dẫn"
-              body="Chưa có chương nào của bài này được viết. Xem lộ trình ở trang chủ để biết bài này nằm ở đâu trong 24 bài."
-            />
-          ) : (
-            <ChapterNav lessonId={lesson.id} chapters={chapters} />
-          )
-        }
-
-        <LessonNav previous={previous} next={next} />
-      </div>
-    </div>
-  </main>
-
-  <SiteFooter updated={updated} source={courseSource} />
-</BaseLayout>
+  <div class="mt-10 flex flex-col gap-16">
+    {
+      widgets.includes("pipeline") && pipeline.length > 0 && (
+        <div data-reveal>
+          <PipelineDiagram stages={pipeline} client:visible />
+        </div>
+      )
+    }
+    {
+      widgets.includes("memory-map") && (
+        <div data-reveal>
+          <MemoryMap facts={facts} />
+        </div>
+      )
+    }
+    {
+      chapters.length === 0 ? (
+        <EmptyState
+          title="Bài này chưa có hướng dẫn"
+          body="Chưa có chương nào của bài này được viết. Xem lộ trình ở trang chủ để biết bài này nằm ở đâu trong 24 bài."
+        />
+      ) : (
+        <ChapterNav lessonId={lesson.id} chapters={chapters} />
+      )
+    }
+  </div>
+</StarlightPage>
 
 <script>
   import "@/lib/lesson";

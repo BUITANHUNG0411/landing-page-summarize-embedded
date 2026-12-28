@@ -17,6 +17,24 @@ import { ui } from "./strings";
 /** "./content/chapters/bai02/chuong-01.md" → lesson and chapter number. */
 const FILE_PATH = /\/(bai\d{2})\/chuong-(\d{2})\.md$/;
 
+/**
+ * The frontmatter block at the top of a chapter file, if any. It holds data
+ * about the file (such as `status`), never guide text: the body below it is
+ * what the page shows. Only flat `key: value` lines are read.
+ */
+const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
+
+export function splitFrontmatter(raw: string): { meta: Record<string, string>; body: string } {
+  const match = raw.match(FRONTMATTER);
+  if (!match) return { meta: {}, body: raw };
+  const meta: Record<string, string> = {};
+  for (const line of match[1]!.split(/\r?\n/)) {
+    const pair = line.match(/^([A-Za-z][\w-]*):\s*(.*?)\s*$/);
+    if (pair) meta[pair[1]!] = pair[2]!.replace(/^(["'])(.*)\1$/, "$2");
+  }
+  return { meta, body: raw.slice(match[0].length) };
+}
+
 interface Heading {
   depth: number;
   slug: string;
@@ -57,7 +75,9 @@ export function chapterLoader(options: {
         const seen = new Set<string>();
         let title = "";
 
-        for (const part of splitChapter(raw)) {
+        const { meta, body } = splitFrontmatter(raw);
+
+        for (const part of splitChapter(body)) {
           if (part.kind === "markdown") {
             const { code, metadata } = await renderer.render(part.source);
             let html = decorateHtml(code, labels);
@@ -97,7 +117,7 @@ export function chapterLoader(options: {
 
         const data = await parseData({
           id,
-          data: { lesson, number: Number(match[2]), title, parts, headings },
+          data: { lesson, number: Number(match[2]), status: meta.status, title, parts, headings },
           filePath,
         });
         store.set({ id, data, digest: generateDigest(raw), filePath });

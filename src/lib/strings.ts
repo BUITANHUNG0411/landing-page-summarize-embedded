@@ -6,6 +6,12 @@ export const statusLabel = {
   todo: "Chưa có hướng dẫn",
 } as const;
 
+/** A written chapter's status, from its file's frontmatter. */
+export const chapterStatusLabel = {
+  studied: "Đã học",
+  "ai-draft": "Chưa kiểm duyệt",
+} as const;
+
 export const groupLabel = {
   foundation: "Nền tảng",
   peripherals: "Ngoại vi",

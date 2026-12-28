@@ -1,5 +1,7 @@
 import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
+import { docsSchema } from "@astrojs/starlight/schema";
+import { z as astroZ } from "astro/zod";
 import { z } from "zod";
 
 import { chapterLoader } from "./lib/chapter-loader";
@@ -80,6 +82,11 @@ const chapterPartSchema = z.discriminatedUnion("kind", [
 const chapterSchema = z.object({
   lesson: z.string().regex(/^bai\d{2}$/),
   number: z.number().int().min(1),
+  /**
+   * From the file's frontmatter: "studied" (I studied it, shown as "Đã học")
+   * or "ai-draft" (written by an AI, not yet reviewed: "Chưa kiểm duyệt").
+   */
+  status: z.enum(["studied", "ai-draft"]),
   /** The file's own "#" heading. */
   title: z.string(),
   parts: z.array(chapterPartSchema).min(1),
@@ -148,4 +155,20 @@ const styleguideChapters = defineCollection({
   schema: chapterSchema,
 });
 
-export const collections = { course, syllabus, chapters, lessons, styleguideChapters };
+/**
+ * Starlight requires a `docs` collection with its schema. It stays empty: lesson and chapter
+ * pages are our own routes that use Starlight's layout. The two extra fields
+ * are what those pages pass to it (see src/components/starlight/PageTitle.astro).
+ */
+const docs = defineCollection({
+  // Nothing to load: there is no src/content/docs/ folder on purpose.
+  loader: () => [],
+  schema: docsSchema({
+    extend: astroZ.object({
+      status: astroZ.enum(["studied", "ai-draft"]).optional(),
+      hideTitle: astroZ.boolean().optional(),
+    }),
+  }),
+});
+
+export const collections = { docs, course, syllabus, chapters, lessons, styleguideChapters };

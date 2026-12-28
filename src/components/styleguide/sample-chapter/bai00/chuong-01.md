@@ -1,3 +1,6 @@
+---
+status: ai-draft
+---
 # Chương 01 – Tiêu đề chương mẫu
 
 > Đây là tệp mẫu cho trang styleguide, không phải nội dung thật. Trang chương thật hiện nguyên văn tệp hướng dẫn.

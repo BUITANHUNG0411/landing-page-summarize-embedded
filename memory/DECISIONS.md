@@ -160,3 +160,18 @@ To generate lessons without approving each step, both tools now allow two folder
 
 ## 2026-12-28 – The course repo is checked before and after every lesson generation
 A shell command can still write into `~/Github_Project/learning-stm32`, and neither tool can block that fully. So the `/generate-lesson` workflow, when written, must run `git -C ~/Github_Project/learning-stm32 status --porcelain` before and after every run; any output means stop and report to me, never restore it yourself. The exception itself is now a hard rule in `AGENTS.md` section 3, and `~/stm32-scratch` was created. My decision.
+
+## 2026-12-28 – Lesson and chapter pages use Starlight's layout, our own content
+`/bai/baiXX` and `/bai/baiXX/chuong-YY` are still our own routes, wrapped in Starlight's `<StarlightPage>`; the guide files are still rendered by our loader, never by Starlight's Markdown pipeline. Reason: letting Starlight render the files would re-render code blocks and could break `npm run verbatim`, the "Chép" button and the lifted flip cards and quiz. The home page, `/styleguide` and 404 stay plain Astro pages. The `docs` collection Starlight requires is empty on purpose. Two libraries added with your agreement: `@astrojs/starlight` and `@astrojs/starlight-tailwind` (Pagefind comes with Starlight). Checked against the docs of the installed versions (Starlight 0.43.4, Pagefind 1.6.0). My request; the agent chose the approach.
+
+## 2026-12-28 – Five Starlight parts replaced so the two layouts feel like one site
+Site title (our "F1" brand), theme provider and theme menu (one `stm32:theme` / `stm32:motion` setting for every page; the boot script sets both the `dark` class and Starlight's `data-theme`), the content wrapper (no Starlight Markdown styles; `.chapter-prose` styles the guide text) and the page title (status label; a written chapter's title is its own `#` heading). Tailwind's Preflight is loaded in the lowest cascade layer on these pages because our components rely on it. Decided by the agent.
+
+## 2026-12-28 – A chapter file carries its status in frontmatter
+`status: studied` ("Đã học") or `status: ai-draft` ("Chưa kiểm duyệt"), required. The frontmatter is data about the file, not guide text: the loader and `npm run verbatim` skip it. A file from `inbox/` without one gets `studied`. Chapters without a file are kept out of search. My request on the labels; the agent's on the rest.
+
+## 2026-12-28 – Search ignores diacritics but not "đ"
+Pagefind 1.6 matches without diacritics by default ("khoi tao" finds "khởi tạo"), but "đ" is a letter of its own, so "dinh" does not find "định"; Starlight exposes no option for it. Left as is; noted under "Ideas for later" in `memory/PLAN.md`. My decision.
+
+## 2026-12-28 – Approved: the Starlight move, its trade-offs and the site URL
+Approved from before/after screenshots. The card-to-lesson view transition is gone (Starlight pages have no `ClientRouter`), accepted. Sidebar groups keep the home page names ("Mạng xe LIN/CAN/FlexRay"). `site` is the Cloudflare Workers address, so the sitemap is built. The old components in `_to_delete/src-components-lesson/` and `_to_delete/src-components-lesson-starlight/` were deleted. My decision.

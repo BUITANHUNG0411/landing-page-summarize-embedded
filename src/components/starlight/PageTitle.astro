@@ -1,0 +1,33 @@
+---
+/**
+ * Replaces Starlight's PageTitle. A written chapter opens with its status
+ * label, and its title is the guide file's own "#" heading, so no second
+ * title is printed. A lesson page prints its own header too. The `_top`
+ * anchor stays for the table of contents.
+ */
+import ChapterStatusBadge from "@/components/ChapterStatusBadge.astro";
+import type { chapterStatusLabel } from "@/lib/strings";
+
+const data = Astro.locals.starlightRoute.entry.data as {
+  title: string;
+  status?: keyof typeof chapterStatusLabel;
+  hideTitle?: boolean;
+};
+---
+
+{
+  data.status && (
+    <p class="mt-4">
+      <ChapterStatusBadge status={data.status} />
+    </p>
+  )
+}
+{
+  data.hideTitle ? (
+    <span id="_top" />
+  ) : (
+    <h1 id="_top" class="mt-4 text-h1 font-bold text-balance">
+      {data.title}
+    </h1>
+  )
+}

@@ -1,0 +1,17 @@
+---
+/**
+ * Replaces Starlight's theme menu with the site's own theme and motion
+ * buttons, so both settings work the same on every page.
+ */
+import MotionToggle from "@/components/MotionToggle.astro";
+import ThemeToggle from "@/components/ThemeToggle.astro";
+---
+
+<div class="flex items-center gap-2">
+  <MotionToggle />
+  <ThemeToggle />
+</div>
+
+<script>
+  import "@/lib/toggles";
+</script>

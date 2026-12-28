@@ -40,7 +40,11 @@ for (const lesson of (await readdir(SRC)).sort()) {
   for (const name of (await readdir(`${SRC}/${lesson}`)).sort()) {
     if (!name.endsWith(".md")) continue;
     const slug = name.replace(/\.md$/, "");
-    const source = await readFile(`${SRC}/${lesson}/${name}`, "utf8");
+    // The frontmatter (`status: …`) is data about the file, not guide text.
+    const source = (await readFile(`${SRC}/${lesson}/${name}`, "utf8")).replace(
+      /^---\r?\n[\s\S]*?\r?\n---\r?\n?/,
+      "",
+    );
     const html = await readFile(`${DIST}/${lesson}/${slug}/index.html`, "utf8");
     const article = html.slice(html.indexOf("<article"), html.indexOf("</article>"));
     const problems = [];

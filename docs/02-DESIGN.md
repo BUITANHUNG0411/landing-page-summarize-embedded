@@ -61,7 +61,9 @@ Two other directions ("Lò hàn", warm orange and pink, and "Giấy pastel", lig
 
 Build stages `.c` / `.i` / `.s` / `.o` / `.elf` / `.bin` use `stage-1` … `stage-6`, a ramp running from purple to teal.
 
-**Statuses**: a chapter is `done` = teal with a checkmark (its guide is written) or `todo` = grey, dimmed but still readable. A lesson card can also be part-written, which uses `status-partial` (purple). Tokens `status-done`, `status-partial`, `status-todo`. Nothing here records how far anyone has studied.
+**Statuses**: a chapter is `done` = teal with a checkmark (its guide is written) or `todo` = grey, dimmed but still readable. A lesson card can also be part-written, which uses `status-partial` (purple). Tokens `status-done`, `status-partial`, `status-todo`.
+
+A written chapter also opens with the label of its file's `status`: `studied` → "Đã học" (teal, `status-done`), `ai-draft` → "Chưa kiểm duyệt" (amber, `warning`). In the sidebar, a chapter with no guide file is dimmed and carries a grey "Chưa có" badge.
 
 **Syntax highlighting** uses the `--code-*` variables, which point at the technical colours, so code follows the theme instead of being frozen to one palette. The Shiki theme that emits them is `src/lib/code-theme.ts`.
 
@@ -91,9 +93,8 @@ The base is shadcn/ui, adapted to the tokens. The site's own components (in `src
 | `LessonCard` | a lesson card in the roadmap: number, title, group, and how many chapters have a guide |
 | `CoverageRing` | a ring that draws itself, showing how many chapters have a guide |
 | `ChapterNav` | a lesson's table of contents: every chapter, written or not, each linking to its page |
-| `ChapterToc` | a chapter's own `##` / `###` headings, beside the text (folded above it on a phone) |
-| `ChapterPager` | previous / next chapter |
-| `.chapter-prose` (CSS, `global.css`) | the look of a guide file's Markdown: headings, lists, tables, inline code, the intro quote, code blocks with a language label and a copy button, and the callouts for "Kết quả mong đợi" (primary) and "Tự kiểm tra" (warm) |
+| `ChapterStatusBadge` | "Đã học" / "Chưa kiểm duyệt" at the top of a written chapter, from its `status` |
+| `.chapter-prose` (CSS, `tokens.css`) | the look of a guide file's Markdown: headings, lists, tables, inline code, the intro quote, code blocks with a language label and a copy button, and the callouts for "Kết quả mong đợi" (primary) and "Tự kiểm tra" (warm) |
 | `PipelineDiagram` | the clickable isometric build chain |
 | `MemoryMap` | a to-scale Flash/SRAM map |
 | `CommonMistakeCard` | the "Lỗi hiểu thường gặp" flip card: "Hiểu sai" on the front, "Thực tế" on the back, word for word from the guide |
@@ -102,6 +103,12 @@ The base is shadcn/ui, adapted to the tokens. The site's own components (in `src
 | `EmptyState` | the cute "Chưa có hướng dẫn" placeholder |
 | `SampleBanner` | the "Đây là dữ liệu mẫu" notice, shown while `course.json` has `sample: true` |
 | `ThemeToggle`, `MotionToggle` | light/dark and motion on/off buttons |
+
+**Lesson and chapter pages use Starlight's layout** (see `04-TECH.md`): its header with search, the left sidebar (four groups → lessons → chapters), the "Trên trang này" table of contents on the right and its previous/next links. The home page, `/styleguide` and 404 keep their own layout. To make both look like one site:
+
+- `src/styles/starlight.css` points Starlight's variables (`--sl-color-*`, `--sl-font`, `--sl-font-mono`, `--sl-shadow-*`, `--sl-text-h1`) at the tokens above, so colour, fonts and shadows follow light and dark like everywhere else; badges, the current sidebar item and the search box use the `radius-*` tokens; the header is frosted glass and the main area carries the same soft glow as the home page.
+- Five Starlight parts are replaced by ours (`src/components/starlight/`): the site title becomes `SiteBrand` (the "F1" mark and name, as in the home page header), the theme menu becomes `ThemeToggle` + `MotionToggle`, the theme start-up script is the site's own (one setting for every page), the content wrapper drops Starlight's Markdown styles (`.chapter-prose` styles the guide text instead), and the page title shows `ChapterStatusBadge`.
+- Starlight's own UI words are its built-in Vietnamese ("Tìm kiếm", "Trên trang này", "Tổng quan", "Trước", "Tiếp").
 
 Every interactive component has all of its states: default, hover, pressed, keyboard focus, disabled, loading, empty. All of them are shown on `/styleguide`.
 

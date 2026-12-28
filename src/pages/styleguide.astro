@@ -10,6 +10,7 @@ import MemoryMap from "@/components/widgets/MemoryMap.astro";
 import { PipelineDiagram } from "@/components/widgets/PipelineDiagram";
 import { Quiz } from "@/components/widgets/Quiz";
 import PredictReveal from "@/components/widgets/PredictReveal.astro";
+import ChapterStatusBadge from "@/components/ChapterStatusBadge.astro";
 import StatusBadge from "@/components/StatusBadge.astro";
 import MotionToggle from "@/components/MotionToggle.astro";
 import ThemeToggle from "@/components/ThemeToggle.astro";
@@ -386,6 +387,13 @@ static void led_init(void) {
           <StatusBadge status="todo" />
           <StatusBadge status="done" compact={true} />
           <StatusBadge status="todo" compact={true} />
+        </div>
+        <p class="text-caption text-muted-foreground">
+          Đầu mỗi chương đã viết: trạng thái lấy từ frontmatter <code>status</code> của tệp.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <ChapterStatusBadge status="studied" />
+          <ChapterStatusBadge status="ai-draft" />
         </div>
         <ul class="grid grid-cols-3 gap-3 sm:max-w-md">
           {

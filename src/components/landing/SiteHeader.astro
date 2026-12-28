@@ -1,5 +1,6 @@
 ---
 import MotionToggle from "@/components/MotionToggle.astro";
+import SiteBrand from "@/components/SiteBrand.astro";
 import ThemeToggle from "@/components/ThemeToggle.astro";
 
 interface Props {
@@ -14,19 +15,7 @@ const { links = [] } = Astro.props;
   <div
     class="mx-auto flex w-full max-w-(--container-page) items-center justify-between gap-4 px-4 py-3"
   >
-    <a
-      href="/"
-      class="flex items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-    >
-      <span
-        class="grid size-8 place-items-center rounded-sm bg-primary/15 font-mono text-caption font-medium text-primary"
-        aria-hidden="true">F1</span
-      >
-      <span class="flex flex-col leading-tight">
-        <span class="font-medium">STM32F103 Blue Pill</span>
-        <span class="text-caption text-muted-foreground">Hướng dẫn cho người mới</span>
-      </span>
-    </a>
+    <SiteBrand />
 
     <div class="flex items-center gap-2">
       {

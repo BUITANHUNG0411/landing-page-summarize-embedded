@@ -12,7 +12,7 @@ never change a command (hard rule in `AGENTS.md`).
    - If there is nothing to process, say so and stop. If there are several, do them one at a time in order of lesson, then chapter.
 3. For each file:
    1. Read the whole file. `XX` gives the lesson and `YY` the chapter. Check that chapter `YY` exists for lesson `XX` in `src/content/syllabus.json` and that its name matches the file's `#` heading. If not, ask.
-   2. Copy the file to `src/content/chapters/baiXX/chuong-YY.md`, replacing any older version of that chapter.
+   2. Copy the file to `src/content/chapters/baiXX/chuong-YY.md`, replacing any older version of that chapter. If the file has no frontmatter, add `---` / `status: studied` / `---` at the top (`docs/05-CONTENT.md` section 3, Chapter files) and say so in the report.
    3. Sanitize the copy per section 6 of `docs/05-CONTENT.md` — the only edit allowed. Anything that would change a command: ask first.
    4. Review it per section 7: doubtful sentences and spelling mistakes go into the report, not into edits.
    5. Check that the two lifted sections were recognized: the chapter page should show flip cards under "Lỗi hiểu thường gặp" and a quiz under "Tự kiểm tra". If one of them shows as plain text, a line has an unexpected shape; say which line in the report (do not reshape it).

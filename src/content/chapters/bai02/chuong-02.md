@@ -1,3 +1,6 @@
+---
+status: studied
+---
 # Chương 02 – Đọc source trước khi build
 
 > Bạn sẽ học: giao diện giữa các tệp C, .data/.bss, logic kiểm tra startup · Cần biết trước: C cơ bản và chương 01 · Đầu vào → Công cụ → Đầu ra: source/platform → đọc mã → hiểu luồng chương trình

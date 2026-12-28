@@ -1,0 +1,9 @@
+---
+/**
+ * Replaces Starlight's ThemeProvider: the site keeps one theme setting for
+ * every page (`stm32:theme`), instead of Starlight's own `starlight-theme`.
+ */
+import { bootPrefsScript } from "@/lib/boot-prefs";
+---
+
+<script is:inline set:html={bootPrefsScript} />

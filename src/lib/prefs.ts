@@ -37,6 +37,8 @@ export function getTheme(): Theme {
 
 export function setTheme(theme: Theme): void {
   document.documentElement.classList.toggle("dark", theme === "dark");
+  // Starlight's own styles follow this attribute (lesson and chapter pages).
+  document.documentElement.dataset.theme = theme;
   remember(STORAGE_KEY.theme, theme);
   announce();
 }

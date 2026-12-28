@@ -2,6 +2,7 @@
 import { ClientRouter } from "astro:transitions";
 
 import "../styles/global.css";
+import { bootPrefsScript } from "../lib/boot-prefs";
 
 interface Props {
   title: string;
@@ -39,39 +40,7 @@ const { title, description = "", noindex = false } = Astro.props;
 
     <ClientRouter />
 
-    {/* Restores theme and motion before the first paint, so nothing flashes.
-        Runs again after a view transition, which replaces the html attributes. */}
-    <script is:inline>
-      (function () {
-        function stored(key) {
-          try {
-            return localStorage.getItem(key);
-          } catch (error) {
-            return null;
-          }
-        }
-        function applyPrefs() {
-          var root = document.documentElement;
-          var theme = stored("stm32:theme");
-          if (theme !== "light" && theme !== "dark") {
-            theme = window.matchMedia("(prefers-color-scheme: light)").matches
-              ? "light"
-              : "dark";
-          }
-          root.classList.toggle("dark", theme === "dark");
-
-          var motion = stored("stm32:motion");
-          if (motion !== "on" && motion !== "off") {
-            motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-              ? "off"
-              : "on";
-          }
-          root.dataset.motion = motion;
-        }
-        applyPrefs();
-        document.addEventListener("astro:after-swap", applyPrefs);
-      })();
-    </script>
+    <script is:inline set:html={bootPrefsScript} />
   </head>
   <body>
     <slot />

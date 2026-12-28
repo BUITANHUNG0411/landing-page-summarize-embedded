@@ -1,3 +1,6 @@
+---
+status: studied
+---
 # Chương 01 – Chuẩn bị Terminal và thư mục
 
 > Bạn sẽ học: chuẩn bị môi trường build STM32 · Cần biết trước: C cơ bản, cách mở Terminal · Đầu vào → Công cụ → Đầu ra: project → Shell và Arm GNU Toolchain → môi trường build sẵn sàng

@@ -78,6 +78,18 @@ Dropped on 2026-12-25: the 2.5D SVG hero is what gets built, and no 3D version i
 
 **I approve by:** the lesson page showing exactly what the guide file says, with nothing invented, and the sample banner gone.
 
+## M6b – Lesson and chapter pages on Starlight
+- [x] Starlight 0.43.4 lays out `/bai/baiXX` and `/bai/baiXX/chuong-YY`; the home page, `/styleguide` and 404 unchanged (pixel-identical screenshots)
+- [x] Sidebar: 4 groups → lessons → every chapter from `syllabus.json`; unwritten chapters dimmed with "Chưa có"
+- [x] Vietnamese UI; Pagefind search, diacritics ignored ("khoi tao" finds "khởi tạo"; "đ" still differs from "d")
+- [x] "Mạch đêm" tokens mapped onto Starlight; site brand, theme and motion buttons shared with the home page
+- [x] Flip cards and the self-marked quiz kept; `npm run verbatim` passes
+- [x] Status label from frontmatter: `studied` → "Đã học", `ai-draft` → "Chưa kiểm duyệt"
+- [x] Public `site` URL set in `astro.config.mjs`, so the sitemap is built
+- [x] Approved on 2026-12-28 (before/after screenshots); the lost card-to-lesson transition is accepted
+
+**I approve by:** opening `/bai/bai02/chuong-02`, using the sidebar and the search, and feeling it is the same site as the home page.
+
 ## M7 – Lesson 02 scrollytelling
 - [ ] "Hành trình một biến" (only once there are real build figures)
 
@@ -89,5 +101,6 @@ Dropped on 2026-12-25: the 2.5D SVG hero is what gets built, and no 3D version i
 - [ ] Write the `/generate-lesson` workflow (`docs/workflows/generate-lesson.md` and both command pointers). **Mandatory step**: before and after every run, `git -C ~/Github_Project/learning-stm32 status --porcelain` must print nothing; if it prints anything, stop and tell me, and never restore it yourself.
 
 ## Ideas for later (not started)
+- Search: make "d" find "đ" ("dinh" → "định"); Pagefind has no option for it, so it needs a workaround
 - A Blue Pill chip mascot (needs my agreement)
 - A page collecting every "Lỗi hiểu thường gặp" card from all lessons, for fast revision

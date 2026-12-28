@@ -5,6 +5,9 @@
 | Thing | Used for |
 |---|---|
 | **Astro** (latest stable), `output: "static"` | the site framework, static page generation, content collections |
+| **Starlight** (`@astrojs/starlight`, latest stable) | the layout of the lesson and chapter pages only: sidebar, header, search, table of contents, previous/next |
+| `@astrojs/starlight-tailwind` | Starlight's official bridge so Tailwind v4 classes and Starlight's styles work together |
+| **Pagefind** (bundled with Starlight) | full-text search, built at `npm run build` into `dist/pagefind/` |
 | **React** (Astro islands) | interactive parts only |
 | **TypeScript** strict | all code |
 | **Tailwind CSS v4** | styling, tokens in `@theme` |
@@ -43,6 +46,7 @@ Versions: use `npm`; record the required Node version in `.nvmrc` and in `packag
 │   ├── content.config.ts    ← the zod schema
 │   ├── components/
 │   │   ├── ui/              ← shadcn
+│   │   ├── starlight/       ← our replacements for five Starlight parts (section 10)
 │   │   ├── landing/
 │   │   ├── lesson/
 │   │   ├── widgets/
@@ -50,7 +54,7 @@ Versions: use `npm`; record the required Node version in `.nvmrc` and in `packag
 │   ├── layouts/
 │   ├── pages/               ← index.astro, bai/[id].astro, bai/[id]/[chapter].astro, styleguide.astro, 404.astro
 │   ├── lib/                 ← motion.ts, shared helpers
-│   └── styles/global.css
+│   └── styles/            ← tokens.css (shared), global.css (home, styleguide, 404), starlight.css (lesson pages)
 ├── scripts/                 ← one-off helpers (build-syllabus.mjs)
 ├── tests/                   ← Playwright screenshots, the verbatim check
 ├── screenshots/             ← screenshots for me to approve (not committed; in .gitignore)
@@ -123,4 +127,19 @@ The site is deployed by **Cloudflare Workers** (static assets only, no Worker sc
 - Default `html_handling` (`auto-trailing-slash`): `/bai/bai02` redirects to `/bai/bai02/`, which serves `dist/bai/bai02/index.html`.
 - Wrangler is **not** a project dependency; Cloudflare's build fetches it with `npx`. To check the configuration locally without deploying: `npm run build && npx wrangler deploy --dry-run`. Its local state folder `.wrangler/` is git-ignored.
 - Because a push to `main` publishes the site, the push rule in `docs/07-GIT.md` is also the deploy rule. The agent never runs `wrangler deploy` itself (without `--dry-run`) and never touches the Cloudflare account.
+
+## 10. Starlight (lesson and chapter pages)
+
+Starlight 0.43 lays out `/bai/baiXX` and `/bai/baiXX/chuong-YY` only. The home page, `/styleguide` and `404` are plain Astro pages and do not change.
+
+- **Our pages, Starlight's layout.** Both routes are still our own files in `src/pages/bai/`, wrapped in Starlight's `<StarlightPage>` component (the documented way to use its layout on custom pages). The guide files are still rendered by our loader, never by Starlight's Markdown pipeline, so `npm run verbatim` keeps its meaning and `expressiveCode` is off.
+- **The `docs` collection** is required by Starlight and is empty on purpose (`loader: () => []`). Its schema is `docsSchema()` extended with the two fields our pages pass: `status` and `hideTitle`. The build prints one warning about this empty collection.
+- **Sidebar** is built in `src/lib/sidebar.ts` when the config loads, from `course.json`, `syllabus.json` and the chapter files: the four groups, every lesson collapsed (the current one opens by itself), "Tổng quan bài" then every chapter. A chapter without a file gets the class `chapter-missing` and a "Chưa có" badge.
+- **Language**: one root locale, `lang: "vi"`, so Starlight's built-in Vietnamese strings are used.
+- **Styling**: `src/styles/starlight.css` is Starlight's `customCss`. It follows the setup in Starlight's Tailwind guide (layer order, `@astrojs/starlight-tailwind`, Tailwind theme and utilities) plus Tailwind's Preflight in the lowest layer, which our components rely on, then `tokens.css` and the mapping of Starlight's variables.
+- **Overrides** (`components` in `astro.config.mjs`): `SiteTitle`, `ThemeProvider`, `ThemeSelect`, `MarkdownContent`, `PageTitle`, in `src/components/starlight/`. Theme and motion use one setting for the whole site (`stm32:theme`, `stm32:motion`); the boot script is `src/lib/boot-prefs.ts`, shared with `BaseLayout.astro`, and sets both the `dark` class (our tokens) and `data-theme` (Starlight).
+- **Search**: Pagefind, Starlight's default. It ignores diacritics by default (`exactDiacritics` off), so "khoi tao" finds "khởi tạo". It treats "đ" and "d" as different letters, so "dinh" does not find "định"; Starlight exposes no option to change that. Chapters without a file are left out of the index (`pagefind: false`). The home page and styleguide are not indexed.
+- **Our own 404 stays**: `disable404Route: true`.
+- **`site`** in `astro.config.mjs` is the public Cloudflare Workers address; with it Starlight builds `sitemap-index.xml` (through `@astrojs/sitemap`, which comes with Starlight).
+- Moving from the home page to a lesson page is now a full page load: Starlight pages carry no `ClientRouter`, so the card-to-lesson view transition no longer plays. Accepted on 2026-12-28.
 

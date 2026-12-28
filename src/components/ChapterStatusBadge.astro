@@ -1,0 +1,29 @@
+---
+/**
+ * A written chapter's status, from its file's frontmatter: "Đã học" when I
+ * studied it, "Chưa kiểm duyệt" when an AI wrote it and nobody has checked it.
+ * Shown at the top of the chapter page.
+ */
+import { chapterStatusLabel } from "@/lib/strings";
+
+interface Props {
+  status: keyof typeof chapterStatusLabel;
+}
+
+const { status } = Astro.props;
+
+/** Full class strings, so Tailwind can find them while scanning. */
+const style = {
+  studied: "border-status-done/40 bg-status-done/12 text-status-done",
+  "ai-draft": "border-warning/40 bg-warning/12 text-warning",
+} as const;
+---
+
+<span
+  class:list={[
+    "inline-flex items-center rounded-sm border px-2.5 py-1 text-caption font-medium",
+    style[status],
+  ]}
+>
+  {chapterStatusLabel[status]}
+</span>

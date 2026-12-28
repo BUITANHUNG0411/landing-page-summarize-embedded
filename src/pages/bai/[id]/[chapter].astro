@@ -1,18 +1,13 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { ChevronDown } from "lucide-react";
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 
 import SampleBanner from "@/components/landing/SampleBanner.astro";
-import SiteFooter from "@/components/landing/SiteFooter.astro";
-import SiteHeader from "@/components/landing/SiteHeader.astro";
-import ChapterPager from "@/components/lesson/ChapterPager.astro";
-import ChapterToc from "@/components/lesson/ChapterToc.astro";
 import CommonMistakeCard from "@/components/lesson/CommonMistakeCard.astro";
 import EmptyState from "@/components/lesson/EmptyState.astro";
 import { Quiz } from "@/components/widgets/Quiz";
-import BaseLayout from "@/layouts/BaseLayout.astro";
 import { chapterLabel, loadChapters, loadCourse } from "@/lib/course-data";
-import { groupLabel } from "@/lib/strings";
+import { ui } from "@/lib/strings";
 
 /** One page per chapter the course has, written or not. */
 export const getStaticPaths = (async () => {
@@ -21,141 +16,71 @@ export const getStaticPaths = (async () => {
 
   return course.lessons.flatMap((lesson) => {
     const list = chapters[lesson.id] ?? [];
-    return list.map((chapter, index) => ({
+    return list.map((chapter) => ({
       params: { id: lesson.id, chapter: chapter.slug },
       props: {
         lesson,
         chapter,
-        previous: list[index - 1],
-        next: list[index + 1],
         sample: course.sample,
         courseSource: course.source,
-        updated: course.updated,
       },
     }));
   });
 }) satisfies GetStaticPaths;
 
-const { lesson, chapter, previous, next, sample, courseSource, updated } = Astro.props;
+const { lesson, chapter, sample, courseSource } = Astro.props;
 
 const data = chapter.entry?.data;
 const lessonLabel = `Bài ${String(lesson.number).padStart(2, "0")}`;
 const label = chapterLabel(chapter.number);
-const headings = data?.headings ?? [];
-const hasToc = headings.some((heading) => heading.depth === 2 || heading.depth === 3);
-
-const linkClass =
-  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+/** Starlight builds the "Trên trang này" list from these (levels 2 and 3). */
+const headings = data?.headings.filter((heading) => heading.depth >= 2) ?? [];
 ---
 
-<BaseLayout
-  title={`${label} — ${chapter.title} · ${lessonLabel}`}
-  description={`${label} của ${lessonLabel} (${lesson.title}): ${chapter.title}.`}
+<StarlightPage
+  frontmatter={{
+    title: `${label} – ${chapter.title}`,
+    description: `${label} của ${lessonLabel} (${lesson.title}): ${chapter.title}.`,
+    status: data?.status,
+    hideTitle: Boolean(data),
+    // A chapter with no guide file has nothing to find; keep it out of search.
+    pagefind: Boolean(data),
+  }}
+  headings={headings}
 >
   {sample && <SampleBanner />}
-  <SiteHeader
-    links={[
-      { label: "Lộ trình", href: "/#lo-trinh" },
-      { label: lessonLabel, href: `/bai/${lesson.id}` },
-    ]}
-  />
 
-  <main class="vibe-glow">
-    <div class="mx-auto w-full max-w-(--container-page) px-4 pb-24 pt-10">
-      <nav aria-label="Đường dẫn" class="text-caption text-muted-foreground">
-        <a href="/" class={linkClass}>Trang chủ</a>
-        <span aria-hidden="true"> · </span>
-        <a href="/#lo-trinh" class={linkClass}>{groupLabel[lesson.group]}</a>
-        <span aria-hidden="true"> · </span>
-        <a href={`/bai/${lesson.id}`} class={linkClass}>{lessonLabel} — {lesson.shortTitle}</a>
-        <span aria-hidden="true"> · </span>
-        <span class="text-foreground">{label}</span>
-      </nav>
-
-      <div
-        class:list={[
-          "mt-8 gap-12",
-          hasToc && "lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start",
-        ]}
-      >
-        {
-          hasToc && (
-            <aside class="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pb-4">
-              <p class="mb-2 px-2 font-mono text-caption text-primary">
-                {lessonLabel} · {label}
+  <article class="flex min-w-0 flex-col gap-6">
+    {
+      data ? (
+        data.parts.map((part) =>
+          part.kind === "markdown" ? (
+            <div class="chapter-prose" set:html={part.html} />
+          ) : part.kind === "mistakes" ? (
+            <div class="flex flex-col gap-3">
+              <p class="text-caption text-muted-foreground">
+                Bấm vào thẻ, hoặc nhấn Tab rồi Space, để lật.
               </p>
-              <nav aria-label="Mục lục chương">
-                <ChapterToc headings={headings} />
-              </nav>
-            </aside>
-          )
-        }
+              <div class="grid gap-4 md:grid-cols-2" data-stagger-group>
+                {part.items.map((mistake) => (
+                  <CommonMistakeCard mistake={mistake} />
+                ))}
+              </div>
+            </div>
+          ) : (
+            <Quiz items={part.items} client:visible />
+          ),
+        )
+      ) : (
+        <EmptyState body="Chương này chưa được viết. Khi tệp hướng dẫn của chương có, nội dung sẽ hiện ra ở đây." />
+      )
+    }
+  </article>
 
-        <article class="flex min-w-0 max-w-3xl flex-col gap-6">
-          {
-            hasToc && (
-              <details class="group rounded-lg border border-border bg-card shadow-low lg:hidden">
-                <summary class="flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-4 py-3 text-caption font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
-                  Mục lục chương
-                  <ChevronDown
-                    aria-hidden="true"
-                    className="size-4 text-muted-foreground transition-transform duration-(--duration-fast) group-open:rotate-180 motion-off:transition-none"
-                  />
-                </summary>
-                <nav aria-label="Mục lục chương" class="border-t border-border px-2 py-2">
-                  <ChapterToc headings={headings} />
-                </nav>
-              </details>
-            )
-          }
-
-          {
-            data ? (
-              data.parts.map((part) =>
-                part.kind === "markdown" ? (
-                  <div class="chapter-prose" set:html={part.html} />
-                ) : part.kind === "mistakes" ? (
-                  <div class="flex flex-col gap-3">
-                    <p class="text-caption text-muted-foreground">
-                      Bấm vào thẻ, hoặc nhấn Tab rồi Space, để lật.
-                    </p>
-                    <div class="grid gap-4 md:grid-cols-2" data-stagger-group>
-                      {part.items.map((mistake) => (
-                        <CommonMistakeCard mistake={mistake} />
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <Quiz items={part.items} client:visible />
-                ),
-              )
-            ) : (
-              <>
-                <div class="chapter-prose">
-                  <h1>{label} – {chapter.title}</h1>
-                </div>
-                <EmptyState
-                  body="Chương này chưa được viết. Khi tệp hướng dẫn của chương có, nội dung sẽ hiện ra ở đây."
-                />
-              </>
-            )
-          }
-
-          <div class="mt-10">
-            <ChapterPager
-              lessonId={lesson.id}
-              lessonNumber={lesson.number}
-              previous={previous}
-              next={next}
-            />
-          </div>
-        </article>
-      </div>
-    </div>
-  </main>
-
-  <SiteFooter updated={updated} source={courseSource} />
-</BaseLayout>
+  <p class="mt-12 border-t border-border pt-4 text-caption text-muted-foreground">
+    {ui.sourcePrefix}: {courseSource}
+  </p>
+</StarlightPage>
 
 <script>
   import "@/lib/lesson";

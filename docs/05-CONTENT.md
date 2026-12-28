@@ -2,7 +2,7 @@
 
 ## 1. Principles
 
-- The site is a **public guide for beginners**, not a study diary. Nothing records how far anyone has studied; a status only says whether a chapter's guide has been written.
+- The site is a **public guide for beginners**, not a study diary. A chapter shows whether its guide is written and, once written, its `status` (below); nothing else records study progress.
 - **My guide file is the source; the site only displays it.** A chapter page shows the guide file word for word: every code block, table, text diagram, list and bold word. The agent never rewrites, summarizes, merges or reorders it, never changes a command, and never adds explanations of its own. Spelling is corrected only when I agree.
 - Only two sections are lifted out to be interactive, using the file's exact wording: "Lỗi hiểu thường gặp" becomes flip cards and "Tự kiểm tra" becomes a self-marked quiz. Everything else is decorated with CSS only (code blocks with a copy button, tables, callouts for "Kết quả mong đợi" and "Tự kiểm tra" inside a step).
 - Lesson content lives only in `src/content/`. The interface only reads from there.
@@ -60,7 +60,16 @@ Rerun the script only when the course itself changes, and review the diff.
 
 ### Chapter files
 
-`src/content/chapters/baiXX/chuong-YY.md` is the guide file `BaiXX_ChapYY_Huong_dan.md`, byte for byte apart from sanitizing. Its chapter number must exist in `syllabus.json` for that lesson, or the build fails. The loader (`src/lib/chapter-loader.ts`) renders it with Astro's own Markdown processor, with smart punctuation off so `--version` never turns into `–version`, and stores it as an ordered list of parts:
+`src/content/chapters/baiXX/chuong-YY.md` is the guide file `BaiXX_ChapYY_Huong_dan.md`, byte for byte apart from sanitizing and a frontmatter block at the very top:
+
+```md
+---
+status: studied
+---
+# Chương 02 – …
+```
+
+`status` is required, or the build fails: `studied` (I studied the chapter and wrote or checked the guide; shown as "Đã học") or `ai-draft` (written by an AI and not yet reviewed; shown as "Chưa kiểm duyệt"). The frontmatter is data about the file, not guide text: the loader and `npm run verbatim` both skip it. A guide file from `inbox/` that has no frontmatter gets `status: studied`, since those are my own files; the report says so. Its chapter number must exist in `syllabus.json` for that lesson, or the build fails. The loader (`src/lib/chapter-loader.ts`) renders it with Astro's own Markdown processor, with smart punctuation off so `--version` never turns into `–version`, and stores it as an ordered list of parts:
 
 - `markdown`: the guide's own text as HTML;
 - `mistakes`: the "Hiểu sai" / "Thực tế" pairs, word for word;
