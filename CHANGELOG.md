@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 23, AI drafts (`/generate-lesson 23`)
+- Bai 23 (FlexRay software) ai-draft: 12 chapters. all-matrix builds 15 ELF with 0 warnings. Header packing, CRC-11/CRC-24, corrupted-byte CRCs, packed bitstream (128 bit, Bits[0]=0x06), dynamic start 210, PSC 71/ARR 99 and the TIM2 vector entry checked on the machine. Reading the example variables in GDB needs a board and is listed as expected values.
+
 ## 2026-12-28 – Bài 22, AI drafts (`/generate-lesson 22`)
 - Bai 22 (FlexRay theory) ai-draft: 12 chapters. Schedule, dynamic-segment, ppm drift, header bytes, CRC-11 0x195 and CRC-24 (51D1DE, 378BDB, test vectors 7979BD, 1F23B8) all recomputed in shell and match the course. make matrix builds O0/Og/Os; the GDB read-out needs a board and is listed as expected values.
 

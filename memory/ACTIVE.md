@@ -129,6 +129,7 @@ When something goes wrong:
 | 17 | 7 | 1 | 0 | Theory; numbers re-checked in shell; make matrix OK (O0 1944, Og 1452, Os 1312 text); GDB read-out left as expected values (no QEMU outside 02–05) |
 | 21 | 6 | 1 | 0 | Theory; prepare_vendor.sh needs the Bai 12 folder next to the copy; all-matrix 36/36, 0 warnings; CRC-21 0x08AAF8 quoted from the course, not recomputed |
 | 22 | 11 | 1 | 0 | Theory; every number incl. CRC-11 and CRC-24 recomputed in shell and matches; make matrix OK; GDB read-out left as expected values |
+| 23 | 10 | 2 | 0 | Software model; all-matrix 15/15, 0 warnings; codec, bitstream, dynamic and TIM2 numbers recomputed and match; TIM2 vector checked in ELF; GDB read-out and the course DWT timings not re-measured |
 
 ### Chapters with a problem
 
@@ -141,4 +142,4 @@ When something goes wrong:
 ## Next
 
 Continue the batch run: the next unticked lesson in `memory/PLAN.md`,
-"Generate lessons" (now Bài 23). In a new session, `/next` picks it up.
+"Generate lessons" (now Bài 06). In a new session, `/next` picks it up.
