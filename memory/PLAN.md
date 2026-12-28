@@ -124,7 +124,7 @@ Batch order (2026-12-28, run without stopping; rules in `memory/ACTIVE.md`, "Bat
 - [x] Bài 09 – drafted 2026-12-28
 - [x] Bài 12 – drafted 2026-12-28
 - [x] Bài 24 – drafted 2026-12-28
-- [ ] Bài 01
+- [x] Bài 01 – drafted 2026-12-28
 
 ## Ideas for later (not started)
 - Search: make "d" find "đ" ("dinh" → "định"); Pagefind has no option for it, so it needs a workaround

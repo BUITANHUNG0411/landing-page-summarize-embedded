@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 01, AI drafts (`/generate-lesson 01`)
+- Bai 01 (ST-Link, SWD) ai-draft: 8 chapters. It is a board lesson, so the machine part covers: openocd and gdb-multiarch found, with versions; the stlink.cfg and stm32f1x.cfg scripts exist; and the real errors without a probe (OpenOCD 'Error: open failed', GDB 'Connection refused', nothing on port 3333). It also decodes the course's example values (CPUID, IDCODE, Flash size, UID, xPSR, vector, RCC/CRH/BSRR masks). Chapters 03 and 04 have 'needs a board' parts. The chapter 08 quiz is the course's 10 questions, verbatim. This OpenOCD dev snapshot auto-selects 'swd (dapdirect)' where the course says hla_swd.
+
 ## 2026-12-28 – Bài 24, AI drafts (`/generate-lesson 24`)
 - Bai 24 (two-ECU CAN lamp project) ai-draft: 10 chapters. The starter kit stops at #error on purpose in body_ecu/main.c:47 and cluster_ecu/main.c:35. The code was not changed; chapter 08 shows the error and says so. All 7 modules compile on their own (exit 0); CanProtocol, BodyControl and ClusterControl have 0 bytes of text because their bodies are unimplemented. Checked on the machine: the Config values (read with gdb from the .o files), bit timing 500 kbit/s with an 83.3% sample point, the 5 payloads, a bus load of 8710 bit/s (1.74%), filter IDs, hysteresis, uint32 elapsed time across wraparound, debounce and the MMIO addresses. Spec: 47 requirements, 48 tests all NOT_RUN, 47 trace links. Chapters 03, 08 and 09 have 'needs a board' parts.
 
