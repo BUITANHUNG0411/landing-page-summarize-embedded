@@ -69,6 +69,10 @@ Before/after images of the Starlight move: `screenshots/before-after/`
   two Bài 02 files only. `qemu-system-arm` is **not installed** yet (the
   workflow proposes `sudo dnf install qemu-system-arm`); the debugger is
   `gdb-multiarch` (no `arm-none-eabi-gdb` on this machine).
+- Bài 02 Chương 03–11 drafted on 2026-12-28 (`/generate-lesson 02`); QEMU
+  11.1.4 is now installed. Lessons in body text must not use numbered lists
+  or a `gdb` code fence: the verbatim test then fails (numbers are drawn by
+  CSS; the fence label shows as "plaintext"). Use `-` bullets and `text`.
 - `scripts/` is a new top-level directory (it holds `build-syllabus.mjs`);
   `docs/04-TECH.md` lists it, but you have not approved it yet.
 - Text diagrams: arrows and box-drawing characters come from a fallback
@@ -86,5 +90,6 @@ Before/after images of the Starlight move: `screenshots/before-after/`
 
 ## Next
 
-Open a new session and type `/generate-lesson 02` (chapters 03–11). The
-order of lessons is in `memory/PLAN.md`, "Generate lessons".
+Review the Bài 02 drafts (Chương 03–11, `ai-draft`) in the browser; when one
+reads right, set its `status` to `studied` (or drop a corrected file into
+`inbox/`). Then open a new session and type `/generate-lesson 03`.

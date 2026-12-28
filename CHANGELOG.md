@@ -10,6 +10,14 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 02, AI drafts (`/generate-lesson 02`)
+- Guide written: Chương 03–11 (new), all `status: ai-draft` ("Chưa kiểm duyệt"). Chương 01–02 stay `studied`, untouched. Lesson now 11 / 11.
+- Written by the agent from the course file, with output really run in `~/stm32-scratch/Bai02/` (Fedora, GCC 15.2.0, binutils 2.45; Chương 09 also QEMU 11.1.4 netduinoplus2 and gdb-multiarch 18.1).
+- Kinds: terminal 03–08 and 11; half 09 and 10 (board steps listed under "Cần mạch – tạm bỏ qua"); none board-only.
+- Interactive parts: 6/6/6/7/7/6/6/6/6 flip cards (Chương 03–11), 5 quiz questions each, 7 in Chương 11.
+- Paths: the scratch path in linker error output (Chương 10) was rewritten to the course path; `/home/<user>` became `~`.
+- Needs review: see the report of that day (QEMU is an STM32F405, not the F103; GCC deleted an old `.i` when a preprocess failed).
+
 ## 2026-12-26 – Bài 02, re-imported word for word
 - Chapters are now shown word for word from the guide files: `src/content/chapters/bai02/chuong-01.md` and `chuong-02.md` are byte-for-byte copies of `Bai02_Chap01_Huong_dan.md` and `Bai02_Chap02_Huong_dan.md` (nothing needed sanitizing; the `cd ~/Github_Project/…` command was kept as written, by decision).
 - Chapters are numbered as the course numbers them: Bài 02 has Chương 01–11 (from `syllabus.json`), so the lesson now reads 2 / 11. The former "2.3" entry named after the "Đọc tiếp" line is gone.
