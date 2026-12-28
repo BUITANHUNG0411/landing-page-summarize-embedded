@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 09, AI drafts (`/generate-lesson 09`)
+- Bai 09 (EXTI, NVIC, SysTick) ai-draft: 5 chapters. Both projects build (Og, plus the O0/Os matrix). The EXTI0 and SysTick vectors (0x08000155 = handler + 1), the breakpoint lines 124 (P01) and 85/122/138 (P02), the CRL/EXTICR/IPR values, the NVIC_Init priority 0x80, the LOAD table and the unsigned wrap difference of 500 were checked on the machine. Course difference: the P01 BIN is 1456 bytes against the course's 1448 (GCC 12.2.1); P02 is 1280, the same. Chapters 01, 03, 04 and 05 have 'needs a board' parts (flash, GDB, restore).
+
 ## 2026-12-28 – Bài 20, AI drafts (`/generate-lesson 20`)
 - Bai 20 (Classical CAN and bxCAN with SPL) ai-draft: 6 chapters, one per part A-F of the guide. make all-matrix builds 75/75 ELF. Recomputed on the machine and matching the course: CRC15 and stuff bits of the four frames (0x71CD/3, 0x786D/4, 0x4490/4, 0x1F85/6), BRP 9, sample point 87.5%, BTR 0x011C0008 and 0x411C0008, filter FR1/FR2 for examples 03/04/08, bus load 6.936%, the t=0 schedule, the stale table, the retry, TEC, ABOM and overload timings, and the IRQ 19/20 vectors. Chapters 01, 03 and 06 have 'needs a board' parts (GDB register reads, loopback results).
 
