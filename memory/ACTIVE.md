@@ -126,6 +126,7 @@ When something goes wrong:
 | 03 | 6 | 6 | 0 | QEMU for all GDB parts; numbers match the course |
 | 04 | 6 | 6 | 0 | Course link bug: Startup_* labels lack .type (binutils 2.45 refuses the branches); guide patches a copy in build/; addresses match the course; GDB on QEMU |
 | 05 | 6 | 6 | 0 | Build: text 784 (course 780), UDF at 0x08000270 (course 0x0800026C); QEMU Fault.Shcsr 0x40008 in UsageFault case (USGFAULTACT); added delete before watch Fault.Done |
+| 17 | 7 | 1 | 0 | Theory; numbers re-checked in shell; make matrix OK (O0 1944, Og 1452, Os 1312 text); GDB read-out left as expected values (no QEMU outside 02–05) |
 
 ### Chapters with a problem
 
@@ -138,4 +139,4 @@ When something goes wrong:
 ## Next
 
 Continue the batch run: the next unticked lesson in `memory/PLAN.md`,
-"Generate lessons" (now Bài 17). In a new session, `/next` picks it up.
+"Generate lessons" (now Bài 21). In a new session, `/next` picks it up.

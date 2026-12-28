@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 17, AI drafts (`/generate-lesson 17`)
+- Bai 17 (LIN theory) ai-draft: 8 chapters. Every number (PID 0x92, DATA 88 FF 53, checksums 0x24 and 0x91, 52.083 us, 1.771 ms, 3.854 ms) re-checked with shell arithmetic. make matrix builds O0/Og/Os. The GDB variable read-out needs a board, so chapter 08 lists the course's expected values under Cần mạch.
+
 ## 2026-12-28 – Bài 05, AI drafts (`/generate-lesson 05`)
 - Bai 05 (GDB Fault) ai-draft: 12 chapters. Normal, HardFault and UsageFault experiments run on QEMU; every flag matches the course (Type/Active 3 and 6, CFSR 0x10000, HFSR FORCED only in Mode 1, Count 5, sizeof 1/1/64). Build differs: text 784 instead of 780, UDF at 0x08000270 instead of 0x0800026C.
 
