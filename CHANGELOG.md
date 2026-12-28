@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 05, AI drafts (`/generate-lesson 05`)
+- Bai 05 (GDB Fault) ai-draft: 12 chapters. Normal, HardFault and UsageFault experiments run on QEMU; every flag matches the course (Type/Active 3 and 6, CFSR 0x10000, HFSR FORCED only in Mode 1, Count 5, sizeof 1/1/64). Build differs: text 784 instead of 780, UDF at 0x08000270 instead of 0x0800026C.
+
 ## 2026-12-28 – Bài 04, AI drafts (`/generate-lesson 04`)
 - Bai 04 (Startup) ai-draft: 12 chapters. The course link command fails with binutils 2.45 (Unknown destination type for the global NOTYPE labels Startup_*); the guide patches a copy in build/ by adding .type ... %function. All addresses match the course (Reset_Handler 0x08000154, 416/4/16, BIN 420). GDB steps on QEMU.
 

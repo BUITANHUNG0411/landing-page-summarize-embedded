@@ -104,7 +104,7 @@ Batch order (2026-12-28, run without stopping; rules in `memory/ACTIVE.md`, "Bat
 - [x] Bài 02 (chapters 03–11; 01–02 are `studied`) – drafted 2026-12-28
 - [x] Bài 03 – drafted 2026-12-28
 - [x] Bài 04 – drafted 2026-12-28
-- [ ] Bài 05
+- [x] Bài 05 – drafted 2026-12-28
 - [ ] Bài 17
 - [ ] Bài 21
 - [ ] Bài 22
