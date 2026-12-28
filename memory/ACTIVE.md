@@ -144,6 +144,7 @@ When something goes wrong:
 | 20 | 3 | 3 | 0 | 3 half-board chapters (01 BTR, 03 filter/FIFO, 06 GDB loopback); 75/75 ELF; every computed value matches the course |
 | 09 | 1 | 4 | 0 | 4 half-board chapters (GDB, flash, restore); P01 BIN 1456 vs the course's 1448 |
 | 12 | 6 | 1 | 0 | 1 half-board chapter (06 two boards); every build target OK; the course says the two-board silicon run is not accepted |
+| 24 | 7 | 3 | 0 | 3 half-board chapters (03 wiring, 08 bring-up, 09 GDB); the firmware is a deliberate #error skeleton and was not modified |
 
 ### Chapters with a problem
 
@@ -156,4 +157,4 @@ When something goes wrong:
 ## Next
 
 Continue the batch run: the next unticked lesson in `memory/PLAN.md`,
-"Generate lessons" (now Bài 24). In a new session, `/next` picks it up.
+"Generate lessons" (now Bài 01). In a new session, `/next` picks it up.

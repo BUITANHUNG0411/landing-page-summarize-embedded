@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 24, AI drafts (`/generate-lesson 24`)
+- Bai 24 (two-ECU CAN lamp project) ai-draft: 10 chapters. The starter kit stops at #error on purpose in body_ecu/main.c:47 and cluster_ecu/main.c:35. The code was not changed; chapter 08 shows the error and says so. All 7 modules compile on their own (exit 0); CanProtocol, BodyControl and ClusterControl have 0 bytes of text because their bodies are unimplemented. Checked on the machine: the Config values (read with gdb from the .o files), bit timing 500 kbit/s with an 83.3% sample point, the 5 payloads, a bus load of 8710 bit/s (1.74%), filter IDs, hysteresis, uint32 elapsed time across wraparound, debounce and the MMIO addresses. Spec: 47 requirements, 48 tests all NOT_RUN, 47 trace links. Chapters 03, 08 and 09 have 'needs a board' parts.
+
 ## 2026-12-28 – Bài 12, AI drafts (`/generate-lesson 12`)
 - Bai 12 (Software UART) ai-draft: 7 chapters. make OPT=-Og all, make matrix and make dual-build all exit 0. Checked on the machine: bit times, the frame bits and parity of 0x03/0x55/7E1, PSC 0 with ARR 3749/1874 at a 72 MHz timer clock, the TX edge times for 0x03, the 1.5-stop sample points, the FIFO's 15 usable slots, the MMIO addresses, the TIM2/TIM3/EXTI15_10 vectors and the post-Init breakpoint lines (ecu_a 45, ecu_b 59). Chapter 06 has a 'needs a board' part; the course itself says the two-board run was never accepted. The host test suite the course mentions is not in the project (the course says so).
 
