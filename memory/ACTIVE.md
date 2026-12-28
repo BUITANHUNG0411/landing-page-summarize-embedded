@@ -69,7 +69,8 @@ Before/after images of the Starlight move: `screenshots/before-after/`
   two Bài 02 files only. `qemu-system-arm` is **not installed** yet (the
   workflow proposes `sudo dnf install qemu-system-arm`); the debugger is
   `gdb-multiarch` (no `arm-none-eabi-gdb` on this machine).
-- Bài 02 Chương 03–11 drafted on 2026-12-28 (`/generate-lesson 02`); QEMU
+- Bài 02 Chương 03–11 drafted and pushed on 2026-12-28 (`/generate-lesson 02`,
+  commits 52de6f8 and bcf76d8, so the public site shows them); QEMU
   11.1.4 is now installed. Lessons in body text must not use numbered lists
   or a `gdb` code fence: the verbatim test then fails (numbers are drawn by
   CSS; the fence label shows as "plaintext"). Use `-` bullets and `text`.
