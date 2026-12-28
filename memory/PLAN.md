@@ -112,7 +112,7 @@ Batch order (2026-12-28, run without stopping; rules in `memory/ACTIVE.md`, "Bat
 - [x] Bài 06 – drafted 2026-12-28
 - [x] Bài 07 – drafted 2026-12-28
 - [x] Bài 08 – drafted 2026-12-28
-- [ ] Bài 10
+- [x] Bài 10 – drafted 2026-12-28
 - [ ] Bài 11
 - [ ] Bài 13
 - [ ] Bài 14

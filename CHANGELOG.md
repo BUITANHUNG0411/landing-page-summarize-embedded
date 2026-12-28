@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 10, AI drafts (`/generate-lesson 10`)
+- Bai 10 (TIM2 PWM) ai-draft: 5 chapters. make all/inspect/matrix build cleanly (Og text 2100, BIN 2108 bytes as in the course; O0 3272, Os 1808). PSC/ARR/CCR1 arithmetic, TIM2 register addresses, SPL mode codes and the GDB checkpoint line 241 checked on the machine; the course's board register readings and DWT table are quoted as expected values. Flashing, GDB on chip and PA0 measurements need a board.
+
 ## 2026-12-28 – Bài 08, AI drafts (`/generate-lesson 08`)
 - Bai 08 (RCC and Clock Tree) ai-draft: 22 chapters. make, make inspect and make matrix build cleanly (Og text 2088, O0 3280, Os 1856; BIN 2092 bytes vs 2096 in the course). Every SPL mask, flag code, bit-band address and base address was looked up or computed on the machine; the course's board readings of RCC_CR, RCC_CFGR and FLASH_ACR are quoted as expected values and decoded with shell arithmetic; all GDB breakpoint lines (88, 169, 213, 228, 241, 250, 251, 253, 255, 263, 265) checked on the ELF with gdb-multiarch. Flashing and register reads need a board.
 

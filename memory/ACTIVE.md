@@ -133,6 +133,7 @@ When something goes wrong:
 | 06 | 6 | 5 | 1 | Course link bug again (Startup_ labels lack .type); text 1332 vs 1324; STR at 0x080003FA/0x08000408 vs course 0x080003F2/0x08000400; static-assert exercise run on a scratch copy; all GDB parts need a board |
 | 07 | 2 | 4 | 0 | Course bug: make check/test/matrix need tests/ which is missing; used plain make all/inspect; -Og text 984; SPL masks, BSRR/BRR stores, startup calls and exercise answers checked; register reads need a board |
 | 08 | 13 | 8 | 1 | Builds clean; BIN 2092 vs course 2096; board register values quoted from the course and decoded; all breakpoint lines checked on the ELF; flashing/GDB on chip need a board |
+| 10 | 3 | 1 | 1 | Builds clean, BIN 2108 matches course; register values quoted from the course and decoded; line 241 checked on the ELF; flashing/GDB/PA0 need a board |
 
 ### Chapters with a problem
 
@@ -145,4 +146,4 @@ When something goes wrong:
 ## Next
 
 Continue the batch run: the next unticked lesson in `memory/PLAN.md`,
-"Generate lessons" (now Bài 10). In a new session, `/next` picks it up.
+"Generate lessons" (now Bài 11). In a new session, `/next` picks it up.
