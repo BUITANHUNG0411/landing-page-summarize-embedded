@@ -85,6 +85,9 @@ Dropped on 2026-12-25: the 2.5D SVG hero is what gets built, and no 3D version i
 - [ ] Run `/check` and fix the high-severity issues
 - [ ] Performance budgets and Lighthouse targets met per `docs/06-QA.md` section 4
 
+## Generate lessons
+- [ ] Write the `/generate-lesson` workflow (`docs/workflows/generate-lesson.md` and both command pointers). **Mandatory step**: before and after every run, `git -C ~/Github_Project/learning-stm32 status --porcelain` must print nothing; if it prints anything, stop and tell me, and never restore it yourself.
+
 ## Ideas for later (not started)
 - A Blue Pill chip mascot (needs my agreement)
 - A page collecting every "Lỗi hiểu thường gặp" card from all lessons, for fast revision
