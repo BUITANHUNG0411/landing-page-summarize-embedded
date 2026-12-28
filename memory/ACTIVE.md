@@ -141,6 +141,7 @@ When something goes wrong:
 | 16 | 6 | 1 | 0 | 1 half-board chapter (06 GDB); text 1060 vs course 1064, decoder 0x080002BC vs 0x080002C0 |
 | 18 | 12 | 2 | 0 | 2 half-board chapters (02 transceiver, 12 GDB); all PIDs, checksums, BRR/CR2 match the course |
 | 19 | 12 | 1 | 0 | 1 half-board chapter (12 GDB); CRC15 0x71CD and stuff bits recomputed in bash, match the course |
+| 20 | 3 | 3 | 0 | 3 half-board chapters (01 BTR, 03 filter/FIFO, 06 GDB loopback); 75/75 ELF; every computed value matches the course |
 
 ### Chapters with a problem
 
@@ -153,4 +154,4 @@ When something goes wrong:
 ## Next
 
 Continue the batch run: the next unticked lesson in `memory/PLAN.md`,
-"Generate lessons" (now Bài 20). In a new session, `/next` picks it up.
+"Generate lessons" (now Bài 09). In a new session, `/next` picks it up.

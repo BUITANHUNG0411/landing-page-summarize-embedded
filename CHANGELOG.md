@@ -10,6 +10,9 @@ The agent writes an entry after every `/update-lesson`, newest at the top.
 - Needs review: (quote any sentence suspected of being technically wrong, and spelling mistakes)
 -->
 
+## 2026-12-28 – Bài 20, AI drafts (`/generate-lesson 20`)
+- Bai 20 (Classical CAN and bxCAN with SPL) ai-draft: 6 chapters, one per part A-F of the guide. make all-matrix builds 75/75 ELF. Recomputed on the machine and matching the course: CRC15 and stuff bits of the four frames (0x71CD/3, 0x786D/4, 0x4490/4, 0x1F85/6), BRP 9, sample point 87.5%, BTR 0x011C0008 and 0x411C0008, filter FR1/FR2 for examples 03/04/08, bus load 6.936%, the t=0 schedule, the stale table, the retry, TEC, ABOM and overload timings, and the IRQ 19/20 vectors. Chapters 01, 03 and 06 have 'needs a board' parts (GDB register reads, loopback results).
+
 ## 2026-12-28 – Bài 19, AI drafts (`/generate-lesson 19`)
 - Bai 19 (CAN theory) ai-draft: 13 chapters. The matrix and inspect targets build. CRC15 0x71CD, the 7-step CRC trace, the stuff bits at 10/16/27, the 66 bit-time total, the arbitration bitmask trace, the RPM encoding, the timing drift, the bxCAN 500 kbit/s and 77.8% sample point and the line-182 breakpoint were recomputed or checked on the machine; all match the course. Chapter 12 (GDB on the board) has a 'needs a board' part.
 
